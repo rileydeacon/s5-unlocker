@@ -1,0 +1,31 @@
+name: parity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  static-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # R1 no collateral changes / R2 allowlist / R3 48p unchanged.
+      # These must pass on every commit.
+      - name: Patch-table parity
+        run: node tools/parity/parity.mjs --baseline origin/main --rules R1,R2,R3
+
+      - name: Budget limits
+        run: node tools/parity/budget.mjs
+
+      # R4 is the issue #12 acceptance test. It fails on main until the fix lands,
+      # so it is reported but does not gate yet.
+      - name: 5.9K geometry (issue #12)
+        continue-on-error: true
+        run: node tools/parity/geometry.mjs

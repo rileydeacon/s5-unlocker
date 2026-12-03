@@ -1,0 +1,93 @@
+# Static parity harness
+
+Offline checks for the installer in `docs/index.html`. No camera, no USB, no browser:
+the scripts slice the builder code out of the page, evaluate it in node, and compare
+what it produces.
+
+```bash
+node tools/parity/geometry.mjs            # does every profile emit the right scaler geometry?
+node tools/parity/parity.mjs              # working tree vs origin/main
+node tools/parity/budget.mjs              # u32 / u16 / hook-window usage per profile
+node tools/parity/anchors.mjs             # on-camera evidence for the patch sites
+node tools/parity/design-b.mjs            # hook layout alternatives + sizes
+```
+
+Everything exits non-zero on failure, so it can run in CI as-is.
+
+## Why
+
+Issue [#12](https://github.com/rileydeacon/s5-unlocker/issues/12): with CinemaScope 24p
+enabled, stock `5.9K 30p` records a broken frame. The installer rewrites the shared 5.9K
+scaler immediates (`0x8656E0E4`, `0x8656E0EA`, `0x866DF896`, …) statically, so *every*
+mode that shares that branch inherits CinemaScope geometry. These tools make that
+class of mistake impossible to merge accidentally.
+
+## `geometry.mjs` — behavioural check
+
+Builds the installed image for each profile (patched halfwords + hook blob), then asks
+the model what each scaler site will load **for a given active QID** (the camera's
+rec-quality id at `0x08CC553A`):
+
+* a site that is a static `movw` returns its immediate;
+* a site that is a `B.W` into the hook blob is *executed* on a small Thumb-2
+  interpreter (`lib/thumb.mjs`) and the resulting `movw` value is returned.
+
+Assertions:
+
+| QID | 5.9K width / height | 4K height (48p sites) |
+| --- | --- | --- |
+| `0xF1` + CinemaScope 24p on | the configured scope size (e.g. `5952×2432`) | stock |
+| anything else | **`5888×3312`** (stock 5.9K) | stock |
+| `0x9B` + CinemaScope 48p on | stock | `1600/1600/1600/800` |
+| anything else | stock | `2160/2160/2160/1080` |
+
+On the current tree this reports **1344 failures** — that is issue #12 reproduced
+without a camera: every stock QID gets scope geometry.
+
+## `parity.mjs` — regression gate
+
+Compares the working tree against a git revision (`--baseline`, default `origin/main`).
+
+| rule | meaning |
+| --- | --- |
+| `R1` | a profile with both scopes off must be **byte-identical** (patch sets, hook blob, copy blob) |
+| `R2` | a changed profile may only touch addresses in the `POLICY` allowlist at the top of the script |
+| `R3` | 48p geometry must be identical to the baseline for **every** profile and QID |
+| `R4` | 5.9K geometry must follow the QID (the fix) |
+
+`--rules R1,R2,R3` runs the CI subset that must pass today; `R4` is the acceptance
+criterion for the fix itself.
+
+## `budget.mjs` — hard limits
+
+The installer has three fixed-size tables; overflowing them throws at apply time.
+
+| budget | limit |
+| --- | --- |
+| u32 patch entries | 113 |
+| u16 patch entries | 131 |
+| runtime hook blob | 288 B (`HOOKS_MAX_LEN = 0x120`) |
+
+The copy blob (1072 B) is fixed by the RAM command buffer layout and is always fully
+used, so new runtime code has to fit inside the 288-byte hook window.
+
+## `anchors.mjs` — do we have ground truth?
+
+Every patch entry carries a `stock` value that the camera verifies before writing
+(`Preflight mismatch at 0x…`). This tool reports which of the sites touched by the
+CinemaScope 24p fix have on-camera evidence, from `SIG_CHECKS` in the page or from the
+read-only `mac-cli/extract.sh` dumps in `logs/`.
+
+Current status: **2 of 6** sites are confirmed from the logs. The remaining reads are
+listed at the bottom of its output and must run before the fix is implemented
+(see `docs/plan-issue-12.md` §5).
+
+## Notes on the model
+
+* `lib/thumb.mjs` implements only the instruction subset the hooks use. Anything else
+  throws with the offending address — silent misinterpretation is not possible.
+* Addresses are normalised by masking bit 31, because the installer writes the
+  `0x86…` alias of code that the CPU executes at `0x06…`, and installs the hook blob at
+  `0x070DD510` (cached) with a copy destination of `0x870DD200`.
+* Entry registers are zeroed except where noted; `r0` is varied for `hook_lut` because
+  the caller passes a LUT index there.
