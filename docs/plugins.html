@@ -235,15 +235,22 @@
     </div>
   </div>
 
-  <!-- Official Plugins v1.0 Pack -->
-  <div class="section-label">Official Add-On Pack · v1.0</div>
+  <!-- Official Plugins v1.1 Pack -->
+  <div class="section-label">Official Add-On Pack · v1.1</div>
   <div class="card-list">
     <div class="card">
-      <h2>S5 Plugins v1.0 <span class="pill">SD Card Pack</span></h2>
+      <h2>S5 Plugins v1.1 <span class="pill">SD Card Pack</span></h2>
       <p class="card-summary">
-        Two ready-to-use filmmaker tools tested on hardware. Copy them to your SD card and shoot.
+        Three ready-to-use filmmaker tools tested on hardware. Copy them to your SD card and shoot. No camera reflash required.
       </p>
       <div class="card-body">
+        <div class="kv-row">
+          <div class="kv-key">Live Synchro Scan</div>
+          <div class="kv-val">
+            <p><code>SYNCHRO.S5P</code> gives you live <strong>±0.1 Hz</strong> shutter fine-tuning right in <strong>ANGLE/ISO</strong> mode, keeping proper ISO values on screen.</p>
+            <p>Auto-detects your active frame rate (including True 24p Open Gate at 48.0Hz and True 48p at 96.0Hz), adjusts live with the rear shutter wheel in standby or while recording, and turns off cleanly in <strong>SEC/ISO</strong>.</p>
+          </div>
+        </div>
         <div class="kv-row">
           <div class="kv-key">Gyroflow Stabilization</div>
           <div class="kv-val">
@@ -262,8 +269,8 @@
           <div class="kv-key">1-Minute Setup</div>
           <div class="kv-val">
             <ol class="steps">
-              <li>Unzip and copy <code>S5U.BIN</code>, <code>S5PLUG/</code>, and <code>VLOG_FC.VLT</code> to the root of your SD card.</li>
-              <li>Insert the SD card into your camera and power on.</li>
+              <li>Unzip and copy <code>S5U.BIN</code>, <code>S5PLUG/</code> (keep <code>S5UCORE.BIN</code> inside), and <code>VLOG_FC.VLT</code> to the root of your SD card.</li>
+              <li>Insert the SD card into your camera and power on. Set <strong>SS/Gain Operation → ANGLE/ISO</strong> to use Synchro Scan.</li>
               <li>One-time False Color step: open <strong>V-Log View Assist → Read LUT File → VLOG_FC.VLT → SET4</strong>, then set <strong>LUT Select</strong> back to <strong>Vlog_709</strong>.</li>
             </ol>
           </div>
@@ -282,13 +289,13 @@
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn-primary" href="https://github.com/rileydeacon/s5-unlocker/releases/download/plugins-v1.0/S5_Plugins_v1.0.zip">Download S5_Plugins_v1.0.zip</a>
+        <a class="btn-primary" href="https://github.com/rileydeacon/s5-unlocker/releases/download/plugins-v1.1/S5_Plugins_v1.1.zip">Download S5_Plugins_v1.1.zip</a>
       </div>
     </div>
   </div>
 
   <!-- Open Framework & Developer SDK -->
-  <div class="section-label">For Developers · Open Framework (API v1)</div>
+  <div class="section-label">For Developers · Open Framework (API v1.1)</div>
   <div class="card-list">
     <div class="card">
       <h2>Build &amp; Share Your Own Plugins</h2>
@@ -300,7 +307,7 @@
           <div class="kv-key">Custom Naming</div>
           <div class="kv-val">
             <p>Name your plugin anything (like <code>MYTOOL.S5P</code>) and list it in <code>S5PLUG/LIST.TXT</code>, one filename per line.</p>
-            <p>Add <code>#</code> in front of a line to disable a plugin without deleting it. Without <code>LIST.TXT</code>, built-in plugins load automatically.</p>
+            <p>Add <code>#</code> in front of a line to disable a plugin without deleting it. Keep <code>S5UCORE.BIN</code> inside <code>S5PLUG/</code>.</p>
           </div>
         </div>
         <div class="kv-row">
@@ -311,18 +318,18 @@
                 <span>Shell · macOS Xcode CLT</span>
                 <button class="copy-btn" type="button" id="copyBuildBtn">Copy</button>
               </div>
-              <pre id="buildCmd">python3 pack_s5p.py examples/falseclr.c --name falseclr --flags 0x40 --out FALSECLR.S5P</pre>
+              <pre id="buildCmd">python3 pack_s5p.py examples/synchro.c --name synchro --flags 0x11 --out SYNCHRO.S5P</pre>
             </div>
           </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Available in API v1</div>
+          <div class="kv-key">Available in API v1.1</div>
           <div class="kv-val">
             <ul class="clean-list">
-              <li><strong>Lifecycle hooks:</strong> standby (50 Hz), record start, record frame (50 Hz), record stop.</li>
-              <li><strong>500 Hz IMU stream:</strong> passive gyro and accelerometer data with zero IBIS impact.</li>
-              <li><strong>SD storage:</strong> automatic clip sidecar writer and <code>.TXT</code> config reader.</li>
-              <li><strong>Display &amp; state:</strong> V-Log View Assist LCD hook, <code>.VLT</code> display LUT loader, clip and Photo Style state.</li>
+              <li><strong>Lifecycle &amp; OSD hooks:</strong> standby (50 Hz), record start/frame/stop, and synchronous flicker-free <code>on_osd_paint</code> overlays (auto-hidden in Menus &amp; Playback).</li>
+              <li><strong>Exposure, Shutter &amp; Dual ISO:</strong> 0.1 Hz Synchro Scan (<code>set_shutter_synchro</code>), manual Dual Native ISO lock, live ISO/shutter/angle dials, and exact frame rate.</li>
+              <li><strong>Telemetry &amp; 500 Hz IMU:</strong> passive gyro/accel stream, lens focal length &amp; focus position, CMOS/body temperatures, battery voltage, and L/R audio dBFS meters.</li>
+              <li><strong>SD storage &amp; Display:</strong> automatic clip sidecar writer, <code>.TXT</code> config reader, V-Log View Assist hook, and <code>.VLT</code> display LUT loader.</li>
             </ul>
           </div>
         </div>
@@ -331,9 +338,9 @@
           <div class="kv-val">
             <ul class="clean-list">
               <li><strong>Volatile RAM only:</strong> no flash writes, CRC-32 + ABI verified before load.</li>
-              <li><strong>Footprint:</strong> freestanding C (no <code>libc</code>/<code>malloc</code>), <strong>116 KiB</strong> shared arena, up to 8 plugins.</li>
+              <li><strong>Footprint:</strong> freestanding C (no <code>libc</code>/<code>malloc</code>), <strong>64 KiB</strong> shared plugin arena on v1.1 Stage-2, up to 8 plugins.</li>
               <li><strong>Hardware wall:</strong> the S5's 3D LUT chip sits after the video encoder, so 3D LUTs cannot be baked into recorded video.</li>
-              <li><strong>Not yet in API v1:</strong> custom OSD drawing, lens focus motor drive, and custom shutter/AF hooks.</li>
+              <li><strong>Not yet in API v1.1:</strong> electronic lens focus motor drive and raw button/dial event interception.</li>
             </ul>
           </div>
         </div>
