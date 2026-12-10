@@ -1,12 +1,12 @@
 # S5 Unlocker Plugin SDK (API v1.1)
 
-Build and run custom `.S5P` plugins on the **Panasonic Lumix DC-S5 / DC-S5D (FW 2.9)** with **S5 Unlocker v2.4+ (Always On Mode)** — strictly in volatile RAM, with zero flash writes and zero raw firmware addresses in your plugin code. *(Plugins do not work in Temporary Mode.)*
+Build and run custom `.S5P` plugins on the **Panasonic Lumix DC-S5 / DC-S5D (FW 2.9)** with **S5 Unlocker v2.5 (Always On Mode)** (or v2.4) — strictly in volatile RAM, with zero flash writes and zero raw firmware addresses in your plugin code. *(Plugins do not work in Temporary Mode.)*
 
 ---
 
 ## How It Works
 
-1. On boot, S5 Unlocker v2.4 loads `S5U.BIN` (the Stage-1 loader) from the root of your SD card (`Slot 2` first, then `Slot 1`), which chainloads `S5PLUG/S5UCORE.BIN` (the API v1.1 runtime) with **no camera reflash**.
+1. On boot, S5 Unlocker v2.5 loads `S5U.BIN` (the Stage-1 loader) from the root of your SD card (`Slot 2` first, then `Slot 1`), which chainloads `S5PLUG/S5UCORE.BIN` (the API v1.1 runtime) with **no camera reflash**.
 2. `S5UCORE.BIN` scans `S5PLUG/` for `.S5P` plugins, verifies each file's magic, ABI version, CRC-32, capability conflicts, and relocations, then loads them into a **64 KiB volatile RAM arena** (up to **8 plugins** simultaneously).
 3. Your plugin's `s5p_plugin_init(const s5p_host_api_t *api, s5p_hooks_t *out_hooks)` registers callbacks and uses only the versioned `api` function table.
 4. Deleting `S5U.BIN` or `S5PLUG/` from the SD card and rebooting always restores 100% stock camera behavior.

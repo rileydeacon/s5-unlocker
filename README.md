@@ -1,6 +1,6 @@
-![S5 Unlocker v2.4](s5_unlocker_v24_hero.png)
+![S5 Unlocker v2.5](s5_unlocker_v25_hero.png)
 
-**[Open in Chrome (v2.4)](https://rileydeacon.github.io/s5-unlocker/)** · **[Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/plugins.html)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html)**
+**[Open in Chrome (v2.5)](https://rileydeacon.github.io/s5-unlocker/)** · **[Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/plugins.html)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html)**
 
 **S5 Unlocker** is a free, open-source WebUSB tool that unlocks hidden modes and features on the **original Panasonic Lumix DC-S5 and DC-S5D (Firmware 2.9)**.
 
@@ -34,14 +34,14 @@ S5 Unlocker connects to the camera via USB-C in Chrome or Edge on a Mac, Windows
 > *Note that in PAL, CinemaScope 50p uses the `4K 50p` slot and CinemaScope 25p uses the `5.9K 25p` slot in the Rec Quality menu.*
 
 ## S5 Plugins & Open SDK
-Starting with **S5 Unlocker v2.4 (Always On Mode)**, you can load optional add-on tools directly from your SD card with no USB cable or camera reflash required. Official plugins run strictly in temporary RAM and are 100% reversible by removing the files from your SD card.
+Starting with **S5 Unlocker v2.5 (Always On Mode)**, you can load optional add-on tools directly from your SD card with no USB cable or camera reflash required. Official plugins run strictly in temporary RAM and are 100% reversible by removing the files from your SD card.
 
 * **Live Synchro Scan (`SYNCHRO.S5P`):** Fine-tune shutter speed in **±0.1 Hz** steps right inside `ANGLE/ISO` mode (keeping proper ISO values on screen), with automatic frame-rate detection (including True 24p Open Gate and True 48p) and live adjustment while recording.
 * **Gyroflow Stabilization (`GYROFLOW.S5P`):** Automatically saves a matching `.gcsv` motion sidecar file next to every video clip for Gyroflow (30-minute sidecar buffer per clip; does not limit video recording time).
 * **1-Tap False Color (`FALSECLR.S5P`):** Turns your V-Log View Assist Fn button into an instant LCD toggle between Rec.709 and calibrated V-Log False Color (HDMI and Playback stay completely clean).
 * **Open Plugin SDK (API v1.1):** Build and share your own `.S5P` plugins in C with access to lifecycle hooks, synchronous LCD overlays, 500 Hz IMU telemetry, lens/exposure/health/audio readouts, Synchro Scan, and Dual Native ISO control.
 
-**[Download S5 Plugins v1.1 & Read the Guide](https://rileydeacon.github.io/s5-unlocker/plugins.html)** · **[Browse Plugin SDK & Examples](sdk/)**
+**[Download S5 Plugins v2.5 & Read the Guide](https://rileydeacon.github.io/s5-unlocker/plugins.html)** · **[Browse Plugin SDK & Examples](sdk/)**
 
 ## Shooting Tips & Unlock Quirks
 * Not all mode icons update to reflect the true recording format—this is a known and accepted quirk. Go to **Menu → Video → Rec Quality** and read the text detail under each mode to confirm your recording mode.
@@ -69,4 +69,4 @@ John Druzbik ([johndruzbik.com](https://johndruzbik.com/blog/five-camera-color-m
 
 An independent open-source project by [Riley Deacon](https://rileydeacon.com). Special thanks to **John Druzbik** ([johndruzbik.com](https://johndruzbik.com)) for contributing to 0% NR & Sharpening and **Shueib Dahir** for PAL testing.
 
-[Open in Chrome (v2.4)](https://rileydeacon.github.io/s5-unlocker/) · [Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/plugins.html) · [Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html) · [Report an issue](https://github.com/rileydeacon/s5-unlocker/issues) · [Buy me a coffee](https://rileydeacon.com/tips/)
+[Open in Chrome (v2.5)](https://rileydeacon.github.io/s5-unlocker/) · [Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/plugins.html) · [Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html) · [Report an issue](https://github.com/rileydeacon/s5-unlocker/issues) · [Buy me a coffee](https://rileydeacon.com/tips/)
