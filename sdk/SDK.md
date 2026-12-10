@@ -1,6 +1,6 @@
 # S5 Unlocker Plugin SDK (API v1)
 
-Build and run custom `.S5P` plugins on the **Panasonic Lumix DC-S5 / DC-S5D (FW 2.9)** with **S5 Unlocker v2.4+** — strictly in volatile RAM, with zero flash writes and zero raw firmware addresses in your plugin code.
+Build and run custom `.S5P` plugins on the **Panasonic Lumix DC-S5 / DC-S5D (FW 2.9)** with **S5 Unlocker v2.4+ (Always On Mode)** — strictly in volatile RAM, with zero flash writes and zero raw firmware addresses in your plugin code. *(Plugins do not work in Temporary Mode.)*
 
 ---
 
