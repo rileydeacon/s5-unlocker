@@ -1,6 +1,6 @@
 ![S5 Unlocker v2.4](s5_unlocker_v24_hero.png)
 
-**[Open in Chrome (v2.4)](https://rileydeacon.github.io/s5-unlocker/)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html)**
+**[Open in Chrome (v2.4)](https://rileydeacon.github.io/s5-unlocker/)** · **[Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/plugins.html)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html)**
 
 **S5 Unlocker** is a free, open-source WebUSB tool that unlocks hidden modes and features on the **original Panasonic Lumix DC-S5 and DC-S5D (Firmware 2.9)**.
 
@@ -59,4 +59,4 @@ John Druzbik ([johndruzbik.com](https://johndruzbik.com/blog/five-camera-color-m
 
 An independent open-source project by [Riley Deacon](https://rileydeacon.com). Special thanks to **John Druzbik** ([johndruzbik.com](https://johndruzbik.com)) for contributing to 0% NR & Sharpening and **Shueib Dahir** for PAL testing.
 
-[Open in Chrome (v2.4)](https://rileydeacon.github.io/s5-unlocker/) · [Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html) · [Report an issue](https://github.com/rileydeacon/s5-unlocker/issues) · [Buy me a coffee](https://rileydeacon.com/tips/)
+[Open in Chrome (v2.4)](https://rileydeacon.github.io/s5-unlocker/) · [Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/plugins.html) · [Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/troubleshooting.html) · [Report an issue](https://github.com/rileydeacon/s5-unlocker/issues) · [Buy me a coffee](https://rileydeacon.com/tips/)

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S5 Unlocker — Plugins &amp; Open Framework</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='0' fill='%23151515'/%3E%3Crect x='24' y='34' width='60' height='40' rx='0' fill='none' stroke='%23C1C1C1' stroke-width='4'/%3E%3Ccircle cx='54' cy='54' r='6.5' fill='%23B8212F'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --board:   #0B0B0B;
+    --surface: #151515;
+    --hover:   #242424;
+    --dim:     #8E8E8E;
+    --light:   #C8C8C8;
+    --needle:  #EFEFEF;
+    --signal:  #B8212F;
+    --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--board); color: var(--light);
+    font-family: var(--sans);
+    text-wrap: pretty;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh; display: flex; flex-direction: column;
+    background: radial-gradient(900px 520px at 50% 18%, rgba(255,255,255,0.025), transparent 70%), var(--board);
+  }
+  header {
+    border-bottom: 1px solid var(--hover);
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 680px; width: 100%; margin: 0 auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--needle); text-decoration: none; font-weight: 600; font-size: 14px;
+  }
+  .brand-dot { width: 8px; height: 8px; background: var(--signal); display: inline-block; }
+  .nav-links { display: flex; gap: 8px; }
+  .back-link {
+    font-size: 12.5px; color: var(--dim); text-decoration: none;
+    border: 1px solid var(--hover); padding: 6px 12px;
+  }
+  .back-link:hover { color: var(--needle); border-color: var(--dim); }
+
+  main {
+    max-width: 680px; width: 100%; margin: 0 auto;
+    padding: 44px 24px 80px; flex: 1;
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--signal); margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 12px; font-size: 26px; font-weight: 600;
+    color: var(--needle); letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .lead {
+    margin: 0 0 36px; font-size: 14.5px; line-height: 1.65;
+    color: var(--dim); text-wrap: balance; max-width: 58ch;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--dim);
+    margin: 40px 0 14px;
+  }
+  .card-list { display: flex; flex-direction: column; gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--hover);
+    padding: 26px 26px;
+  }
+  .card h2 {
+    margin: 0 0 10px; font-size: 16.5px; font-weight: 600;
+    color: var(--needle); line-height: 1.35; text-wrap: balance;
+  }
+  .card-summary {
+    margin: 0; font-size: 14px; line-height: 1.65; color: var(--light);
+    text-wrap: pretty;
+  }
+  .card-body {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--hover);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .kv-row {
+    display: grid; grid-template-columns: 148px 1fr; gap: 16px; align-items: baseline;
+  }
+  .kv-key { font-size: 13px; font-weight: 500; color: var(--needle); line-height: 1.5; }
+  .kv-val {
+    font-size: 13.5px; line-height: 1.65; color: var(--dim);
+    min-width: 0; text-wrap: pretty;
+  }
+  .kv-val p { margin: 0 0 10px; }
+  .kv-val p:last-child { margin-bottom: 0; }
+  .kv-val strong { color: var(--light); font-weight: 500; }
+
+  .clean-list, .steps {
+    margin: 0; padding-left: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .clean-list li, .steps li { padding-left: 2px; line-height: 1.6; }
+
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.04em; padding: 2px 8px;
+    border: 1px solid var(--hover); color: var(--light);
+    margin-left: 8px; vertical-align: middle;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn-primary {
+    display: inline-block; background: var(--signal); color: #fff;
+    text-decoration: none; font-size: 13.5px; font-weight: 600;
+    padding: 10px 18px; border: 1px solid var(--signal);
+  }
+  .btn-primary:hover { filter: brightness(1.1); color: #fff; }
+  .btn-secondary {
+    display: inline-block; background: transparent; color: var(--needle);
+    text-decoration: none; font-size: 13.5px; font-weight: 500;
+    padding: 10px 16px; border: 1px solid var(--hover);
+  }
+  .btn-secondary:hover { border-color: var(--dim); }
+
+  code {
+    font-family: var(--mono); font-size: 12px;
+    background: #0F0F0F; border: 1px solid var(--hover);
+    padding: 1px 5px; color: var(--needle); white-space: nowrap;
+  }
+
+  .code-wrap {
+    position: relative;
+    background: #0F0F0F; border: 1px solid var(--hover);
+  }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 12px; border-bottom: 1px solid var(--hover);
+    font-size: 11px; color: var(--dim); letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    background: transparent; color: var(--light);
+    border: 1px solid var(--hover); padding: 3px 10px;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+    cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--needle); border-color: var(--dim); }
+  .copy-btn.copied { color: #fff; background: var(--signal); border-color: var(--signal); }
+  .code-wrap pre {
+    margin: 0; padding: 14px 16px; overflow-x: auto; max-width: 100%;
+    font-family: var(--mono); font-size: 12px; line-height: 1.65;
+    color: var(--light);
+  }
+
+  .swatch-grid {
+    display: flex; flex-wrap: nowrap; gap: 12px; align-items: center;
+  }
+  .swatch-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--light); white-space: nowrap; }
+  .swatch { width: 9px; height: 9px; display: inline-block; flex-shrink: 0; }
+
+  a { color: var(--light); text-underline-offset: 3px; }
+  a:hover { color: var(--needle); }
+
+  footer {
+    border-top: 1px solid var(--hover); padding: 18px 24px;
+    text-align: center; font-size: 12px; color: var(--dim);
+  }
+  @media (max-width: 560px) {
+    .kv-row { grid-template-columns: 1fr; gap: 6px; }
+    .swatch-grid { flex-wrap: wrap; gap: 8px 14px; }
+    .card { padding: 22px 20px; }
+    header { flex-wrap: wrap; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <span class="brand-dot"></span>
+    <span>S5 Unlocker</span>
+  </a>
+  <div class="nav-links">
+    <a class="back-link" href="index.html">Installer</a>
+    <a class="back-link" href="troubleshooting.html">FAQ</a>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow">Open Plugin Platform</div>
+  <h1>S5 Plugins &amp; Developer Framework</h1>
+  <p class="lead">
+    Add new tools to your Panasonic Lumix S5 or S5D straight from an SD card, or build your own plugins with the open C API.
+  </p>
+
+  <!-- Plain-English Explainer -->
+  <div class="card-list">
+    <div class="card">
+      <h2>How S5 Plugins Work</h2>
+      <p class="card-summary">
+        Think of plugins like tiny apps on your SD card. Install <strong>S5 Unlocker v2.4</strong> once, and you never need a USB cable again to add or remove plugins.
+      </p>
+      <div class="card-body">
+        <div class="kv-row">
+          <div class="kv-key">How they load</div>
+          <div class="kv-val">
+            <p>When your camera turns on, it reads <code>S5U.BIN</code> and the <code>S5PLUG</code> folder from your SD card into temporary memory (RAM).</p>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">Are they safe?</div>
+          <div class="kv-val">
+            <p><strong>Official plugins are 100% reversible.</strong> They never write to or change your camera's internal storage — pull the SD card (or delete the folder) and restart your camera to return to stock immediately.</p>
+            <p>Because plugins run directly on the camera, only install third-party <code>.S5P</code> files from developers you trust (or build them from open-source code).</p>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">Requirements</div>
+          <div class="kv-val">
+            <p>Panasonic Lumix <strong>DC-S5</strong> or <strong>DC-S5D</strong> running <strong>S5 Unlocker v2.4</strong> (Firmware 2.9).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Plugins v1.0 Pack -->
+  <div class="section-label">Official Add-On Pack · v1.0</div>
+  <div class="card-list">
+    <div class="card">
+      <h2>S5 Plugins v1.0 <span class="pill">SD Card Pack</span></h2>
+      <p class="card-summary">
+        Two ready-to-use filmmaker tools tested on hardware. Copy them to your SD card and shoot.
+      </p>
+      <div class="card-body">
+        <div class="kv-row">
+          <div class="kv-key">Gyroflow Stabilization</div>
+          <div class="kv-val">
+            <p><code>GYROFLOW.S5P</code> saves a matching <code>.gcsv</code> motion file next to every video clip for Gyroflow.</p>
+            <p>Zero impact on IBIS, OIS, or recording. <strong>30-minute sidecar file size limit</strong> (does not impact video recording time).</p>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">1-Tap False Color</div>
+          <div class="kv-val">
+            <p><code>FALSECLR.S5P</code> + <code>VLOG_FC.VLT</code> turns your V-Log View Assist Fn button into an instant toggle between Rec.709 and calibrated V-Log False Color.</p>
+            <p><strong>LCD-only.</strong> HDMI output and Playback stay completely clean.</p>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">1-Minute Setup</div>
+          <div class="kv-val">
+            <ol class="steps">
+              <li>Unzip and copy <code>S5U.BIN</code>, <code>S5PLUG/</code>, and <code>VLOG_FC.VLT</code> to the root of your SD card.</li>
+              <li>Insert the SD card into your camera and power on.</li>
+              <li>One-time False Color step: open <strong>V-Log View Assist → Read LUT File → VLOG_FC.VLT → SET4</strong>, then set <strong>LUT Select</strong> back to <strong>Vlog_709</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">False Color Key</div>
+          <div class="kv-val">
+            <div class="swatch-grid">
+              <span class="swatch-item"><span class="swatch" style="background:#5a2ca0;"></span>Shadows</span>
+              <span class="swatch-item"><span class="swatch" style="background:#2fa84f;"></span>18% Gray</span>
+              <span class="swatch-item"><span class="swatch" style="background:#e67ea3;"></span>Skin Tones</span>
+              <span class="swatch-item"><span class="swatch" style="background:#e8c538;"></span>Highlights</span>
+              <span class="swatch-item"><span class="swatch" style="background:#d62b2b;"></span>Clipping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn-primary" href="https://github.com/rileydeacon/s5-unlocker/releases/download/plugins-v1.0/S5_Plugins_v1.0.zip">Download S5_Plugins_v1.0.zip</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Framework & Developer SDK -->
+  <div class="section-label">For Developers · Open Framework (API v1)</div>
+  <div class="card-list">
+    <div class="card">
+      <h2>Build &amp; Share Your Own Plugins</h2>
+      <p class="card-summary">
+        S5 Unlocker is an open platform. Write a small C plugin, compile it into an <code>.S5P</code> file, and share it. No modifying <code>S5U.BIN</code> and no raw firmware addresses needed.
+      </p>
+      <div class="card-body">
+        <div class="kv-row">
+          <div class="kv-key">Custom Naming</div>
+          <div class="kv-val">
+            <p>Name your plugin anything (like <code>MYTOOL.S5P</code>) and list it in <code>S5PLUG/LIST.TXT</code>, one filename per line.</p>
+            <p>Add <code>#</code> in front of a line to disable a plugin without deleting it. Without <code>LIST.TXT</code>, built-in plugins load automatically.</p>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">1-Command Build</div>
+          <div class="kv-val">
+            <div class="code-wrap">
+              <div class="code-bar">
+                <span>Shell · macOS Xcode CLT</span>
+                <button class="copy-btn" type="button" id="copyBuildBtn">Copy</button>
+              </div>
+              <pre id="buildCmd">python3 pack_s5p.py examples/falseclr.c --name falseclr --flags 0x40 --out FALSECLR.S5P</pre>
+            </div>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">Available in API v1</div>
+          <div class="kv-val">
+            <ul class="clean-list">
+              <li><strong>Lifecycle hooks:</strong> standby (50 Hz), record start, record frame (50 Hz), record stop.</li>
+              <li><strong>500 Hz IMU stream:</strong> passive gyro and accelerometer data with zero IBIS impact.</li>
+              <li><strong>SD storage:</strong> automatic clip sidecar writer and <code>.TXT</code> config reader.</li>
+              <li><strong>Display &amp; state:</strong> V-Log View Assist LCD hook, <code>.VLT</code> display LUT loader, clip and Photo Style state.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="kv-row">
+          <div class="kv-key">Limits &amp; Guardrails</div>
+          <div class="kv-val">
+            <ul class="clean-list">
+              <li><strong>Volatile RAM only:</strong> no flash writes, CRC-32 + ABI verified before load.</li>
+              <li><strong>Footprint:</strong> freestanding C (no <code>libc</code>/<code>malloc</code>), <strong>116 KiB</strong> shared arena, up to 8 plugins.</li>
+              <li><strong>Hardware wall:</strong> the S5's 3D LUT chip sits after the video encoder, so 3D LUTs cannot be baked into recorded video.</li>
+              <li><strong>Not yet in API v1:</strong> custom OSD drawing, lens focus motor drive, and custom shutter/AF hooks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn-secondary" href="https://github.com/rileydeacon/s5-unlocker/tree/main/sdk">Browse Plugin SDK &amp; Examples</a>
+        <a class="btn-secondary" href="https://github.com/rileydeacon/s5-unlocker/issues">Request an API Feature</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  S5 Unlocker · Open-source community project for Panasonic Lumix DC-S5 / DC-S5D (FW 2.9)
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBuildBtn');
+    var pre = document.getElementById('buildCmd');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', function () {
+      var text = pre.textContent.trim();
+      var done = function () {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
