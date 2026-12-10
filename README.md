@@ -36,7 +36,7 @@ S5 Unlocker connects to the camera via USB-C in Chrome or Edge on a Mac, Windows
 ## S5 Plugins & Open SDK
 Starting with **S5 Unlocker v2.4 (Always On Mode)**, you can load optional add-on tools directly from your SD card with no USB cable or camera reflash required. Official plugins run strictly in temporary RAM and are 100% reversible by removing the files from your SD card.
 
-* **Live Synchro Scan (`SYNCHRO.S5P`):** Fine-tune shutter speed in **±0.1 Hz** steps right inside `ANGLE/ISO` mode (keeping proper ISO values on screen), with automatic frame-rate detection (including True 24p Open Gate and True 48p), live adjustment while recording, and a flicker-free top-bar readout.
+* **Live Synchro Scan (`SYNCHRO.S5P`):** Fine-tune shutter speed in **±0.1 Hz** steps right inside `ANGLE/ISO` mode (keeping proper ISO values on screen), with automatic frame-rate detection (including True 24p Open Gate and True 48p) and live adjustment while recording.
 * **Gyroflow Stabilization (`GYROFLOW.S5P`):** Automatically saves a matching `.gcsv` motion sidecar file next to every video clip for Gyroflow (30-minute sidecar buffer per clip; does not limit video recording time).
 * **1-Tap False Color (`FALSECLR.S5P`):** Turns your V-Log View Assist Fn button into an instant LCD toggle between Rec.709 and calibrated V-Log False Color (HDMI and Playback stay completely clean).
 * **Open Plugin SDK (API v1.1):** Build and share your own `.S5P` plugins in C with access to lifecycle hooks, synchronous LCD overlays, 500 Hz IMU telemetry, lens/exposure/health/audio readouts, Synchro Scan, and Dual Native ISO control.
