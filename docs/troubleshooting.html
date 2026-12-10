@@ -212,9 +212,23 @@
       </div>
     </section>
 
-    <section class="faq-card" id="flicker-48p">
-      <h2>How do I avoid indoor flicker at 48.00p?</h2>
-      <p class="faq-summary">Under 60&nbsp;Hz indoor LEDs or fluorescent lights, a standard 180&deg; shutter (1/96s) at 48.00p can show banding. Switch your shutter angle to <strong>144&deg; (1/120s)</strong> or <strong>288&deg; (1/60s)</strong> for flicker-free indoor shooting.</p>
+    <section class="faq-card" id="plugins">
+      <h2>How do S5 Plugins and the SDK work?</h2>
+      <p class="faq-summary">Plugins are tiny add-on tools (like Gyroflow stabilization, False Color, and Live Synchro Scan) that load straight from your SD card. No USB cable or camera reflash needed.</p>
+      <div class="faq-body">
+        <div class="kv-row">
+          <span class="kv-key">What you need</span>
+          <span class="kv-val"><strong>S5 Unlocker v2.4</strong> installed in <strong>Always On Mode</strong>. Copy <code>S5U.BIN</code> and the <code>S5PLUG</code> folder to your SD card, put it in Slot 1 or Slot 2, and turn the camera on. <em>(Plugins do not work in Temporary Mode.)</em></span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Are they safe?</span>
+          <span class="kv-val">Yes. Official plugins only run in temporary camera memory (RAM) and never write to your camera's internal storage. Delete the files from your SD card and restart to remove them.</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Build your own</span>
+          <span class="kv-val">Developers can write custom plugins in C using the open Plugin SDK. See the <a href="plugins.html">Plugins &amp; SDK page</a> for downloads, setup steps, and developer docs.</span>
+        </div>
+      </div>
     </section>
 
     <section class="faq-card" id="sd-cards">
