@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<!--
+MIT License
+
+Copyright (c) 2026 Riley Deacon (rileydeacon.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S5 Unlocker &middot; Read-Only Diagnostics</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='0' fill='%23151515'/%3E%3Crect x='24' y='34' width='60' height='40' rx='0' fill='none' stroke='%23C1C1C1' stroke-width='4'/%3E%3Ccircle cx='54' cy='54' r='6.5' fill='%23B8212F'/%3E%3C/svg%3E">
+<style>
+  /* Baxter Design Language — S5 Unlocker Diagnostics */
+  :root {
+    --board:       #0B0B0B;
+    --ground:      #0E0E0E;
+    --well:        #141414;
+    --surface:     #151515;
+    --panel:       #1E1E1E;
+    --hover:       #242424;
+    --open:        #2D2D2D;
+    --on:          #3A3A3A;
+    --pressed:     #525252;
+    --edge:        #717171;
+    --dim:         #989898;
+    --light:       #C1C1C1;
+    --needle:      #E8E8E8;
+    --signal:      #B8212F;
+    --signal-soft: rgba(184, 33, 47, 0.14);
+    --ok-fg:       #6FD491;
+    --ok-bg:       rgba(111, 212, 145, 0.10);
+    --ok-bd:       rgba(111, 212, 145, 0.34);
+    --warn-fg:     #E7B85B;
+    --warn-bg:     rgba(231, 184, 91, 0.11);
+    --warn-bd:     rgba(231, 184, 91, 0.36);
+    --err-fg:      #F5B7BC;
+    --err-bg:      rgba(184, 33, 47, 0.16);
+    --err-bd:      rgba(184, 33, 47, 0.48);
+    --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+    --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--board);
+    color: var(--light);
+    font-family: var(--sans);
+    text-wrap: pretty;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(900px 520px at 50% 32%, rgba(255,255,255,0.025), transparent 70%),
+      var(--board);
+  }
+  .hidden { display: none !important; }
+  p, li { text-wrap: pretty; }
+
+  /* Top Chrome (matches index.html) */
+  .topbar {
+    width: 100%; max-width: 1040px; margin: 0 auto;
+    padding: 22px 28px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand-wrap {
+    display: flex; align-items: center; gap: 11px;
+    text-decoration: none;
+  }
+  .brand-mark { width: 28px; height: 20px; display: block; flex-shrink: 0; }
+  .brand {
+    margin: 0; font-size: 16px; font-weight: 500;
+    color: var(--needle); letter-spacing: -0.015em;
+  }
+  .brand-ver {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    color: var(--dim); padding: 2px 6px; margin-left: 6px;
+    background: var(--surface); border: 1px solid var(--hover); vertical-align: middle;
+  }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .nav-link {
+    font-size: 12.5px; color: var(--dim); text-decoration: none;
+    padding: 6px 11px; background: var(--surface); border: 1px solid var(--hover);
+    transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+  }
+  .nav-link:hover { color: var(--needle); border-color: var(--open); }
+  .status {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px; background: var(--surface); border: 1px solid var(--hover);
+    font-size: 12.5px; color: var(--dim);
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .status.ready { color: var(--light); border-color: var(--open); }
+  .status.ok    { color: var(--needle); border-color: var(--on); }
+  .status.err   { color: var(--err-fg); border-color: var(--err-bd); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--edge); flex-shrink: 0; }
+  .dot.ready { background: var(--light); }
+  .dot.ok    { background: var(--ok-fg); }
+  .dot.err   { background: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft); }
+
+  /* Centered Viewport */
+  .viewport {
+    flex: 1; display: flex; align-items: flex-start; justify-content: center;
+    padding: 34px 24px 52px;
+  }
+  .stage-card { width: 100%; max-width: 740px; animation: stepEnter 0.32s var(--ease) both; }
+  @keyframes stepEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typography */
+  .kicker {
+    display: inline-block;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--light);
+    padding: 3px 8px; background: var(--surface); border: 1px solid var(--open);
+    margin: 0 0 14px;
+  }
+  .headline {
+    margin: 0; font-size: 28px; font-weight: 500; line-height: 1.18;
+    color: var(--needle); letter-spacing: -0.025em; text-wrap: balance;
+  }
+  .lead {
+    margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--dim);
+  }
+
+  /* 3-Step Prep Grid */
+  .prep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 20px; }
+  @media (max-width: 640px) { .prep-grid { grid-template-columns: 1fr; } }
+  .prep-item { background: var(--surface); border: 1px solid var(--hover); padding: 15px 16px; text-align: left; }
+  .prep-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; background: var(--hover); color: var(--needle);
+    font-family: var(--mono); font-size: 11px; font-weight: 500; margin-bottom: 10px;
+  }
+  .prep-title { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--needle); }
+  .prep-desc  { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+  .prep-desc strong { color: var(--light); font-weight: 500; }
+
+  /* Troubleshooting Focus Selector */
+  .focus-bar {
+    background: var(--surface); border: 1px solid var(--hover);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .focus-label-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .focus-label {
+    font-size: 13.5px; font-weight: 500; color: var(--needle);
+  }
+  .focus-sub {
+    font-size: 12px; color: var(--dim);
+  }
+  .focus-select {
+    appearance: none;
+    background: var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' fill='none' stroke='%23989898' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 11px center;
+    color: var(--needle);
+    border: 1px solid var(--open);
+    padding: 9px 32px 9px 12px;
+    font-family: var(--sans); font-size: 13px; font-weight: 500;
+    cursor: pointer; min-width: 240px;
+    transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+  }
+  .focus-select:hover { border-color: var(--pressed); background-color: var(--panel); }
+  .focus-select:focus { outline: none; border-color: var(--light); }
+  @media (max-width: 600px) { .focus-select { width: 100%; } }
+
+  /* Actions & Buttons */
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+  .btn-primary, .btn-secondary, .btn-subtle {
+    appearance: none; border-radius: 0; padding: 11px 18px; font-family: var(--sans);
+    font-size: 13.5px; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease), transform 0.16s var(--ease);
+  }
+  .btn-primary:disabled, .btn-secondary:disabled, .btn-subtle:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
+  .btn-primary { background: var(--needle); color: var(--board); border: 1px solid var(--needle); }
+  .btn-primary:hover:not(:disabled) { background: #FFFFFF; transform: translateY(-1px); }
+  .btn-secondary { background: var(--panel); color: var(--light); border: 1px solid var(--open); }
+  .btn-secondary:hover:not(:disabled) { background: var(--open); color: var(--needle); }
+  .btn-subtle { background: transparent; color: var(--dim); border: 1px solid transparent; padding: 11px 12px; }
+  .btn-subtle:hover:not(:disabled) { color: var(--needle); }
+
+  /* Progress & Status Hint */
+  .prog { height: 3px; background: var(--well); border: 1px solid var(--hover); margin-top: 16px; overflow: hidden; }
+  .prog-bar { height: 100%; width: 0%; background: var(--signal); transition: width 0.14s linear; }
+  .hint-msg {
+    margin: 12px 0 0; font-family: var(--mono); font-size: 12px;
+    line-height: 1.5; color: var(--dim);
+  }
+  .hint-msg.ok  { color: var(--needle); }
+  .hint-msg.err { color: var(--err-fg); }
+
+  /* Results Panel & Health Summary Table */
+  .panel-block {
+    margin-top: 24px; background: var(--surface); border: 1px solid var(--hover);
+    padding: 20px;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .panel-title {
+    margin: 0; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim);
+  }
+  .panel-meta {
+    font-family: var(--mono); font-size: 11px; color: var(--edge);
+  }
+
+  .health-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--well); border: 1px solid var(--hover);
+  }
+  .health-table th {
+    text-align: left; padding: 9px 12px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim);
+    border-bottom: 1px solid var(--hover); background: var(--ground);
+  }
+  .health-table td {
+    padding: 11px 12px; font-size: 13px; line-height: 1.45;
+    border-bottom: 1px solid var(--hover); vertical-align: top;
+  }
+  .health-table tr:last-child td { border-bottom: none; }
+  .health-table tr.is-focus td:first-child {
+    box-shadow: inset 2px 0 0 var(--signal);
+  }
+  .health-table tr.is-focus {
+    background: rgba(255, 255, 255, 0.018);
+  }
+  .check-name {
+    font-weight: 500; color: var(--needle); white-space: nowrap;
+  }
+  .focus-pill {
+    display: inline-block; margin-left: 6px; padding: 1px 5px;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--err-fg);
+    background: var(--signal-soft); border: 1px solid rgba(184, 33, 47, 0.35);
+    vertical-align: middle;
+  }
+  .check-detail { color: var(--light); }
+  .check-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--dim); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px; font-family: var(--mono); font-size: 11px; font-weight: 500;
+    white-space: nowrap; border: 1px solid var(--open);
+    background: var(--surface); color: var(--light);
+  }
+  .badge::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--edge); flex-shrink: 0;
+  }
+  .badge.ok   { color: var(--ok-fg); background: var(--ok-bg); border-color: var(--ok-bd); }
+  .badge.ok::before   { background: var(--ok-fg); }
+  .badge.warn { color: var(--warn-fg); background: var(--warn-bg); border-color: var(--warn-bd); }
+  .badge.warn::before { background: var(--warn-fg); }
+  .badge.err  { color: var(--err-fg); background: var(--err-bg); border-color: var(--err-bd); }
+  .badge.err::before  { background: var(--signal); }
+
+  @media (max-width: 600px) {
+    .health-table thead { display: none; }
+    .health-table, .health-table tbody, .health-table tr, .health-table td { display: block; width: 100%; }
+    .health-table tr { border-bottom: 1px solid var(--hover); padding: 8px 0; }
+    .health-table td { border-bottom: none; padding: 4px 12px; }
+    .check-name { white-space: normal; }
+  }
+
+  .report-details { margin-top: 16px; background: var(--well); border: 1px solid var(--hover); }
+  .report-details summary {
+    padding: 10px 12px; font-family: var(--mono); font-size: 11.5px;
+    color: var(--dim); cursor: pointer; user-select: none; list-style: none;
+  }
+  .report-details summary:hover { color: var(--light); }
+  textarea {
+    display: block; width: 100%; min-height: 240px;
+    background: var(--board); color: var(--light);
+    border: none; border-top: 1px solid var(--hover);
+    padding: 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.45;
+    resize: vertical; outline: none;
+  }
+  .privacy-note {
+    margin: 12px 0 0; font-size: 12px; color: var(--edge); line-height: 1.5;
+  }
+
+  .app-footer {
+    text-align: center; padding: 14px 24px 20px; font-size: 11.5px; color: var(--dim);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .app-footer a {
+    color: var(--dim); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .app-footer a:hover { color: var(--light); }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand-wrap" href="./index.html">
+      <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="18" fill="none" stroke="#C1C1C1" stroke-width="1.5"/>
+        <circle cx="14" cy="10" r="2.6" fill="#B8212F"/>
+      </svg>
+      <h1 class="brand">S5 Unlocker <span class="brand-ver">Diagnostics</span></h1>
+    </a>
+    <div class="topbar-right">
+      <a class="nav-link" href="./index.html">&larr; Installer</a>
+      <div id="statusWrap" class="status">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusLabel">Read-Only</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="viewport">
+    <section class="stage-card">
+      <span class="kicker">100% Read-Only &middot; Zero Camera Writes</span>
+      <h2 class="headline">Camera Health &amp; Bug-Report Diagnostics</h2>
+      <p class="lead">Captures a read-only snapshot of your Lumix S5 or S5D (Firmware 2.9) over Chrome WebUSB Service Mode &mdash; covering Always On boot status, SD plugin loading, 3K Open Gate area flags, anamorphic de&#8209;squeeze, and playback patches. Contains zero memory-write or flash-write code.</p>
+
+      <div class="prep-grid">
+        <div class="prep-item">
+          <span class="prep-num">1</span>
+          <p class="prep-title">Single Shot &amp; power off</p>
+          <p class="prep-desc">Turn the top&#8209;left dial to <strong>Single Shot</strong>, then switch the camera off.</p>
+        </div>
+        <div class="prep-item">
+          <span class="prep-num">2</span>
+          <p class="prep-title">Hold Playback + AF ON</p>
+          <p class="prep-desc">Hold <strong>Playback + AF ON</strong> while turning the camera on to enter Service Mode.</p>
+        </div>
+        <div class="prep-item">
+          <span class="prep-num">3</span>
+          <p class="prep-title">Plug in USB&#8209;C</p>
+          <p class="prep-desc">Close any open S5 Unlocker tab, plug in USB&#8209;C, and click <strong>Connect &amp; Run Read-Only Scan</strong>.</p>
+        </div>
+      </div>
+
+      <div class="focus-bar">
+        <div class="focus-label-wrap">
+          <label class="focus-label" for="categorySelect">What are you troubleshooting?</label>
+          <span class="focus-sub">Always runs the full scan &mdash; highlights the most relevant checks at the top.</span>
+        </div>
+        <select id="categorySelect" class="focus-select">
+          <option value="general">General / All Checks</option>
+          <option value="plugins">Plugins Not Loading</option>
+          <option value="og3k_crop">3K Open Gate Crop</option>
+          <option value="anamorphic">Anamorphic De-Squeeze Missing</option>
+          <option value="playback_modes">Playback / Video Modes</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="btnScan" class="btn-primary" type="button">Connect &amp; Run Read-Only Scan</button>
+        <button id="btnCopyIssue" class="btn-secondary" type="button" disabled>Copy GitHub Issue Summary</button>
+        <button id="btnDownload" class="btn-secondary" type="button" disabled>Download JSON</button>
+        <button id="btnDisconnect" class="btn-subtle" type="button" disabled>Disconnect</button>
+      </div>
+
+      <div id="progWrap" class="prog hidden"><div id="progBar" class="prog-bar"></div></div>
+      <p id="statusHint" class="hint-msg">Ready. Open in desktop Chrome or Edge, boot your S5 / S5D in Service Mode, and click Connect &amp; Run Read-Only Scan.</p>
+
+      <div id="resultsPanel" class="panel-block hidden">
+        <div class="panel-head">
+          <p class="panel-title">Health Summary</p>
+          <span id="scanMeta" class="panel-meta"></span>
+        </div>
+
+        <table class="health-table">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="healthBody"></tbody>
+        </table>
+
+        <details class="report-details">
+          <summary>Raw Telemetry Report (JSON)</summary>
+          <textarea id="reportBox" readonly></textarea>
+        </details>
+        <p class="privacy-note">100% client-side and read-only. No serial number, photos, or personal data are read &mdash; only USB product descriptors and verified read-only firmware/runtime telemetry.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    S5 Unlocker Read-Only Diagnostics &middot; <a href="./troubleshooting.html">Troubleshooting &amp; FAQ</a> &middot; MIT License
+  </footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const VID = 0x04DA;
+  const PID = 0x2370;
+
+  // Hard address safety fence: never touch MMIO (0x60000000..0x7FFFFFFF).
+  const MMIO_LO = 0x60000000;
+  const MMIO_HI = 0x7FFFFFFF;
+
+  const CATEGORY_LABELS = {
+    general: 'General / All Checks',
+    plugins: 'Plugins Not Loading',
+    og3k_crop: '3K Open Gate Crop',
+    anamorphic: 'Anamorphic De-Squeeze Missing',
+    playback_modes: 'Playback / Video Modes',
+  };
+
+  // Which Health Summary row keys to pin & highlight per troubleshooting category
+  const CATEGORY_FOCUS = {
+    general: [],
+    plugins: ['always_on', 'sd_loader', 'plugin_runtime', 'hook_cave'],
+    og3k_crop: ['og3k_area', 'og3k_hooks', 'video_state', 'always_on'],
+    anamorphic: ['anamorphic', 'always_on', 'camera_region'],
+    playback_modes: ['playback_patch', 'video_state', 'camera_region', 'always_on'],
+  };
+
+  const SD_LOADER_RC_NAMES = {
+    0x00000000: 'RC_OK',
+    0xBAD5D001: 'RC_NO_FILE',
+    0xBAD52300: 'RC_SKIPPED_V23_ERR',
+    0xBAD53001: 'RC_BAD_HYBRID_SIG',
+    0xBAD5D002: 'RC_SHORT_HDR',
+    0xBAD50EAD: 'RC_BAD_HDR',
+    0xBAD51200: 'RC_BAD_SIZE',
+    0xBAD5D003: 'RC_SHORT_BODY',
+    0xBAD57A11: 'RC_TRAILING_DATA',
+    0xBAD5C3C0: 'RC_BAD_CRC',
+    0xBAD554A0: 'RC_BAD_SHA',
+    0xBAD5D004: 'RC_FILE_IO',
+  };
+
+  const SYS_FREQ_NAMES = {
+    0: 'NTSC (59.94 Hz)',
+    1: 'PAL (50.00 Hz)',
+    2: 'Cinema (24.00 Hz)',
+  };
+
+  const PHOTO_STYLE_NAMES = {
+    0x00: 'Standard',
+    0x01: 'Vivid',
+    0x02: 'Natural',
+    0x03: 'Flat',
+    0x04: 'Landscape',
+    0x05: 'Portrait',
+    0x06: 'Monochrome',
+    0x07: 'L.Monochrome',
+    0x08: 'L.Monochrome D',
+    0x09: 'Like709',
+    0x0A: 'V-Log',
+    0x0B: 'HLG / Like2100',
+    0x0E: 'Cinelike V2',
+    0x0F: 'Cinelike D2',
+  };
+
+  const SS_GAIN_NAMES = {
+    0: 'SEC / ISO',
+    1: 'ANGLE / ISO',
+    2: 'SEC / dB',
+  };
+
+  let dev = null;
+  let epOut = 0;
+  let epIn = 0;
+  let busy = false;
+  let lastReport = null;
+  let lastReportText = '';
+  let lastSummaryRows = [];
+
+  const $ = id => document.getElementById(id);
+  const hex2 = v => '0x' + ((v >>> 0) & 0xFF).toString(16).toUpperCase().padStart(2, '0');
+  const hex4 = v => '0x' + ((v >>> 0) & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+  const hex8 = v => '0x' + (v >>> 0).toString(16).toUpperCase().padStart(8, '0');
+
+  function setStatus(label, cls, hintMsg, hintCls = '') {
+    $('statusLabel').textContent = label;
+    $('statusWrap').className = 'status' + (cls ? ' ' + cls : '');
+    $('statusDot').className = 'dot' + (cls ? ' ' + cls : '');
+    if (hintMsg !== undefined) {
+      $('statusHint').textContent = hintMsg;
+      $('statusHint').className = 'hint-msg' + (hintCls ? ' ' + hintCls : '');
+    }
+  }
+
+  function setProg(pct) {
+    if (pct === null) {
+      $('progWrap').classList.add('hidden');
+      $('progBar').style.width = '0%';
+    } else {
+      $('progWrap').classList.remove('hidden');
+      $('progBar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    }
+  }
+
+  function decodeAsciiFromU16s(u16s) {
+    let s = '';
+    for (const w of u16s) {
+      const b0 = w & 0xFF, b1 = (w >>> 8) & 0xFF;
+      if (b0 === 0) break;
+      s += (b0 >= 0x20 && b0 <= 0x7E) ? String.fromCharCode(b0) : '.';
+      if (b1 === 0) break;
+      s += (b1 >= 0x20 && b1 <= 0x7E) ? String.fromCharCode(b1) : '.';
+    }
+    return s;
+  }
+
+  function decodeAscii4(u32) {
+    let s = '';
+    for (let i = 0; i < 4; i++) {
+      const b = (u32 >>> (i * 8)) & 0xFF;
+      s += (b >= 0x20 && b <= 0x7E) ? String.fromCharCode(b) : '.';
+    }
+    return s;
+  }
+
+  function formatTimestampFilename(d) {
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  }
+
+  // --- Pure Read-Only Service Mode Transport (opcode 0x9B only; zero write paths) ---
+  function frameSum(a, len = a.length) {
+    let s = 0;
+    for (let i = 1; i + 2 < len; i++) s = (s + a[i]) & 0xFF;
+    return s;
+  }
+
+  async function prepare(index) {
+    const r = await dev.controlTransferOut({
+      requestType: 'vendor',
+      recipient: 'device',
+      request: 0,
+      value: 0,
+      index
+    });
+    if (r.status !== 'ok') throw new Error('USB prepare failed');
+  }
+
+  async function readHalf(addr) {
+    const uaddr = addr >>> 0;
+    if (uaddr >= MMIO_LO && uaddr <= MMIO_HI) {
+      throw new Error('Blocked unsafe MMIO read at ' + hex8(uaddr));
+    }
+    const tx = new Uint8Array(16);
+    tx[0] = 8; tx[2] = 0xFF; tx[3] = 0x9B;
+    tx[4] = uaddr & 255;
+    tx[5] = (uaddr >>> 8) & 255;
+    tx[6] = (uaddr >>> 16) & 255;
+    tx[7] = (uaddr >>> 24) & 255;
+    tx[14] = frameSum(tx);
+    await prepare(0);
+    const wr = await dev.transferOut(epOut, tx);
+    if (wr.status !== 'ok') throw new Error('USB transferOut failed');
+    await prepare(1);
+    const t = await dev.transferIn(epIn, 64);
+    if (t.status !== 'ok' || t.data.byteLength !== 1 || t.data.getUint8(0) !== 8) {
+      throw new Error('Bad read ack at ' + hex8(uaddr));
+    }
+    await prepare(1);
+    const r = await dev.transferIn(epIn, 64);
+    if (r.status !== 'ok' || r.data.byteLength !== 16) {
+      throw new Error('Bad read length at ' + hex8(uaddr));
+    }
+    const rx = new Uint8Array(r.data.buffer, r.data.byteOffset, 16);
+    if (rx[0] !== 8 || rx[2] !== 0xFF || rx[3] !== 0x36 || rx[14] !== frameSum(rx) || rx[15] !== 0) {
+      throw new Error('Bad read checksum at ' + hex8(uaddr));
+    }
+    return rx[4] | (rx[5] << 8);
+  }
+
+  async function readU16Range(startAddr, count) {
+    const out = [];
+    for (let i = 0; i < count; i++) out.push(await readHalf((startAddr + i * 2) >>> 0));
+    return out;
+  }
+
+  async function readU32Range(startAddr, count) {
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const a = (startAddr + i * 4) >>> 0;
+      const lo = await readHalf(a);
+      const hi = await readHalf((a + 2) >>> 0);
+      out.push((lo | (hi << 16)) >>> 0);
+    }
+    return out;
+  }
+
+  async function readU8(addr) {
+    const w = await readHalf((addr & ~1) >>> 0);
+    return (addr & 1) ? ((w >>> 8) & 0xFF) : (w & 0xFF);
+  }
+
+  async function safeBlock(stepIdx, totalSteps, label, fn) {
+    setProg(Math.round(((stepIdx - 0.5) / totalSteps) * 100));
+    setStatus('Scanning', 'ready', `Reading ${label}…`);
+    try {
+      const res = await fn();
+      setProg(Math.round((stepIdx / totalSteps) * 100));
+      return res;
+    } catch (e) {
+      setProg(Math.round((stepIdx / totalSteps) * 100));
+      return { error: e.message || String(e) };
+    }
+  }
+
+  async function resetUsbHandle(target = dev) {
+    if (target) {
+      try { if (target.opened) await target.close(); } catch (_) {}
+    }
+    if (target === dev) {
+      dev = null; epOut = 0; epIn = 0;
+      $('btnDisconnect').disabled = true;
+    }
+  }
+
+  async function ensureConnected() {
+    if (dev && dev.opened && epOut && epIn) return;
+    await resetUsbHandle(dev);
+
+    setStatus('Connecting', 'ready', 'Select your Lumix camera in the Chrome USB popup…');
+    const d = await navigator.usb.requestDevice({ filters: [{ vendorId: VID, productId: PID }] });
+    let outEp = 0, inEp = 0;
+    try {
+      if (!d.opened) await d.open();
+      if (!d.configuration) await d.selectConfiguration(1);
+      await d.claimInterface(0);
+      for (const ep of (d.configuration?.interfaces?.[0]?.alternate?.endpoints || [])) {
+        if (ep.type === 'bulk' && ep.direction === 'out' && !outEp) outEp = ep.endpointNumber;
+        if (ep.type === 'bulk' && ep.direction === 'in' && !inEp) inEp = ep.endpointNumber;
+      }
+      if (!outEp || !inEp) {
+        throw new Error('Bulk USB endpoints not found — confirm Single Shot dial + Playback + AF ON (Service Mode)');
+      }
+      dev = d; epOut = outEp; epIn = inEp;
+      $('btnDisconnect').disabled = false;
+    } catch (e) {
+      try { if (d.opened) await d.close(); } catch (_) {}
+      dev = null; epOut = 0; epIn = 0;
+      $('btnDisconnect').disabled = true;
+      throw e;
+    }
+  }
+
+  function decodeHookPair(pair, stk0, stk1) {
+    if (pair[0] === stk0 && pair[1] === stk1) return 'STOCK';
+    if ((pair[0] & 0xF800) === 0xF000 && (pair[1] & 0xD000) === 0x9000) return 'HOOKED';
+    return 'OTHER';
+  }
+
+  function decodeQidLabel(qidRaw) {
+    const base = qidRaw & 0x7FFF;
+    const px = (qidRaw & 0x8000) !== 0;
+    const names = {
+      0x00ED: '6K Open Gate 24p/25p',
+      0x008B: '3K Open Gate 59.94p',
+      0x008C: '3K Open Gate 50.00p',
+      0x009D: '3K Open Gate 48.00p',
+      0x00F1: '5.9K / CinemaScope 24p',
+      0x00F3: '5.9K / CinemaScope 25p',
+      0x008E: 'CinemaScope C4K 48p',
+      0x009E: 'Super35 4K 48p',
+      0x0099: 'C4K True 24p',
+      0x00AB: '4K UHD True 24p',
+      0x009B: '4K 59.94p',
+      0x009C: '4K 50.00p',
+    };
+    const nm = names[base] || 'Mode ' + hex4(base);
+    return `${nm} (${px ? 'Pixel/Pixel' : 'Full / APS-C'})`;
+  }
+
+  function decodeSdRc(rc) {
+    const u = rc >>> 0;
+    return SD_LOADER_RC_NAMES[u] || ('UNKNOWN_' + hex8(u));
+  }
+
+  function decodeCaveSlot(words, wordIdx) {
+    const w0 = words[wordIdx];
+    const w1 = words[wordIdx + 1];
+    if (w0 === 0xF000F8DF) {
+      return { active: true, kind: 'trampoline', target: hex8(w1) };
+    }
+    if (w0 === 0xFFFFFFFF && w1 === 0xFFFFFFFF) {
+      return { active: false, kind: 'empty', target: null };
+    }
+    return { active: w0 !== 0 || w1 !== 0, kind: 'raw', words: [hex8(w0), hex8(w1)] };
+  }
+
+  function buildHealthSummary(report) {
+    const rows = [];
+    const r = report.blocks || {};
+
+    // 1. Camera Identity & Region
+    const id = r.camera_identity_region || {};
+    if (id.error) {
+      rows.push({ key: 'camera_region', name: 'Camera & Firmware', tone: 'err', badge: 'Read Error', detail: id.error });
+    } else {
+      const uiF = SYS_FREQ_NAMES[id.ui_sys_freq_08CC59EC] || `Code ${id.ui_sys_freq_08CC59EC}`;
+      const sysF = SYS_FREQ_NAMES[id.sys_freq_08AAA560] || `Code ${id.sys_freq_08AAA560}`;
+      const regionNote = (id.sys_freq_08AAA560 === 1 && id.ui_sys_freq_08CC59EC === 0)
+        ? 'EU / PAL-region body currently set to NTSC 59.94 Hz'
+        : `UI: ${uiF} · Body base: ${sysF}`;
+      rows.push({
+        key: 'camera_region',
+        name: 'Camera & Region',
+        tone: id.fw29_sig_match ? 'ok' : 'err',
+        badge: id.fw29_sig_match ? 'FW 2.9 Verified' : 'FW Mismatch',
+        detail: `${report.usb.productName || 'Lumix S5 / S5D'} (${id.model_ascii || 'Unknown'})`,
+        sub: regionNote,
+      });
+    }
+
+    // 2. Always On Boot Loader
+    const pb = r.always_on_boot_loader || {};
+    if (pb.error) {
+      rows.push({ key: 'always_on', name: 'Always On Boot Loader', tone: 'err', badge: 'Read Error', detail: pb.error });
+    } else {
+      const hasV24 = pb.v24_meta?.magic_ascii === 'S521';
+      const hasV30 = pb.v30_hybrid_meta?.magic_ascii === 'S530';
+      const ran = pb.v24_meta?.telem_ran === 1;
+      const rcOk = pb.v24_meta?.telem_rc === 0;
+      let tone = 'info', badge = 'Stock (Not Installed)', detail = 'No Always On image detected in boot memory.';
+      if (hasV24 && ran && rcOk) {
+        tone = 'ok';
+        badge = hasV30 ? 'Active (v2.5+ Hybrid)' : 'Active (Legacy v2.x)';
+        detail = pb.boot_hook_state === 'stock'
+          ? 'Boot loader ran cleanly and restored the stock hook.'
+          : 'Boot loader telemetry reports OK (hook still armed).';
+      } else if (hasV24 && !ran) {
+        tone = 'warn';
+        badge = 'Armed (Waiting for Menu)';
+        detail = 'Always On is installed but has not triggered since cold boot. Open Menu → Video → Rec Quality once.';
+      } else if (hasV24 && !rcOk) {
+        tone = 'err';
+        badge = 'Loader Error';
+        detail = 'Always On loader exited with a non-zero status code. Check raw JSON telemetry.';
+      }
+      rows.push({
+        key: 'always_on',
+        name: 'Always On Boot Loader',
+        tone,
+        badge,
+        detail,
+        sub: hasV30 ? 'Hybrid SD plugin loader stage present (16 KiB)' : (hasV24 ? '12 KiB video-only layout (upgrade to v2.5+ for plugins)' : ''),
+      });
+
+      // 2b. SD Plugin Loader Telemetry
+      const sd = pb.sd_loader_telem || {};
+      if (!hasV30) {
+        rows.push({
+          key: 'sd_loader',
+          name: 'SD Plugin Loader',
+          tone: 'warn',
+          badge: 'Not Installed',
+          detail: 'Requires Always On v2.5+ (16 KiB Hybrid) to load plugins from SD.',
+        });
+      } else if (sd.ran === 0) {
+        rows.push({
+          key: 'sd_loader',
+          name: 'SD Plugin Loader',
+          tone: 'warn',
+          badge: 'Not Run Yet',
+          detail: 'Open Menu → Video → Rec Quality once after cold boot to trigger SD plugin loading.',
+        });
+      } else {
+        const rcName = sd.rc_name || 'UNKNOWN';
+        const slotTxt = sd.loaded_slot === 2 ? 'Slot 2 (B:)' : (sd.loaded_slot === 1 ? 'Slot 1 (A:)' : 'None');
+        let sTone = 'err';
+        let sDetail = `Loader returned ${rcName}.`;
+        if (rcName === 'RC_OK') {
+          sTone = 'ok';
+          sDetail = `Loaded S5U.BIN from ${slotTxt} (${sd.payload_len} bytes).`;
+        } else if (rcName === 'RC_NO_FILE') {
+          sTone = 'warn';
+          sDetail = 'No S5U.BIN found on Slot 2 or Slot 1 root. Copy S5U.BIN to the root of your SD card.';
+        } else if (rcName === 'RC_BAD_CRC' || rcName === 'RC_BAD_SHA') {
+          sDetail = 'S5U.BIN failed integrity verification. Re-download and re-copy S5U.BIN to your SD card.';
+        } else if (rcName === 'RC_SKIPPED_V23_ERR') {
+          sDetail = 'Skipped because the main video-mode loader reported an error.';
+        }
+        rows.push({
+          key: 'sd_loader',
+          name: 'SD Plugin Loader',
+          tone: sTone,
+          badge: rcName,
+          detail: sDetail,
+        });
+      }
+    }
+
+    // 3. Plugin Runtime Health
+    const pr = r.plugin_runtime || {};
+    if (pr.error) {
+      rows.push({ key: 'plugin_runtime', name: 'Plugin Runtime', tone: 'err', badge: 'Read Error', detail: pr.error });
+    } else {
+      const m = pr.mutable_hdr || {};
+      const rt = pr.rt_state || {};
+      const cl = pr.cinelook || {};
+      const active = m.v3_magic_ascii === 'S5U1';
+      if (!active) {
+        rows.push({
+          key: 'plugin_runtime',
+          name: 'Plugin Runtime',
+          tone: 'info',
+          badge: 'Inactive',
+          detail: 'S5U.BIN host is not currently running in RAM.',
+        });
+      } else {
+        const pCount = m.plugin_count || 0;
+        const names = (pr.loaded_plugins || []).map(p => p.name).filter(Boolean);
+        const stage2 = pr.stage2_present ? 'Stage-2 Core active' : 'Stage-1 Host';
+        const workerOk = (m.worker_tid || 0) > 0 && (m.worker_ticks || 0) > 0;
+        const feats = [];
+        if (rt.falseclr_enabled) feats.push(`False Color (LUT ${rt.falseclr_lut_slot})`);
+        if (rt.synchro_enabled) feats.push(`Synchro Scan (${(rt.synchro_target_dhz / 10).toFixed(1)} Hz)`);
+        if (cl.enable) feats.push(`CineLook (style ${PHOTO_STYLE_NAMES[cl.target_style] || cl.target_style})`);
+        rows.push({
+          key: 'plugin_runtime',
+          name: 'Plugin Runtime',
+          tone: pCount > 0 ? 'ok' : 'warn',
+          badge: pCount > 0 ? `${pCount} Plugin${pCount === 1 ? '' : 's'} Loaded` : '0 Plugins Loaded',
+          detail: names.length ? `Loaded: ${names.join(', ')}` : 'Host is running, but no .S5P plugins were found in S5PLUG/.',
+          sub: `${stage2} · Worker: ${workerOk ? `alive (${m.worker_ticks} ticks)` : 'idle'}${feats.length ? ' · ' + feats.join(', ') : ''}`,
+        });
+      }
+    }
+
+    // 4. Video Modes, 3K Open Gate & Playback Patches
+    const vm = r.video_modes_and_patches || {};
+    if (vm.error) {
+      rows.push({ key: 'video_state', name: 'Video Mode & Settings', tone: 'err', badge: 'Read Error', detail: vm.error });
+    } else {
+      const lv = vm.live_settings || {};
+      const areaName = lv.image_area_08CC1D84 === 0 ? 'FULL' : (lv.image_area_08CC1D84 === 1 ? 'APS-C' : (lv.image_area_08CC1D84 === 2 ? 'PIXEL/PIXEL' : `Code ${lv.image_area_08CC1D84}`));
+      const styleName = PHOTO_STYLE_NAMES[lv.photo_style_08CC185A] || `Style ${lv.photo_style_08CC185A}`;
+      const ssName = SS_GAIN_NAMES[lv.ss_gain_08CC561F] || `Mode ${lv.ss_gain_08CC561F}`;
+      rows.push({
+        key: 'video_state',
+        name: 'Active Video Settings',
+        tone: 'info',
+        badge: areaName,
+        detail: `${decodeQidLabel(lv.c_qid_08CC553A || 0)}`,
+        sub: `Photo Style: ${styleName} · SS/Gain: ${ssName}`,
+      });
+
+      // 3K Open Gate Area Flags
+      const mq = vm.mqt_area_flags || {};
+      const areaLabel = v => v === 2 ? 'FULL' : (v === 1 ? 'APS-C (Stock)' : `Code ${v}`);
+      const a60 = mq.og60_0x8B?.dram_c_08AA5610;
+      const a50 = mq.og50_0x8C?.dram_c_08AA5638;
+      const a48 = mq.og48_0x9D?.dram_c_08AA5930;
+      const anyFull = (a60 === 2 || a50 === 2 || a48 === 2);
+      const romDramMismatch = (
+        (mq.og60_0x8B && mq.og60_0x8B.rom_870C5FC8 !== mq.og60_0x8B.dram_c_08AA5610) ||
+        (mq.og50_0x8C && mq.og50_0x8C.rom_870C5FF0 !== mq.og50_0x8C.dram_c_08AA5638) ||
+        (mq.og48_0x9D && mq.og48_0x9D.rom_870C62E8 !== mq.og48_0x9D.dram_c_08AA5930)
+      );
+      rows.push({
+        key: 'og3k_area',
+        name: '3K Open Gate Area Flags',
+        tone: romDramMismatch ? 'err' : (anyFull ? 'ok' : 'warn'),
+        badge: romDramMismatch ? 'ROM/DRAM Mismatch' : (anyFull ? 'FULL' : 'Stock (APS-C)'),
+        detail: `60p: ${areaLabel(a60)} · 50p: ${areaLabel(a50)} · 48p: ${areaLabel(a48)}`,
+        sub: romDramMismatch ? 'ROM and live DRAM area flags disagree — cache or boot-order issue.' : 'Stock 3K Open Gate slots are APS-C until promoted to FULL.',
+      });
+
+      // 3K Open Gate Readout Hooks
+      const hk = vm.readout_hooks || {};
+      const w2Ok = hk.hook_w2_u?.state === 'HOOKED' && hk.hook_w2_c?.state === 'HOOKED';
+      const lutOk = hk.hook_lut_u?.state === 'HOOKED' && hk.hook_lut_c?.state === 'HOOKED';
+      const blobOk = !!hk.hooks_blob_ok;
+      let hkTone = 'info', hkBadge = 'Stock';
+      if (w2Ok && lutOk && blobOk) { hkTone = 'ok'; hkBadge = 'Active'; }
+      else if (lutOk && blobOk && !w2Ok) { hkTone = 'ok'; hkBadge = 'Active (CinemaScope)'; }
+      else if (hk.hook_w2_u?.state === 'HOOKED' || hk.hook_lut_u?.state === 'HOOKED') { hkTone = 'warn'; hkBadge = 'Partial / Cache Drift'; }
+      rows.push({
+        key: 'og3k_hooks',
+        name: 'Sensor Readout Hooks',
+        tone: hkTone,
+        badge: hkBadge,
+        detail: `LUT hook: ${hk.hook_lut_u?.state || '?'} · Readout hook: ${hk.hook_w2_u?.state || '?'} · Runtime code: ${blobOk ? 'Verified' : 'Not loaded'}`,
+      });
+
+      // 24p/48p Playback Patch
+      const pb24 = vm.playback_24p_48p || {};
+      const ntscOk = pb24.ntsc_patched;
+      const palOk = pb24.pal_patched;
+      let pTone = 'warn', pBadge = 'Stock';
+      if (ntscOk && palOk) { pTone = 'ok'; pBadge = 'Patched (NTSC + PAL/S5D)'; }
+      else if (ntscOk || palOk) { pTone = 'warn'; pBadge = ntscOk ? 'NTSC Only' : 'PAL/S5D Only'; }
+      rows.push({
+        key: 'playback_patch',
+        name: '24p/48p Playback Patch',
+        tone: pTone,
+        badge: pBadge,
+        detail: `NTSC branch: ${ntscOk ? 'Patched' : 'Stock'} · PAL / EU S5D branch: ${palOk ? 'Patched' : 'Stock'}`,
+        sub: (!palOk && id.sys_freq_08AAA560 === 1) ? 'EU / S5D bodies require the PAL branch patch for 24p/48p playback.' : '',
+      });
+    }
+
+    // 5. Anamorphic De-Squeeze
+    const ana = r.anamorphic_desqueeze || {};
+    if (ana.error) {
+      rows.push({ key: 'anamorphic', name: 'Anamorphic De-Squeeze', tone: 'err', badge: 'Read Error', detail: ana.error });
+    } else {
+      const u = ana.unlocked_count || 0;
+      const tot = ana.total_flags || 6;
+      const ru = ana.rom_unlocked_count || 0;
+      const rtot = ana.rom_total_flags || 6;
+      const allOk = (u === tot && ru === rtot);
+      rows.push({
+        key: 'anamorphic',
+        name: 'Anamorphic De-Squeeze',
+        tone: allOk ? 'ok' : (u === 0 && ru === 0 ? 'warn' : 'err'),
+        badge: allOk ? 'Unlocked (1.65x & 1.25x)' : (u === 0 && ru === 0 ? 'Stock (Hidden)' : `Partial (DRAM ${u}/${tot}, ROM ${ru}/${rtot})`),
+        detail: `DRAM ${u}/${tot} · ROM templates ${ru}/${rtot} unlocked for 1.65x and 1.25x de-squeeze.`,
+        sub: !allOk ? (u === tot && ru === 0 ? 'DRAM only — ROM templates unpatched (will reset on power-switch cycle).' : 'Open Menu → Video → Rec Quality once after cold boot if Always On is installed.') : '',
+      });
+    }
+
+    // 6. Hook Cave Map
+    const cave = r.hook_cave_map || {};
+    if (cave.error) {
+      rows.push({ key: 'hook_cave', name: 'Runtime Hook Cave', tone: 'err', badge: 'Read Error', detail: cave.error });
+    } else {
+      const activeList = cave.active_slots || [];
+      rows.push({
+        key: 'hook_cave',
+        name: 'Runtime Hook Cave',
+        tone: activeList.length > 0 ? 'ok' : 'info',
+        badge: activeList.length > 0 ? `${activeList.length} Active` : 'Empty (Stock)',
+        detail: activeList.length > 0 ? `Active hooks: ${activeList.join(', ')}` : 'No runtime plugin hooks are currently installed.',
+      });
+    }
+
+    return rows;
+  }
+
+  function renderHealthTable(rows) {
+    const cat = $('categorySelect').value || 'general';
+    const focusKeys = CATEGORY_FOCUS[cat] || [];
+    const focusSet = new Set(focusKeys);
+
+    // Order: focused rows first (in focusKeys order), then remaining rows
+    const ordered = [];
+    for (const fk of focusKeys) {
+      const match = rows.find(r => r.key === fk);
+      if (match) ordered.push({ ...match, focused: true });
+    }
+    for (const r of rows) {
+      if (!focusSet.has(r.key)) ordered.push({ ...r, focused: false });
+    }
+
+    const tbody = $('healthBody');
+    tbody.textContent = '';
+    for (const row of ordered) {
+      const tr = document.createElement('tr');
+      if (row.focused) tr.className = 'is-focus';
+
+      const tdName = document.createElement('td');
+      tdName.className = 'check-name';
+      tdName.textContent = row.name;
+      if (row.focused) {
+        const fp = document.createElement('span');
+        fp.className = 'focus-pill';
+        fp.textContent = 'Focus';
+        tdName.appendChild(fp);
+      }
+
+      const tdBadge = document.createElement('td');
+      const b = document.createElement('span');
+      b.className = 'badge' + (row.tone && row.tone !== 'info' ? ' ' + row.tone : '');
+      b.textContent = row.badge;
+      tdBadge.appendChild(b);
+
+      const tdDetail = document.createElement('td');
+      tdDetail.className = 'check-detail';
+      tdDetail.textContent = row.detail || '';
+      if (row.sub) {
+        const s = document.createElement('span');
+        s.className = 'check-sub';
+        s.textContent = row.sub;
+        tdDetail.appendChild(s);
+      }
+
+      tr.appendChild(tdName);
+      tr.appendChild(tdBadge);
+      tr.appendChild(tdDetail);
+      tbody.appendChild(tr);
+    }
+  }
+
+  function buildGithubIssueMarkdown(report, rows) {
+    const catLabel = CATEGORY_LABELS[report.category] || report.category;
+    const lines = [
+      `### S5 Unlocker Diagnostic Report`,
+      `- **Category:** ${catLabel}`,
+      `- **Captured:** ${report.timestamp}`,
+      '',
+      '| Check | Status | Details |',
+      '|---|---|---|',
+    ];
+    for (const row of rows) {
+      const d = (row.detail || '').replace(/\|/g, '/');
+      lines.push(`| ${row.name} | ${row.badge} | ${d} |`);
+    }
+    lines.push(
+      '',
+      '<details>',
+      '<summary>Raw Diagnostic JSON</summary>',
+      '',
+      '```json',
+      JSON.stringify(report, null, 2),
+      '```',
+      '</details>'
+    );
+    return lines.join('\n');
+  }
+
+  async function runScan() {
+    if (!navigator.usb) {
+      setStatus('Unsupported', 'err', 'WebUSB is not available in this browser. Open this page in desktop Chrome or Edge.', 'err');
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    $('btnScan').disabled = true;
+    $('btnCopyIssue').disabled = true;
+    $('btnDownload').disabled = true;
+
+    const TOTAL = 6;
+    try {
+      await ensureConnected();
+
+      const report = {
+        tool: 's5_unlocker_diagnostics_v1_readonly',
+        readonly_opcode: '0x9B',
+        category: $('categorySelect').value || 'general',
+        timestamp: new Date().toISOString(),
+        usb: {
+          vendorId: hex4(dev.vendorId),
+          productId: hex4(dev.productId),
+          manufacturerName: dev.manufacturerName || null,
+          productName: dev.productName || null,
+          deviceVersion: `${dev.deviceVersionMajor}.${dev.deviceVersionMinor}`,
+        },
+        blocks: {},
+      };
+
+      // Block 1: Camera Identity & Region
+      report.blocks.camera_identity_region = await safeBlock(1, TOTAL, 'Camera Identity & Region', async () => {
+        const modelWords = await readU16Range(0x8647F5DC, 3);
+        const sig1 = await readHalf(0x866B493A);
+        const sig2 = await readHalf(0x866B493E);
+        const sig3 = await readHalf(0x866B4952);
+        const sig4 = await readHalf(0x866B4956);
+        const sysFreq = (await readU32Range(0x08AAA560, 1))[0];
+        const uiFreq = await readU8(0x08CC59EC);
+        return {
+          model_ascii: decodeAsciiFromU16s(modelWords),
+          fw29_sig_match: (sig1 === 0x2801 && sig2 === 0xB2E0 && sig3 === 0x486B && sig4 === 0xBD10),
+          fw29_sigs: [sig1, sig2, sig3, sig4].map(hex4),
+          sys_freq_08AAA560: sysFreq,
+          sys_freq_label: SYS_FREQ_NAMES[sysFreq] || 'Unknown',
+          ui_sys_freq_08CC59EC: uiFreq,
+          ui_sys_freq_label: SYS_FREQ_NAMES[uiFreq] || 'Unknown',
+        };
+      });
+
+      // Block 2: Always On (postboot2) & Boot Hook Status
+      report.blocks.always_on_boot_loader = await safeBlock(2, TOTAL, 'Always On Boot Loader & SD Telemetry', async () => {
+        const hk = await readU16Range(0x866930E8, 4);
+        let bootHookState = 'other';
+        if (hk[0] === 0x2000 && hk[1] === 0xF021 && hk[2] === 0xFBF6 && hk[3] === 0xB188) bootHookState = 'stock';
+        else if (hk[0] === 0xF8DF && hk[1] === 0xF000 && hk[2] === 0x7029 && hk[3] === 0x076E) bootHookState = 'armed_postboot2';
+
+        const v24Raw = await readU32Range(0x876E9FC0, 16);
+        const sdRaw  = await readU32Range(0x876EA7E0, 8);
+        const v30Raw = await readU32Range(0x876EAFC0, 16);
+
+        return {
+          boot_hook_866930E8_u16: hk.map(hex4),
+          boot_hook_state: bootHookState,
+          v24_meta: {
+            magic: hex8(v24Raw[0]),
+            magic_ascii: decodeAscii4(v24Raw[0]),
+            schema: v24Raw[1],
+            img_size: v24Raw[2],
+            profile_tag: hex8(v24Raw[3]),
+            digest: hex8(v24Raw[4]),
+            telem_ran: v24Raw[8],
+            telem_rc: v24Raw[9],
+            telem_rc_hex: hex8(v24Raw[9]),
+            raw_876E9FC0_u32: v24Raw.map(hex8),
+          },
+          sd_loader_telem: {
+            ran: sdRaw[0],
+            rc: hex8(sdRaw[1]),
+            rc_name: decodeSdRc(sdRaw[1]),
+            loaded_slot: sdRaw[2],
+            payload_len: sdRaw[3],
+            crc_got: hex8(sdRaw[4]),
+            entry_rc: hex8(sdRaw[5]),
+            abi_ver: hex8(sdRaw[6]),
+            reserved: hex8(sdRaw[7]),
+          },
+          v30_hybrid_meta: {
+            magic: hex8(v30Raw[0]),
+            magic_ascii: decodeAscii4(v30Raw[0]),
+            schema: v30Raw[1],
+            img_size: v30Raw[2],
+            profile_tag: hex8(v30Raw[3]),
+            digest: hex8(v30Raw[4]),
+            raw_876EAFC0_u32: v30Raw.map(hex8),
+          },
+        };
+      });
+
+      // Block 3: Plugin Runtime (S5U.BIN / S5UCORE.BIN) Health
+      report.blocks.plugin_runtime = await safeBlock(3, TOTAL, 'Plugin Runtime Health', async () => {
+        const s1Hdr = await readU32Range(0x07EE7000, 16);
+        const s2Hdr = await readU32Range(0x07EE8000, 16);
+        // s5u_v3_deploy_hdr @ S5U_MUTABLE_UNCACHED + 0xD0 (0x87F060D0, 48 B = 12 u32)
+        const v3Hdr = await readU32Range(0x87F060D0, 12);
+        // s5u_rt_state @ S5U_MUTABLE_CACHED + 0x314 (0x07F06314, 60 B = 15 u32)
+        const rtRaw = await readU32Range(0x07F06314, 15);
+        // CINELOOK slot @ 0x07EEDF00 (16 B = 4 u32)
+        const clRaw = await readU32Range(0x07EEDF00, 4);
+
+        const pluginCount = (v3Hdr[0] === 0x31553553 && v3Hdr[4] <= 8) ? v3Hdr[4] : 0;
+        const loadedPlugins = [];
+        for (let i = 0; i < pluginCount; i++) {
+          const base = (0x07F06174 + i * 52) >>> 0;
+          const nameWords = await readU16Range(base, 8);
+          const flags = await readHalf((base + 16) >>> 0);
+          loadedPlugins.push({
+            index: i,
+            name: decodeAsciiFromU16s(nameWords),
+            flags: hex4(flags),
+          });
+        }
+
+        const rtW10 = rtRaw[10]; // +0x28: sidecar_seq(u16), imu_primed(u8), sidecar_open(u8)
+        const rtW11 = rtRaw[11]; // +0x2C: rec_active, auto_match, falseclr_enabled, falseclr_lut_slot
+        const rtW12 = rtRaw[12]; // +0x30: synchro_enabled, osd_has_painters, osd_hook_installed, osd_in_hook
+        const rtW13 = rtRaw[13]; // +0x34: osd_force_refresh, va_cycle, va_last_ui_lcd, va_pad
+
+        const clW0 = clRaw[0];
+        const clW1 = clRaw[1];
+
+        return {
+          stage1_hdr_07EE7000_u32: s1Hdr.map(hex8),
+          stage1_magic_ascii: decodeAscii4(s1Hdr[0]),
+          stage2_hdr_07EE8000_u32: s2Hdr.map(hex8),
+          stage2_magic_ascii: decodeAscii4(s2Hdr[0]),
+          stage2_present: (s2Hdr[0] !== 0xFFFFFFFF && s2Hdr[0] !== 0x00000000),
+          mutable_hdr: {
+            addr: '0x87F060D0',
+            v3_magic: hex8(v3Hdr[0]),
+            v3_magic_ascii: decodeAscii4(v3Hdr[0]),
+            v3_schema_id: hex8(v3Hdr[1]),
+            loaded_slot: v3Hdr[2],
+            boot_count: v3Hdr[3],
+            plugin_count: v3Hdr[4],
+            active_drive: v3Hdr[5] >= 0x20 && v3Hdr[5] <= 0x7E ? String.fromCharCode(v3Hdr[5]) : hex8(v3Hdr[5]),
+            arena_used: v3Hdr[6],
+            rejected_count: v3Hdr[7],
+            last_error: v3Hdr[8] | 0,
+            last_error_hex: hex8(v3Hdr[8]),
+            worker_tid: v3Hdr[9] | 0,
+            worker_ticks: v3Hdr[10],
+            sidecar_seq: v3Hdr[11],
+          },
+          rt_state: {
+            addr: '0x07F06314',
+            worker_ticks: rtRaw[7],
+            worker_tid: rtRaw[8] | 0,
+            worker_stop: rtRaw[9],
+            sidecar_seq: rtW10 & 0xFFFF,
+            imu_primed: (rtW10 >>> 16) & 0xFF,
+            sidecar_open: (rtW10 >>> 24) & 0xFF,
+            rec_active: rtW11 & 0xFF,
+            falseclr_enabled: (rtW11 >>> 16) & 0xFF,
+            falseclr_lut_slot: (rtW11 >>> 24) & 0xFF,
+            synchro_enabled: rtW12 & 0xFF,
+            osd_has_painters: (rtW12 >>> 8) & 0xFF,
+            osd_hook_installed: (rtW12 >>> 16) & 0xFF,
+            va_cycle: (rtW13 >>> 8) & 0xFF,
+            va_last_ui_lcd: (rtW13 >>> 16) & 0xFF,
+            synchro_target_dhz: rtRaw[14],
+          },
+          loaded_plugins: loadedPlugins,
+          cinelook: {
+            addr: '0x07EEDF00',
+            enable: clW0 & 0xFF,
+            target_style: (clW0 >>> 8) & 0xFF,
+            apply_curve: (clW0 >>> 16) & 0xFF,
+            apply_chroma: (clW0 >>> 24) & 0xFF,
+            mon_lut: clW1 & 0xFF,
+            apply_sat_luma: (clW1 >>> 8) & 0xFF,
+            raw_u32: clRaw.map(hex8),
+          },
+        };
+      });
+
+      // Block 4: Video Modes, 3K Open Gate & Playback Patches
+      report.blocks.video_modes_and_patches = await safeBlock(4, TOTAL, 'Video Modes, 3K Open Gate & Playback Patches', async () => {
+        const qid1D86 = await readHalf(0x08CC1D86);
+        const imgArea1D84 = await readHalf(0x08CC1D84);
+        const photoStyle = await readU8(0x08CC185A);
+        const ssGain = await readU8(0x08CC561F);
+        const cQid = await readHalf(0x08CC553A);
+        const cFmt = await readU8(0x08CC4B76);
+        const cOvrf = await readU8(0x08CC59E6);
+        const cOvrq = await readHalf(0x08CC5A06);
+        const modeDial = await readU8(0x08CC1820);
+        const uiState = await readHalf(0x08A9288C);
+
+        const mqt = {
+          og60_0x8B: {
+            rom_870C5FC8: (await readU32Range(0x870C5FC8, 1))[0],
+            dram_c_08AA5610: (await readU32Range(0x08AA5610, 1))[0],
+            dram_u_88AA5610: (await readU32Range(0x88AA5610, 1))[0],
+          },
+          og50_0x8C: {
+            rom_870C5FF0: (await readU32Range(0x870C5FF0, 1))[0],
+            dram_c_08AA5638: (await readU32Range(0x08AA5638, 1))[0],
+            dram_u_88AA5638: (await readU32Range(0x88AA5638, 1))[0],
+          },
+          og48_0x9D: {
+            rom_870C62E8: (await readU32Range(0x870C62E8, 1))[0],
+            dram_c_08AA5930: (await readU32Range(0x08AA5930, 1))[0],
+            dram_u_88AA5930: (await readU32Range(0x88AA5930, 1))[0],
+          },
+          og6k_0xED_ref: {
+            rom_870C6F68: (await readU32Range(0x870C6F68, 1))[0],
+            dram_c_08AA65B0: (await readU32Range(0x08AA65B0, 1))[0],
+          },
+        };
+
+        const ramStubU32 = await readU32Range(0x070DD180, 4);
+        const hookLutU = await readU16Range(0x8649F870, 2);
+        const hookLutC = await readU16Range(0x0649F870, 2);
+        const hookW2U  = await readU16Range(0x8649E096, 2);
+        const hookW2C  = await readU16Range(0x0649E096, 2);
+        const blobU0   = await readHalf(0x870DD510);
+        const blobC0   = await readHalf(0x070DD510);
+
+        const pbNtsc = await readHalf(0x878945EE);
+        const pbPal  = await readHalf(0x878945F2);
+
+        return {
+          live_settings: {
+            active_qid_08CC1D86: hex4(qid1D86),
+            image_area_08CC1D84: imgArea1D84,
+            photo_style_08CC185A: photoStyle,
+            photo_style_label: PHOTO_STYLE_NAMES[photoStyle] || hex2(photoStyle),
+            ss_gain_08CC561F: ssGain,
+            ss_gain_label: SS_GAIN_NAMES[ssGain] || hex2(ssGain),
+            c_qid_08CC553A: cQid,
+            c_qid_hex: hex4(cQid),
+            c_qid_decoded: decodeQidLabel(cQid),
+            c_fmt_08CC4B76: cFmt,
+            c_ovrf_08CC59E6: cOvrf,
+            c_ovrq_08CC5A06: hex4(cOvrq),
+            mode_dial_08CC1820: hex2(modeDial),
+            ui_state_08A9288C: hex4(uiState),
+          },
+          mqt_area_flags: mqt,
+          readout_hooks: {
+            ram_stub_070DD180_u32: ramStubU32.map(hex8),
+            hook_lut_u: { addr: '0x8649F870', u16: hookLutU.map(hex4), state: decodeHookPair(hookLutU, 0x4916, 0xF851) },
+            hook_lut_c: { addr: '0x0649F870', u16: hookLutC.map(hex4), state: decodeHookPair(hookLutC, 0x4916, 0xF851) },
+            hook_w2_u:  { addr: '0x8649E096', u16: hookW2U.map(hex4),  state: decodeHookPair(hookW2U,  0x5808, 0xBD38) },
+            hook_w2_c:  { addr: '0x0649E096', u16: hookW2C.map(hex4),  state: decodeHookPair(hookW2C,  0x5808, 0xBD38) },
+            hooks_blob_u0: hex4(blobU0),
+            hooks_blob_c0: hex4(blobC0),
+            hooks_blob_ok: (blobU0 === 0x4602 && blobC0 === 0x4602),
+          },
+          playback_24p_48p: {
+            ntsc_878945EE: hex4(pbNtsc),
+            ntsc_patched: pbNtsc === 0x2001,
+            pal_878945F2: hex4(pbPal),
+            pal_patched: pbPal === 0x2001,
+          },
+        };
+      });
+
+      // Block 5: Anamorphic De-Squeeze Visibility Flags (DRAM + ROM Templates)
+      report.blocks.anamorphic_desqueeze = await safeBlock(5, TOTAL, 'Anamorphic De-Squeeze Flags', async () => {
+        const specs = [
+          ['table1_165x', 0x08A69A66],
+          ['table1_125x', 0x08A69A86],
+          ['table2_165x', 0x08A6A076],
+          ['table2_125x', 0x08A6A096],
+          ['table3_165x', 0x08A6A0C6],
+          ['table3_125x', 0x08A6A0E6],
+        ];
+        const romSpecs = [
+          ['rom_table1_165x', 0x8708A41E],
+          ['rom_table1_125x', 0x8708A43E],
+          ['rom_table2_165x', 0x8708AA2E],
+          ['rom_table2_125x', 0x8708AA4E],
+          ['rom_table3_165x', 0x8708AA7E],
+          ['rom_table3_125x', 0x8708AA9E],
+        ];
+        const flags = {};
+        let unlocked = 0;
+        let stock = 0;
+        for (const [name, addr] of specs) {
+          const v = await readHalf(addr);
+          const state = v === 0x0104 ? 'unlocked' : (v === 0x0101 ? 'stock' : 'other');
+          if (state === 'unlocked') unlocked++;
+          if (state === 'stock') stock++;
+          flags[name] = { addr: hex8(addr), value: hex4(v), state };
+        }
+        const romFlags = {};
+        let romUnlocked = 0;
+        let romStock = 0;
+        for (const [name, addr] of romSpecs) {
+          const v = await readHalf(addr);
+          const state = v === 0x0104 ? 'unlocked' : (v === 0x0101 ? 'stock' : 'other');
+          if (state === 'unlocked') romUnlocked++;
+          if (state === 'stock') romStock++;
+          romFlags[name] = { addr: hex8(addr), value: hex4(v), state };
+        }
+        return {
+          total_flags: specs.length,
+          unlocked_count: unlocked,
+          stock_count: stock,
+          flags,
+          rom_total_flags: romSpecs.length,
+          rom_unlocked_count: romUnlocked,
+          rom_stock_count: romStock,
+          rom_flags: romFlags,
+        };
+      });
+
+      // Block 6: Hook Cave Map (0x070DD120..0x070DD1FF = 224 bytes = 56 u32s)
+      report.blocks.hook_cave_map = await safeBlock(6, TOTAL, 'Runtime Hook Cave Map', async () => {
+        const words = await readU32Range(0x070DD120, 56);
+        const slots = {
+          va_style_070DD120:    decodeCaveSlot(words, 0),
+          isp_front_070DD140:   decodeCaveSlot(words, 8),
+          isp_yc_070DD160:      decodeCaveSlot(words, 16),
+          ram_stub_070DD180:    {
+            active: words.slice(24, 29).some(w => w !== 0xFFFFFFFF && w !== 0x00000000),
+            words: words.slice(24, 29).map(hex8),
+          },
+          osd_070DD1A0:         decodeCaveSlot(words, 32),
+          shs1_070DD1C0:        decodeCaveSlot(words, 40),
+          view_assist_070DD1E0: decodeCaveSlot(words, 48),
+        };
+        const slotLabels = [
+          ['va_style_070DD120', 'VA Style'],
+          ['isp_front_070DD140', 'ISP_FRONT'],
+          ['isp_yc_070DD160', 'ISP_YC'],
+          ['ram_stub_070DD180', 'RAM_STUB'],
+          ['osd_070DD1A0', 'OSD'],
+          ['shs1_070DD1C0', 'SHS1'],
+          ['view_assist_070DD1E0', 'ViewAssist'],
+        ];
+        const activeSlots = slotLabels.filter(([k]) => slots[k].active).map(([, lbl]) => lbl);
+        return {
+          base: '0x070DD120',
+          length_bytes: 224,
+          active_slots: activeSlots,
+          slots,
+          raw_u32: words.map(hex8),
+        };
+      });
+
+      setProg(100);
+      lastReport = report;
+      lastSummaryRows = buildHealthSummary(report);
+      renderHealthTable(lastSummaryRows);
+
+      lastReportText = JSON.stringify(report, null, 2);
+      $('reportBox').value = lastReportText;
+      $('scanMeta').textContent = `${CATEGORY_LABELS[report.category]} · ${new Date(report.timestamp).toLocaleTimeString()}`;
+      $('resultsPanel').classList.remove('hidden');
+      $('btnCopyIssue').disabled = false;
+      $('btnDownload').disabled = false;
+
+      const entries = Object.entries(report.blocks);
+      const failed = entries.filter(([, v]) => v && typeof v.error === 'string');
+      if (failed.length === 0) {
+        setStatus('Complete', 'ok', 'Read-only scan complete. Click Copy GitHub Issue Summary or Download JSON.', 'ok');
+      } else if (failed.length < entries.length) {
+        setStatus('Partial', 'err', `Scan finished with ${failed.length}/${entries.length} failed read blocks. Attach the JSON report to your issue.`, 'err');
+      } else {
+        setStatus('Failed', 'err', 'All read blocks failed — verify Service Mode and USB-C cable, then retry.', 'err');
+      }
+    } catch (e) {
+      setProg(null);
+      if (e && e.name === 'NotFoundError') {
+        setStatus('Read-Only', '', 'USB picker cancelled. Click Connect & Run Read-Only Scan when ready.');
+      } else if (e && (e.name === 'SecurityError' || e.name === 'NetworkError') && /claim|interface|access/i.test(e.message || '')) {
+        setStatus('Busy', 'err', 'Could not claim USB interface — close any open S5 Unlocker tab or Lumix app and try again.', 'err');
+      } else {
+        setStatus('Error', 'err', 'Error: ' + (e.message || String(e)), 'err');
+      }
+    } finally {
+      busy = false;
+      $('btnScan').disabled = false;
+    }
+  }
+
+  $('btnScan').addEventListener('click', runScan);
+
+  $('categorySelect').addEventListener('change', () => {
+    if (!lastReport) return;
+    lastReport.category = $('categorySelect').value || 'general';
+    lastReportText = JSON.stringify(lastReport, null, 2);
+    $('reportBox').value = lastReportText;
+    $('scanMeta').textContent = `${CATEGORY_LABELS[lastReport.category]} · ${new Date(lastReport.timestamp).toLocaleTimeString()}`;
+    renderHealthTable(lastSummaryRows);
+  });
+
+  $('btnCopyIssue').addEventListener('click', async () => {
+    if (!lastReport) return;
+    const md = buildGithubIssueMarkdown(lastReport, lastSummaryRows);
+    try {
+      await navigator.clipboard.writeText(md);
+      setStatus('Copied', 'ok', 'GitHub Issue Summary copied to clipboard — paste directly into your issue.', 'ok');
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = md;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      setStatus('Copied', 'ok', 'GitHub Issue Summary copied to clipboard.', 'ok');
+    }
+  });
+
+  $('btnDownload').addEventListener('click', () => {
+    if (!lastReportText) return;
+    const blob = new Blob([lastReportText], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `s5_diag_${formatTimestampFilename(new Date())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  $('btnDisconnect').addEventListener('click', async () => {
+    if (busy) return;
+    await resetUsbHandle(dev);
+    setProg(null);
+    setStatus('Read-Only', '', 'Disconnected. Safe to unplug USB-C.');
+  });
+
+  navigator.usb?.addEventListener('disconnect', e => {
+    if (dev && e.device === dev) {
+      dev = null; epOut = 0; epIn = 0;
+      $('btnDisconnect').disabled = true;
+      setStatus('Unplugged', '', 'Camera unplugged. Plug USB-C back in to scan again.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
