@@ -74,3 +74,8 @@ Drop your `.S5P` file into `S5PLUG/` on your SD card (alongside `S5U.BIN` and `S
   - Electronic lens focus drive is not exposed in API v1.1.
 
 Want a new safe capability exposed in `s5p_host_api_t`? Open a GitHub Issue describing your plugin idea and the API call you need.
+
+## Third-Party Plugins
+
+The S5 Unlocker SDK is open for anyone to build and share their own `.S5P` plugins on their own repositories. To keep S5 Unlocker lean and verified, this repository only ships and maintains official plugins — third-party plugins are not reviewed, hosted, or listed here.
+
