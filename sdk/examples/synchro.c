@@ -32,6 +32,7 @@ static const s5p_host_api_t *g_api;
 static uint32_t g_step_dhz;
 static uint32_t g_start_dhz;
 static uint32_t g_target_dhz;
+static uint32_t g_last_click_ms;
 static uint16_t g_last_angle;
 static uint16_t g_last_qid;
 static uint16_t g_osd_x;
@@ -256,28 +257,50 @@ static void synchro_poll_dial(void) {
         g_target_dhz = (g_start_dhz >= SYNCHRO_MIN_DHZ && g_start_dhz <= SYNCHRO_MAX_DHZ)
             ? g_start_dhz
             : seed_dhz_from_fps_or_tv(ex.shutter_tv_q88);
-        g_last_angle = ex.shutter_angle_q88;
         g_last_qid = ex.qid;
+        g_last_click_ms = 0u;
         if (g_api->set_shutter_synchro(g_target_dhz) == 0) {
             g_active = 1u;
             g_clear_frames = 0u;
+            /* Host recenters the shutter angle dial to 180.00 deg for infinite travel. */
+            g_last_angle = 18000u;
         }
         __sync_lock_release(&g_in_poll);
         return;
     }
 
     if (ex.shutter_angle_q88 != g_last_angle) {
-        /* Rear wheel right increases shutter_angle_q88 -> higher Hz (+0.1 Hz);
-         * rear wheel left decreases shutter_angle_q88 -> lower Hz (-0.1 Hz). */
-        if (ex.shutter_angle_q88 > g_last_angle) {
-            g_target_dhz = (g_target_dhz + g_step_dhz <= SYNCHRO_MAX_DHZ)
-                ? (g_target_dhz + g_step_dhz) : SYNCHRO_MAX_DHZ;
-        } else {
-            g_target_dhz = (g_target_dhz >= SYNCHRO_MIN_DHZ + g_step_dhz)
-                ? (g_target_dhz - g_step_dhz) : SYNCHRO_MIN_DHZ;
+        /* Spin acceleration using 1 ms uptime tick:
+         *   deliberate click (>= 180 ms) -> 1x step (0.1 Hz)
+         *   medium spin (90..179 ms)     -> 5x step (0.5 Hz)
+         *   fast spin (< 90 ms)          -> 10x step (1.0 Hz) */
+        uint32_t step = g_step_dhz;
+        if (g_api->get_system_health != NULL) {
+            s5p_health_t h;
+            if (g_api->get_system_health(&h) == 0) {
+                if (g_last_click_ms != 0u) {
+                    uint32_t dt = h.tick_ms - g_last_click_ms;
+                    if (dt < 90u) {
+                        step = g_step_dhz * 10u;
+                    } else if (dt < 180u) {
+                        step = g_step_dhz * 5u;
+                    }
+                }
+                g_last_click_ms = h.tick_ms;
+            }
         }
-        g_last_angle = ex.shutter_angle_q88;
+        /* Rear wheel right increases angle (> 18000) -> higher Hz (+step);
+         * rear wheel left decreases angle (< 18000) -> lower Hz (-step). */
+        if (ex.shutter_angle_q88 > g_last_angle) {
+            g_target_dhz = (g_target_dhz + step <= SYNCHRO_MAX_DHZ)
+                ? (g_target_dhz + step) : SYNCHRO_MAX_DHZ;
+        } else {
+            g_target_dhz = (g_target_dhz >= SYNCHRO_MIN_DHZ + step)
+                ? (g_target_dhz - step) : SYNCHRO_MIN_DHZ;
+        }
         (void)g_api->set_shutter_synchro(g_target_dhz);
+        /* Host recenters the shutter angle dial back to 180.00 deg after each click. */
+        g_last_angle = 18000u;
     }
     __sync_lock_release(&g_in_poll);
 }
@@ -305,7 +328,8 @@ int s5p_plugin_init(const s5p_host_api_t *api, s5p_hooks_t *out_hooks) {
     g_step_dhz = 1u;  /* 0.1 Hz per rear-wheel click */
     g_start_dhz = 0u; /* auto-seed from current shutter */
     g_target_dhz = 600u;
-    g_last_angle = 0u;
+    g_last_click_ms = 0u;
+    g_last_angle = 18000u;
     g_last_qid = 0u;
     g_osd_x = 264u;
     g_osd_y = 7u;
