@@ -26,7 +26,7 @@ SOFTWARE.
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S5 Unlocker v2.5.1</title>
+<title>S5 Unlocker v2.5.2</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='0' fill='%23151515'/%3E%3Crect x='24' y='34' width='60' height='40' rx='0' fill='none' stroke='%23C1C1C1' stroke-width='4'/%3E%3Ccircle cx='54' cy='54' r='6.5' fill='%23B8212F'/%3E%3C/svg%3E">
 <style>
   /* Baxter Design Language — S5 Unlocker v2.4 */
@@ -472,7 +472,7 @@ SOFTWARE.
         <rect x="1" y="1" width="26" height="18" fill="none" stroke="#C1C1C1" stroke-width="1.5"/>
         <circle cx="14" cy="10" r="2.6" fill="#B8212F"/>
       </svg>
-      <h1 class="brand">S5 Unlocker <span class="brand-ver">v2.5.1</span></h1>
+      <h1 class="brand">S5 Unlocker <span class="brand-ver">v2.5.2</span></h1>
     </div>
     <div id="statusWrap" class="status">
       <span id="statusDot" class="dot"></span>
@@ -2361,6 +2361,44 @@ SOFTWARE.
     return (await readHalf(0x868261B6)) === 0x2000;
   }
 
+  const PLUGIN_HOOK_OFFSETS = [0x000, 0x008, 0x010, 0x018, 0x020, 0x028, 0x030, 0x100, 0x120, 0x140, 0x160, 0x1A0, 0x1C0, 0x1E0];
+
+  async function detectLoadedPlugins() {
+    const reasons = [];
+    const sdRan = await readU32(0x876EA7E0);
+    const sdRc = await readU32(0x876EA7E4);
+    const sdSlot = await readU32(0x876EA7E8);
+    if (sdRan === 1 && (sdRc === 0 || sdSlot === 1 || sdSlot === 2)) {
+      reasons.push('sd_loader(ran=1,rc=' + hex8(sdRc) + ',slot=' + sdSlot + ')');
+    }
+    const v3Magic = await readU32(0x87F060D0);
+    if (v3Magic === 0x31553553) {
+      reasons.push('runtime_mailbox(' + hex8(v3Magic) + ')');
+    }
+    for (const off of PLUGIN_HOOK_OFFSETS) {
+      const w0 = await readU32(LOADER_ADDR + off);
+      if (w0 === 0xF000F8DF) {
+        const w1 = await readU32(LOADER_ADDR + off + 4);
+        if (w1 !== 0xFFFFFFFF && (w1 & 1) !== 0) {
+          reasons.push('hook_cave(' + hex8(LOADER_ADDR + off) + '->' + hex8(w1) + ')');
+          break;
+        }
+      }
+    }
+    return { active: reasons.length > 0, reasons };
+  }
+
+  function showPluginsActiveRecovery(pluginState) {
+    flashDirty = true;
+    ramSession = null;
+    log('BLOCKED: plugins active in RAM (' + pluginState.reasons.join(', ') + ')');
+    showRecovery(
+      'Remove plugin SD card first',
+      'SD plugins are currently running on your camera, so it cannot be changed or uninstalled safely right now. Turn the camera off, take out the SD card with plugins, remove the battery for 5 seconds, then turn the camera back on in Service Mode without that card and click Recheck camera.',
+      'Remove SD card'
+    );
+  }
+
   function buildPermFinishSteps(options, fps) {
     const dim = OG_SPECS[options.res_key].dim.replace('×', 'x');
     const ogDetail = options.bitrate === '200m' ? `${dim}(3:2),${fps}` : `${dim},${options.bitrate.toUpperCase()},${fps}`;
@@ -2627,17 +2665,25 @@ SOFTWARE.
     }
 
     const tempActive = (info.kind === 'stock') ? await detectActiveTempRam() : false;
+    const pluginState = await detectLoadedPlugins();
     if (readOnlyOnly) {
-      const statusTxt = info.kind !== 'stock'
+      let statusTxt = info.kind !== 'stock'
         ? 'Your Lumix S5 / S5D (Firmware 2.9) is compatible and currently has Always On installed.'
         : (tempActive
           ? 'Your Lumix S5 / S5D (Firmware 2.9) is compatible and has a Temporary unlock active. Take the battery out for 5 seconds to return to normal.'
           : 'Your Lumix S5 / S5D (Firmware 2.9) is compatible and ready.');
+      if (pluginState.active) {
+        statusTxt += ' SD plugins are currently running on your camera — turn off the camera, take out the plugin SD card, and remove the battery for 5 seconds before making changes.';
+      }
       setHint('waitingHint', statusTxt, false);
-      log('compat check ok: ' + info.kind + (tempActive ? ' (temp_ram_active)' : ''));
+      log('compat check ok: ' + info.kind + (tempActive ? ' (temp_ram_active)' : '') + (pluginState.active ? ' (plugins_active: ' + pluginState.reasons.join(', ') + ')' : ''));
       return;
     }
     setHint('waitingHint', '');
+    if (pluginState.active) {
+      showPluginsActiveRecovery(pluginState);
+      return;
+    }
     if (tempActive) {
       flashDirty = true;
       ramSession = null;
@@ -2715,6 +2761,12 @@ SOFTWARE.
     let mutated = false;
     try {
       await verifySignatures();
+      const pluginState = await detectLoadedPlugins();
+      if (pluginState.active) {
+        commitPhase = 'idle';
+        showPluginsActiveRecovery(pluginState);
+        return;
+      }
       const recFlags0 = await readHalf(REC_FLAGS_ADDR);
       if (recFlags0 & 0x0006) {
         throw makeErr(
@@ -2962,6 +3014,12 @@ SOFTWARE.
     let mutated = false;
     try {
       await verifySignatures();
+      const pluginState = await detectLoadedPlugins();
+      if (pluginState.active) {
+        commitPhase = 'idle';
+        showPluginsActiveRecovery(pluginState);
+        return;
+      }
       const dm = await readU32(DIRTY_MARKER_ADDR);
       if (isDirtyMarker(dm)) throw makeErr('Dirty marker set before staging', 'A previous save did not finish cleanly. Take the battery out for 5 seconds and reconnect.');
       const recFlags0 = await readHalf(REC_FLAGS_ADDR);
@@ -3299,22 +3357,22 @@ SOFTWARE.
   $('btnUnlockRam').onclick = () => applyRam(true);
   $('btnRestoreRam').onclick = async () => {
     if (await isUnlockedQidActive('ramArmedNote', 'btnForceRestoreRam')) return;
-    applyRam(false);
+    return applyRam(false);
   };
   $('btnForceRestoreRam').onclick = () => {
     $('btnForceRestoreRam').classList.add('hidden');
     setHint('ramArmedNote', '');
-    applyRam(false);
+    return applyRam(false);
   };
   $('btnInstallFlash').onclick = () => stageAndArm(hk => buildPostboot2V24HybridImage(selectedProfile().options, hk), 'install', 'readyProgWrap', 'readyProgBar');
   $('btnUninstallFlash').onclick = async () => {
     if (await isUnlockedQidActive('armedNote', 'btnForceUninstallFlash')) return;
-    stageAndArm(makeStockPb216k(), 'uninstall', 'armedProgWrap', 'armedProgBar');
+    return stageAndArm(makeStockPb216k(), 'uninstall', 'armedProgWrap', 'armedProgBar');
   };
   $('btnForceUninstallFlash').onclick = () => {
     $('btnForceUninstallFlash').classList.add('hidden');
     setHint('armedNote', '');
-    stageAndArm(makeStockPb216k(), 'uninstall', 'armedProgWrap', 'armedProgBar');
+    return stageAndArm(makeStockPb216k(), 'uninstall', 'armedProgWrap', 'armedProgBar');
   };
   $('btnSwitchToPersistent').onclick = () => {
     if (flashDirty || busy) return;
