@@ -1,6 +1,8 @@
 #include "s5p_host.h"
+#include "colour.h"
 
 #ifdef S5U_STAGE2
+__attribute__((visibility("hidden"))) int s5u_register_bank(colour_init_t *, uint8_t);
 // Private host/core coordination. The public SDK table keeps its layout.
 __attribute__((visibility("hidden"))) int s5u_stage_look(const s5p_cinelook_t *cfg);
 __attribute__((visibility("hidden"))) void s5u_finish_looks(int success);
@@ -48,13 +50,13 @@ S5P_CONST const char *const s5p_catalog_filenames[S5P_CATALOG_COUNT] = {
     "LUTBANK.S5P",
     "SHUTTER.S5P",
     "RACKFOC.S5P",
-    "CINELOOK.S5P",
+    "ARIA.S5P",
     "SYNCHRO.S5P",
     "MARKERS.S5P",
     "CUSTOM1.S5P",
     "CUSTOM2.S5P",
     "CUSTOM3.S5P",
-    "CUSTOM4.S5P"
+    "AREA14.S5P"
 };
 
 static S5P_CODE uint32_t align4(uint32_t v) {
@@ -164,6 +166,19 @@ S5P_CODE int s5p_host_load_image(s5p_host_t *host,
         return S5P_ERR_BAD_CRC;
     }
 
+#ifdef S5U_STAGE2
+    /* Private engine excludes legacy direct-hook BAYER16 and the old LOOK family. */
+    if ((hdr.flags & (S5P_CAP_CINELOOK | 0x0c00u)) ||
+        (!hdr.flags && (hdr.name[0]|32)=='b' && (hdr.name[1]|32)=='a' &&
+         (hdr.name[2]|32)=='y' && (hdr.name[3]|32)=='e' && (hdr.name[4]|32)=='r' &&
+         hdr.name[5]=='1' && hdr.name[6]=='6') ||
+        ((hdr.flags & (S5P_CAP_ARIA2 | S5P_CAP_BAYER16)) &&
+          hdr.flags!=S5P_CAP_ARIA2 && hdr.flags!=S5P_CAP_BAYER16)) {
+        host->rejected_count++;
+        host->last_error=S5P_ERR_CONFLICT;
+        return S5P_ERR_CONFLICT;
+    }
+#endif
     /* Enforce exclusive hardware resource locks before mutating arena. */
     uint16_t excl_req = (uint16_t)(hdr.flags & S5P_CAP_EXCLUSIVE_MASK);
     if ((host->claimed_caps & excl_req) != 0u) {
@@ -237,29 +252,44 @@ S5P_CODE int s5p_host_load_image(s5p_host_t *host,
         plat->cache_sync(dst, total_bytes, plat->ctx);
     }
 
-    s5p_hooks_t hooks;
-    s5p_zero(&hooks, (uint32_t)sizeof(hooks));
+    colour_init_t init;
+    s5p_zero(&init, (uint32_t)sizeof(init));
 
 #ifdef S5U_STAGE2
-    int (*normal_setter)(const s5p_cinelook_t *) = host->api.set_cinelook;
-    int stage = (hdr.flags & S5P_CAP_CINELOOK) && normal_setter;
-    if (stage) host->api.set_cinelook = s5u_stage_look;
+    int stage = hdr.flags == S5P_CAP_ARIA2;
+    host->api.set_cinelook = stage ? s5u_stage_look : NULL;
+#endif
+    /* Only BAYER16 negotiates the new relative-table capability. */
+#ifdef S5U_STAGE2
+    uint8_t original_minor = host->api.api_minor;
+    if (hdr.flags == S5P_CAP_BAYER16 && original_minor == COLOUR_MINOR)
+        host->api.api_minor = COLOUR_MINOR + 4u;
 #endif
     int init_rc = S5P_OK;
     if (plat != NULL && plat->invoke_init != NULL) {
-        init_rc = plat->invoke_init(&hdr, dst, &host->api, &hooks, plat->ctx);
+        init_rc = plat->invoke_init(&hdr, dst, &host->api, &init.hooks, plat->ctx);
     } else {
 #ifdef S5U_CAMERA
         s5p_init_fn fn = (s5p_init_fn)(uintptr_t)(load_vaddr + hdr.entry_off + 1u);
-        init_rc = fn(&host->api, &hooks);
+        init_rc = fn(&host->api, &init.hooks);
 #else
         init_rc = S5P_OK;
 #endif
     }
 
 #ifdef S5U_STAGE2
+    host->api.api_minor = original_minor;
+    host->api.set_cinelook = NULL;
+    if (init_rc==S5P_OK && hdr.flags==S5P_CAP_BAYER16) {
+#ifdef S5U_CAMERA
+        uintptr_t b=(uintptr_t)init.bank, v=(uintptr_t)init.valid & ~1u;
+        if (!((uintptr_t)init.valid & 1u) || b<load_vaddr || (b&3u) || sizeof(style_bank_t)>total_bytes ||
+            b-load_vaddr>total_bytes-sizeof(style_bank_t) ||
+            v<load_vaddr || v-load_vaddr>=hdr.payload_size) init_rc=S5P_ERR_INIT_FAIL;
+#endif
+        if (!init_rc) init_rc=s5u_register_bank(&init,host->api.slot_drive);
+    }
     if (stage) {
-        host->api.set_cinelook = normal_setter;
         s5u_finish_looks(init_rc == S5P_OK);
     }
 #endif
@@ -278,7 +308,7 @@ S5P_CODE int s5p_host_load_image(s5p_host_t *host,
     slot->flags = hdr.flags;
     slot->load_offset = load_off;
     slot->total_bytes = total_bytes;
-    slot->hooks = hooks;
+    slot->hooks = init.hooks;
 
     host->arena_cursor = load_off + total_bytes;
     host->claimed_caps |= hdr.flags;

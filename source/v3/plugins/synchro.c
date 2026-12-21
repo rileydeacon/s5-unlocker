@@ -1,21 +1,11 @@
-/* SYNCHRO.S5P — Live In-Camera 0.1 Hz Synchro Scan Plugin (S5 Unlocker API v1.1)
- *
- * Zero SD-card editing, works in M / C1 / C2 / C3:
- *   - In SEC/ISO or SEC/dB: 100% stock shutter behavior (Synchro Scan dormant,
- *     zero OSD drawn).
- *   - Switch SS/Gain Operation -> ANGLE/ISO (via Menu or Fn button):
- *     Your normal rear shutter wheel becomes a standby +/- 0.1 Hz Synchro Scan dial
- *     (while keeping normal ISO on screen), and a clean readout (e.g. "60.3Hz")
- *     appears in the top status bar. Automatically hides in Menus & Playback.
- *
- * Optional SD config: S5PLUG/SYNCHRO.TXT
- *   step_dhz=1   (step per wheel click in 0.1 Hz units; default 1 = 0.1 Hz)
- *   start_dhz=0  (0 = auto-seed from current shutter [default], else e.g. 600 = 60.0 Hz)
- *   osd_x=264    (top-bar X coordinate on 512x384 OSD; default 264)
- *   evf_x=370    (EVF only, 0..458; default 370)
- *   osd_y=7      (top-bar Y coordinate on 512x384 OSD; default 7)
- *
- * Private S5 FW 2.9 trial. One read-only UI state check shared with the host.
+/* SYNCHRO guard candidate for DC-S5 FW 2.9, E9.
+ * Builds on synchro-stability (RC1 baseline) with two safeguards:
+ *  1. Require Fn2 set to Off (Disable Press and Hold, assignment 256).
+ *     Otherwise release to native shutter, hide the badge, and on return
+ *     settle in standby and rebase the stored trim on the current angle.
+ *  2. During recording, confirm any reported mode mismatch before releasing
+ *     to native shutter. Never set a new target mid-take.
+ * Same optional SYNCHRO.TXT keys as E9. No acceleration in this build.
  */
 #include "s5p_abi.h"
 
@@ -33,25 +23,15 @@ static const s5p_host_api_t *g_api;
 static uint32_t g_step_dhz;
 static uint32_t g_start_dhz;
 static uint32_t g_target_dhz;
-static uint32_t g_last_click_ms;
-/* The host recentres dial input after applying a target. These are hundredths
- * of a degree, independent of the 0.1 Hz output step. The smallest standard
- * deflection in the inherited dial tests is 720. Verify smaller inputs on body. */
-#define ANGLE_CENTER 18000u
-#define ANGLE_NOISE 50u
-static uint32_t g_rate_dhz, observed_rate, since, last_poll, neutral_since, pending_since;
-static uint8_t g_have_click, tracking, neutral, armed, style, dial_mode, style2;
-static int pending;
-static uint16_t g_last_qid;
+#include "input.h"
+static uint32_t since, last_poll;
+static uint8_t tracking, style, dial_mode, style2, have_target;
 static uint16_t g_osd_x;
 static uint16_t g_osd_y;
 static uint16_t g_evf_x;
 static struct { uint16_t x, width; } previous[2];
-static uint8_t  g_active;
-
-
-
-
+static uint8_t g_active;
+#include "mode.h"
 
 /* 5x7 bitmap font (MSB bit 4 = left pixel): 0-9, '.', 'H', 'z' (13 glyphs x 7 rows) */
 static const uint8_t g_font5x7[13][7] = {
@@ -70,52 +50,7 @@ static const uint8_t g_font5x7[13][7] = {
     { 0x00, 0x00, 0x1F, 0x02, 0x04, 0x08, 0x1F }, /* 12: 'z' */
 };
 
-/* Exact Q8.8 APEX Tv -> 0.1 Hz (2^(tv/256) * 10), division-free via 17-entry LUT */
-static uint32_t seed_dhz_from_tv(uint16_t tv_q88) {
-    static const uint16_t pow2_lut[17] = {
-        1024u, 1069u, 1117u, 1166u, 1218u, 1272u, 1328u, 1387u,
-        1448u, 1512u, 1579u, 1649u, 1722u, 1798u, 1878u, 1961u, 2048u
-    };
-    uint32_t whole = (uint32_t)(tv_q88 >> 8);
-    if (whole < 4u) return SYNCHRO_MIN_DHZ;
-    if (whole > 12u) return SYNCHRO_MAX_DHZ;
-    uint32_t frac = (uint32_t)(tv_q88 & 0xFFu);
-    uint32_t idx  = frac >> 4;
-    uint32_t rem  = frac & 0xFu;
-    uint32_t v    = (uint32_t)pow2_lut[idx] +
-                    ((((uint32_t)pow2_lut[idx + 1u] - (uint32_t)pow2_lut[idx]) * rem) >> 4);
-    uint32_t dhz  = (((v * 10u) << whole) + 512u) >> 10;
-    if (dhz < SYNCHRO_MIN_DHZ) return SYNCHRO_MIN_DHZ;
-    if (dhz > SYNCHRO_MAX_DHZ) return SYNCHRO_MAX_DHZ;
-    return dhz;
-}
-
-/* Use the same snapshot for rate and quality. Fractional 47.952 fps
- * rounds to 95.9 Hz, while true 48.00 fps must give 96.0 Hz. */
-static uint32_t rate_dhz(const s5p_clip_info_t *clip) {
-    if (!clip || !clip->fps_den || !clip->fps_num) return 0;
-    /* DC-S5 FW 2.9 Open Gate 2880x1920 uses a true 48 Hz timebase
-     * (OG48_U32) even when its MQT row still reports 48000/1001.
-     * Match only this quality and its flagged alias, never manual steps. */
-    if ((clip->qid == 0x009Du || clip->qid == 0x809Du) &&
-        clip->fps_num == 48000u && clip->fps_den == 1001u)
-        return 960u;
-    /* 180 deg = 2 * fps -> in 0.1 Hz units: 20 * fps_num / fps_den (division-free). */
-    uint32_t num = clip->fps_num * 20u + (clip->fps_den >> 1);
-    uint32_t dhz = 0u;
-    uint32_t rem = 0u;
-    for (int i = 31; i >= 0; --i) {
-        rem = (rem << 1) | ((num >> (uint32_t)i) & 1u);
-        if (rem >= clip->fps_den) {
-            rem -= clip->fps_den;
-            dhz |= (1u << (uint32_t)i);
-        }
-    }
-    if (dhz >= SYNCHRO_MIN_DHZ && dhz <= SYNCHRO_MAX_DHZ) {
-        return dhz;
-    }
-    return 0;
-}
+#include "relative.h"
 
 static void fill_rect(const s5p_osd_t *osd, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint8_t color) {
     for (uint16_t dy = 0u; dy < h; ++dy) {
@@ -150,24 +85,26 @@ static void draw_glyph_1x(const s5p_osd_t *osd, uint16_t x0, uint16_t y0, uint8_
 }
 
 static void synchro_on_osd_paint(const s5p_osd_t *osd, const s5p_clip_info_t *info) {
-    (void)info; /* Display only. All target changes belong to the worker. */
+
     if (osd == NULL || osd->fb == NULL || !osd->live_view_clean) {
         return;
     }
 
+    uint32_t snapshot = __atomic_load_n(&display_word,__ATOMIC_RELAXED);
+    int visible = snapshot && mode_key(info) == (snapshot >> 16);
     unsigned page = !!(osd->reserved & S5P_OSD_SECOND);
     uint16_t x = (osd->reserved & S5P_OSD_EVF) ? g_evf_x : g_osd_x;
     uint16_t last = previous[page].width;
-    if (last && (!g_active || previous[page].x != x)) {
+    if (last && (!visible || previous[page].x != x)) {
         fill_rect(osd, previous[page].x, g_osd_y, last, PILL_H, CLUT_TRANS);
         previous[page].width = last = 0u;
     }
-    if (!g_active) return;
+    if (!visible) return;
     previous[page].x = x;
 
     /* Division-free decimal formatting of g_target_dhz -> e.g. "60.3Hz" or "120.5Hz" */
     static const uint16_t p10[5] = { 10000u, 1000u, 100u, 10u, 1u };
-    uint32_t v = g_target_dhz;
+    uint32_t v = snapshot & 0x7fffu;
     uint8_t glyphs[8];
     uint8_t n = 0u;
     uint8_t started = 0u;
@@ -208,13 +145,13 @@ static void synchro_on_osd_paint(const s5p_osd_t *osd, const s5p_clip_info_t *in
     }
     previous[page].width = pill_w;
 
-    /* Dark pill background (CLUT 1) + crisp white text (CLUT 2) */
-    fill_rect(osd, x, g_osd_y, pill_w, PILL_H, CLUT_DARK);
+    uint8_t edit = (snapshot >> 15) & 1u;
+    fill_rect(osd, x, g_osd_y, pill_w, PILL_H, edit ? CLUT_WHITE : CLUT_DARK);
 
     uint16_t cx = (uint16_t)(x + 2u);
     uint16_t cy = (uint16_t)(g_osd_y + 2u);
     for (uint8_t i = 0u; i < n && cx + 2u <= x + pill_w; ++i) {
-        draw_glyph_1x(osd, cx, cy, glyphs[i], CLUT_WHITE);
+        draw_glyph_1x(osd, cx, cy, glyphs[i], edit ? CLUT_DARK : CLUT_WHITE);
         cx = (uint16_t)(cx + ((glyphs[i] == 10u) ? 3u : 6u));
     }
 }
@@ -230,112 +167,193 @@ static int in_live_view(void);
 #endif
 
 static void lock_input(void) {
-    tracking = neutral = armed = g_have_click = 0;
-    pending = 0;
+    forget_motion();
+    tracking = 0;
+    cancel_gesture();
 }
 
-static void record_edge(const s5p_clip_info_t *info) {
+/* An invalid Fn2 assignment disables the override even without a gesture.
+ * Force a fresh standby settle and angle sample on return while preserving trim. */
+static void disable_override(void) {
+    lock_input();
+    use_native();
+    applied_mode = 0;
+}
+
+static int fn2_configured(void) {
+    if (controls().assignment == 256u) return 1;
+    disable_override();
+    return 0;
+}
+
+static int seconds_mode(uint8_t mode) { return mode == 0 || mode == 2; }
+
+static void record_start(const s5p_clip_info_t *info) {
+    lock_input();
+    /* The worker may first see a new quality at REC start, with no standby
+     * callback between selection and recording. Keep a matching lock. */
+    if (g_active && fn2_configured()) {
+        s5p_exposure_t ex;
+        if (release_pending || mode_key(info) != applied_mode ||
+            (!g_api->get_exposure_info(&ex) &&
+             (quality(ex.qid) != quality(info->qid) || seconds_mode(ex.ss_gain_mode))))
+            use_native();
+    }
+    publish_badge();
+}
+
+static void record_frame(uint32_t frame) {
+    (void)frame;
+    if (!g_active || !fn2_configured()) return;
+    if (release_pending) { use_native(); return; }
+    /* A quality change can be reported after REC starts. Never retarget
+     * in a take. Confirm a mismatch within the poll to ignore torn reads
+     * before releasing to native shutter. */
+    s5p_clip_info_t current;
+    g_api->get_clip_info(&current);
+    uint16_t seen = mode_key(&current);
+    if (seen != applied_mode) {
+        g_api->get_clip_info(&current);
+        if (seen == mode_key(&current)) {
+            use_native();
+            applied_mode = 0;
+        }
+    }
+}
+
+static void record_stop(const s5p_clip_info_t *info) {
     (void)info;
     lock_input();
+    publish_badge();
 }
 
-static void synchro_on_standby_tick(const s5p_clip_info_t *live) {
+static void update_standby(const s5p_clip_info_t *live) {
     s5p_health_t h;
     s5p_exposure_t ex;
-    if (!live || live->is_recording || !in_live_view() ||
-        g_api->get_system_health(&h) || g_api->get_exposure_info(&ex)) {
+    if (!live || live->is_recording) { lock_input(); return; }
+    if (!fn2_configured()) return;
+    uint16_t mode = mode_key(live);
+    if (release_pending || (g_active && mode != applied_mode)) {
+        /* Confirm a changed selection as early as the menu permits.
+         * Avoid clearing a good lock on a single torn/stale sample. */
+        s5p_clip_info_t confirm;
+        g_api->get_clip_info(&confirm);
+        lock_input();
+        if (confirm.is_recording || mode_key(&confirm) != mode) return;
+        use_native();
+        if (g_active) return;
+    }
+    if (!mode || !in_live_view() || g_api->get_system_health(&h) ||
+        g_api->get_exposure_info(&ex) || quality(live->qid) != quality(ex.qid)) {
         lock_input();
         return;
     }
     if (ex.ss_gain_mode != SYNCHRO_SS_GAIN_ANGLE_ISO) {
         lock_input();
-        if (g_active && (ex.ss_gain_mode == 0 || ex.ss_gain_mode == 2) &&
-            !g_api->set_shutter_synchro(0)) g_active = 0;
+        if (g_active && seconds_mode(ex.ss_gain_mode)) {
+            s5p_clip_info_t confirm;
+            g_api->get_clip_info(&confirm);
+            if (!confirm.is_recording && mode_key(&confirm) == mode && in_live_view())
+                use_native();
+        }
         return;
     }
-    uint32_t rate = rate_dhz(live);
-    if (live->qid != ex.qid || !ex.shutter_tv_q88 || ex.shutter_tv_q88 == 0x4000u ||
+    if (!ex.shutter_tv_q88 || ex.shutter_tv_q88 == 0x4000u ||
         !ex.shutter_angle_q88 || ex.shutter_angle_q88 > 36000u) {
         lock_input();
         return;
     }
     uint32_t now = h.tick_ms;
     uint8_t actual_style = g_api->get_photo_style ? g_api->get_photo_style() : live->photo_style;
-    if (!tracking || now - last_poll > 250u || live->qid != g_last_qid ||
-        rate != observed_rate || style != live->photo_style || actual_style != style2 ||
+    if (!tracking || now - last_poll > 120u || mode != observed_mode || style != live->photo_style || actual_style != style2 ||
         dial_mode != ex.mode_dial) {
         lock_input();
         tracking = 1;
         since = now;
-        observed_rate = rate;
+        observed_mode = mode;
         style = live->photo_style;
         style2 = actual_style;
         dial_mode = ex.mode_dial;
-        g_last_qid = live->qid;
     }
     last_poll = now;
-    /* First activation is immediate. Only a stable new rate resets a manual target.
-     * Missing rate metadata and same-rate quality aliases preserve it. */
-    if (!g_active || (rate && rate != g_rate_dhz && now - since >= 1000u)) {
-        uint32_t seed = g_start_dhz ? g_start_dhz :
-            (rate ? rate : seed_dhz_from_tv(ex.shutter_tv_q88));
-        if (!g_api->set_shutter_synchro(seed)) {
-            g_active = 1;
-            g_target_dhz = seed;
-            g_rate_dhz = rate;
+    int mode_change = have_target && mode != applied_mode;
+    if (mode_change && now - since < 1000u) return;
+    int activate = !g_active || mode_change;
+    int step = 0, repair = 0;
+    /* After a quality change the dial may have moved while native timing
+     * was in charge. Rebase the stored trim on the new native angle. */
+    uint16_t angle = (!have_target || mode_change) ? ex.shutter_angle_q88 : selected;
+    if (!activate) {
+        controls_t before = previous_input;
+        int was_up = released && !before.key;
+        step = rear_step();
+        if (now - since < 1000u && editing) { cancel_gesture(); forget_motion(); return; }
+        if (step) forget_motion();
+        else {
+            uint16_t new_angle = normal_angle(now, &ex, before, was_up, &repair);
+            prior_iso = ex.iso;
+            prior_av = ex.aperture_av_q88;
+            if (!new_angle) return;
+            angle = new_angle;
         }
-        neutral = armed = 0;
-        pending = 0;
-        return;
     }
-    int direction = ex.shutter_angle_q88 > ANGLE_CENTER + ANGLE_NOISE ? 1 :
-        (ex.shutter_angle_q88 < ANGLE_CENTER - ANGLE_NOISE ? -1 : 0);
-    if (!armed) {
-        if (direction) {
-            /* Discard stale deflections and recenter without changing Hz. */
-            neutral = 0;
-            g_api->set_shutter_synchro(g_target_dhz);
-            return;
-        }
-        if (!neutral) { neutral = 1; neutral_since = now; }
-        if (now - since >= 1000u && now - neutral_since >= 100u) armed = 1;
-        return;
-    }
-    if (!direction) { pending = 0; return; }
-    /* Let recording/menu events cancel an apparent click before committing. */
-    if (direction != pending) { pending = direction; pending_since = now; return; }
-    if (now - pending_since < 32u) return;
-    pending = 0;
+
     s5p_clip_info_t check;
+    s5p_exposure_t second;
     g_api->get_clip_info(&check);
-    if (!in_live_view() || check.is_recording || check.qid != live->qid ||
-        check.photo_style != style || rate_dhz(&check) != rate) {
+    if (!in_live_view() || check.is_recording || mode_key(&check) != mode ||
+        check.photo_style != style ||
+        (g_api->get_photo_style && g_api->get_photo_style() != style2) ||
+        g_api->get_exposure_info(&second) || quality(second.qid) != quality(ex.qid) ||
+        second.mode_dial != ex.mode_dial || second.ss_gain_mode != ex.ss_gain_mode ||
+        (activate && (!have_target || mode_change) && second.shutter_angle_q88 != angle) ||
+        (step && (!still_held() || second.iso != ex.iso))) {
         lock_input();
         return;
     }
-    {
-        uint32_t next, step = g_step_dhz;
-        if (g_have_click) {
-            uint32_t dt = now - g_last_click_ms;
-            if (dt < 90u) step *= 10u;
-            else if (dt < 180u) step *= 5u;
+    if (!step && !activate) {
+        controls_t end = controls();
+        if (end.assignment != 256u) {
+            disable_override();
+            return;
         }
-        /* Rear wheel right increases angle (> 18000) -> higher Hz (+step);
-         * rear wheel left decreases angle (< 18000) -> lower Hz (-step). */
-        if (ex.shutter_angle_q88 > ANGLE_CENTER) {
-            next = (g_target_dhz + step <= SYNCHRO_MAX_DHZ)
-                ? (g_target_dhz + step) : SYNCHRO_MAX_DHZ;
-        } else {
-            next = (g_target_dhz >= SYNCHRO_MIN_DHZ + step)
-                ? (g_target_dhz - step) : SYNCHRO_MIN_DHZ;
-        }
-        if (g_api->set_shutter_synchro(next) == 0) {
-            g_target_dhz = next;
-            g_last_click_ms = now;
-            g_have_click = 1;
-
-        }
+        if (end.key != previous_input.key ||
+            end.rear != previous_input.rear || end.other != previous_input.other ||
+            second.shutter_angle_q88 != ex.shutter_angle_q88 || second.iso != ex.iso)
+            return;
     }
+
+    if (activate && !fn2_configured()) return;
+    int32_t base = (int32_t)angle_dhz(live,angle);
+    int32_t low = (int32_t)angle_dhz(live,36000);
+    if (low < (int32_t)SYNCHRO_MIN_DHZ) low = SYNCHRO_MIN_DHZ;
+    int32_t next = base + trim;
+    if (!have_target && g_start_dhz) next = (int32_t)g_start_dhz;
+    if (step) next = (int32_t)g_target_dhz + step * (int32_t)g_step_dhz;
+    if (next < low) next = low;
+    if (next > (int32_t)SYNCHRO_MAX_DHZ) next = SYNCHRO_MAX_DHZ;
+    uint16_t restore = (step || repair) ? angle : 0;
+    if (g_api->set_shutter_synchro(RELATIVE_REQUEST((uint32_t)next,restore))) {
+        lock_input();
+        return;
+    }
+    if (!have_target || step) trim = next - base;
+    selected = angle;
+    g_target_dhz = (uint32_t)next;
+    applied_mode = mode;
+    have_target = g_active = 1;
+    prior_iso = ex.iso;
+    prior_av = ex.aperture_av_q88;
+    if (step) {
+        moved_at = now;
+        moved_iso = ex.iso;
+        restoring = 1;
+    }
+}
+
+static void synchro_on_standby_tick(const s5p_clip_info_t *live) {
+    update_standby(live);
+    publish_badge();
 }
 
 int s5p_plugin_init(const s5p_host_api_t *api, s5p_hooks_t *out_hooks) {
@@ -349,18 +367,20 @@ int s5p_plugin_init(const s5p_host_api_t *api, s5p_hooks_t *out_hooks) {
 
     g_api = api;
     g_step_dhz = 1u;  /* 0.1 Hz per rear-wheel click */
-    g_start_dhz = 0u; /* auto-seed from current shutter */
+    g_start_dhz = 0u; /* derive from selected angle */
     g_target_dhz = 600u;
-    g_last_click_ms = 0u;
-    g_rate_dhz = 0u;
+    have_target = 0;
+    selected = 0;
+    trim = 0;
+    applied_mode = observed_mode = 0;
+    release_pending = 0;
     lock_input();
-    g_last_qid = 0u;
     g_osd_x = 264u;
     g_osd_y = 7u;
     g_evf_x = 370u;
     previous[0].width = previous[1].width = 0u;
     g_active = 0u;
-
+    publish_badge();
 
     if (api->cfg_read_int != NULL) {
         int32_t v = 0;
@@ -382,9 +402,9 @@ int s5p_plugin_init(const s5p_host_api_t *api, s5p_hooks_t *out_hooks) {
     }
 
     out_hooks->on_standby_tick = synchro_on_standby_tick;
-    out_hooks->on_rec_start = record_edge;
-    out_hooks->on_rec_stop = record_edge;
-    out_hooks->on_rec_frame = NULL;
+    out_hooks->on_rec_start = record_start;
+    out_hooks->on_rec_stop = record_stop;
+    out_hooks->on_rec_frame = record_frame;
     out_hooks->on_osd_paint = synchro_on_osd_paint;
     return S5P_OK;
 }

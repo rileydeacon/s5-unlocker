@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-<title>S5 Unlocker 3.0</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:">
+<title>S5 Unlocker 3.1</title>
 <style>/* S5U Design Language 1.0 · MIT · see LICENSE */
 :root {
     --board:   #0B0B0B;
@@ -955,6 +955,134 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
 #pluginIntro .pluginHero+.supportS5{margin-top:24px}
 #help:has(.helpSearch input:not(:placeholder-shown)) .supportS5{display:none}
 @media(max-width:550px){.supportS5 a{flex:1;text-align:center}.supportS5 div{width:100%}}
+
+#viewWelcome .a14Launch{
+  display:grid;grid-template-columns:24% 1fr auto;gap:clamp(16px,2.2vw,28px);align-items:center;
+  margin:0 0 36px;background:#07130e;border:1px solid #296144;
+  color:#c4dfcf;font:14px/1.5 var(--sans);text-decoration:none;text-align:left;
+}
+#viewWelcome .a14Launch:hover{background:#0b2015;border-color:#5bff89}
+#viewWelcome .a14Launch:focus-visible{outline:2px solid #5bff89;outline-offset:4px}
+.a14Night{align-self:stretch;width:100%;height:100%;min-height:140px}
+.a14Intro{display:grid;gap:5px;padding:19px 0;max-width:54ch}
+.a14Intro strong{font:600 28px/1.12 var(--mono);letter-spacing:-.035em;color:#75ff99}
+.a14New{display:flex;gap:8px;align-items:center;color:#75ff99;text-transform:uppercase;font:500 11px/1.2 var(--mono);letter-spacing:.1em}
+.a14New svg{fill:currentColor}
+.a14Explore{margin-right:24px;padding:11px 15px;color:#83ffa8;border:1px solid #409f61;font:500 14px/1.35 var(--sans)}
+.a14Launch:is(:hover,:focus-visible) .a14Explore{background:#75ff99;color:#06130a}
+#viewWelcome .welcomeFeats+.supportS5{margin:36px 0 12px}
+@media(max-width:760px){
+  #viewWelcome .a14Launch{grid-template-columns:30% 1fr;gap:0 18px}
+  .a14Night{grid-row:1/3}
+  .a14Intro{padding:16px 14px 0 0}
+  .a14Explore{justify-self:start;margin:10px 0 16px;border:0;padding:0}
+}
+@media(max-width:490px){
+  #viewWelcome .a14Launch{display:block;position:relative;background:linear-gradient(105deg,#0b2118,#07130e);padding:18px}
+  .a14Night{position:absolute;top:0;right:0;width:42%;height:84px;min-height:0;mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(0deg,transparent,#000 20%);mask-composite:intersect}
+  .a14Intro{padding:0}
+  .a14Intro strong{margin-bottom:6px;font-size:24px}
+  .a14Explore{display:inline-block;margin:12px 0 0}
+}
+#mainNav a.nav-area14{white-space:nowrap}
+#mainNav a.nav-area14[aria-current]{border-bottom-color:#5bff89}
+#area14{
+  --a14-bg:#000;
+  --a14-panel:#040d07;
+  --a14-lit:#5bff89;
+  --a14-fg:#abf7bc;
+  --a14-dim:#62b87e;
+  --a14-line:#204c31;
+  --a14-line-hi:#368752;
+  max-width:1080px;
+  background:var(--a14-bg);
+  color:var(--a14-fg);
+  border:1px solid var(--a14-line-hi);
+  border-radius:0;
+  box-shadow:0 0 48px #5bff8914;
+  padding:clamp(28px,4vw,52px);
+  font-family:var(--mono);
+}
+#area14 *:focus-visible{outline:2px solid var(--a14-lit);outline-offset:3px}
+/* The router focuses the heading for screen readers on entry. Keep rings on links. */
+#area14 #area14Title[tabindex="-1"]:focus{outline:none}
+#area14 a:not(.a14Btn){color:var(--a14-lit);text-underline-offset:3px}
+#area14 .a14Alien{fill:var(--a14-lit);display:block;flex:none;filter:drop-shadow(0 0 8px #5bff8940)}
+#area14.page .a14Kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:var(--a14-lit);font:600 13px/1.3 var(--mono);letter-spacing:.09em}
+#area14 .a14Pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,44px);align-items:center}
+.a14Intro span span,#area14 .a14Lead span{white-space:nowrap}
+#area14.page h1{margin:0;color:var(--a14-lit);text-wrap:balance;font:600 clamp(26px,3.1vw,38px)/1.12 var(--mono);letter-spacing:-.03em;text-shadow:0 0 18px #5bff8922}
+#area14.page .a14Lead{margin:16px 0 24px;color:var(--a14-fg);font:400 15px/1.6 var(--sans);max-width:44ch}
+#area14 .a14Actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#area14 .a14Btn{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid var(--a14-line-hi);color:var(--a14-lit);background:#000;text-decoration:none;font:600 12.5px/1.35 var(--mono);letter-spacing:.02em;text-transform:uppercase;text-align:center;justify-content:center;max-width:100%;transition:background .12s,color .12s}
+#area14 .a14Btn:hover{background:#103b20;color:#fff}
+#area14 .a14BtnPrimary{background:var(--a14-lit);color:#000;border-color:var(--a14-lit)}
+#area14 .a14BtnPrimary:hover{background:#fff;border-color:#fff;color:#000}
+#area14 .a14Pitch .a14Btn{padding-inline:10px;letter-spacing:0;font-size:12px}
+#area14 .a14Shot{margin:0;border:1px solid var(--a14-line-hi);background:#000;box-shadow:0 0 36px #5bff8912}
+#area14 .a14Shot img{display:block;width:100%;height:auto}
+#area14 .a14Steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0;margin:clamp(40px,5vw,60px) 0 0;counter-reset:a14step}
+#area14 .a14Steps li{counter-increment:a14step;min-width:0}
+#area14 .a14Scene{display:block;width:100%;height:auto;margin:0 0 16px}
+#area14 .a14Steps h3{margin:0;color:var(--a14-lit);font:600 14px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em}
+#area14 .a14Steps h3:before{content:counter(a14step,decimal-leading-zero) " ";color:var(--a14-dim)}
+#area14 .a14Steps p{margin:8px 0 0;color:var(--a14-fg);font:14px/1.55 var(--sans)}
+#area14 .a14Science,#area14 .a14Questions,#area14 .a14Close{margin-top:clamp(44px,6vw,68px)}
+#area14 .a14Science>h2,#area14 .a14Questions>h2,#area14 .a14Close h2{margin:0 0 14px;color:var(--a14-lit);font:600 clamp(20px,2.6vw,26px)/1.18 var(--mono);letter-spacing:-.02em}
+#area14 .a14Science>p{margin:0;max-width:72ch;color:var(--a14-fg);font:15px/1.68 var(--sans)}
+#area14 .a14Science>p+p{margin-top:1rem}
+#area14 .a14Styles{margin:24px 0}
+#area14 .a14Styles div{display:grid;grid-template-columns:42% 1fr;column-gap:clamp(20px,4vw,48px);padding:18px 0;border-block-start:1px solid var(--a14-line)}
+#area14 .a14Frames{grid-area:1/1/3/2;display:grid;grid-template-columns:repeat(7,1fr);align-self:center;gap:4px}
+#area14 .a14Frames i{aspect-ratio:3/2;background:var(--frame) center/cover}
+#area14 .a14Frames i:nth-child(2n){filter:hue-rotate(55deg) saturate(.75)}
+#area14 .a14Frames i:nth-child(3n){filter:hue-rotate(-42deg)}
+#area14 .a14Frames i:nth-child(4n){filter:grayscale(1)}
+#area14 .a14Frames i:nth-child(5n){filter:hue-rotate(163deg) saturate(.76)}
+#area14 .a14Frames i:nth-child(7n){filter:hue-rotate(-130deg)}
+#area14 .a14Frames i:nth-child(13){filter:sepia(.85)}
+#area14 .a14Styles div+div .a14Frames{filter:contrast(.73) saturate(.8)}
+#area14 .a14Styles dt{color:var(--a14-lit);font:600 14px/1.6 var(--mono)}
+#area14 .a14Styles dd{display:contents}
+#area14 .a14Styles dd>span:last-child{font:15px/1.6 var(--sans);grid-column:2}
+@media(max-width:720px){
+  #area14 .a14Styles div{grid-template-columns:1fr;gap:10px}
+  #area14 .a14Styles .a14Frames,#area14 .a14Styles dd>span:last-child{grid-area:auto}
+}
+#area14 .a14Benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 0 0}
+/* Frame each graph from the same 1920 x 1173 editor preview as the hero. */
+#area14 .a14Benefits section:before{content:"";display:block;aspect-ratio:660/280;margin:0 auto 16px;background:url("area-14-preview.png") 2.38% 25.98% / auto 418.93% no-repeat}
+#area14 .a14Benefits section:nth-child(2):before{width:81.82%;aspect-ratio:540/280;background-position-x:53.19%}
+#area14 .a14Benefits section:nth-child(3):before{width:84.85%;aspect-ratio:560/280;background-position-x:97.43%}
+#area14 .a14Depth{margin-top:24px;border-block:1px solid var(--a14-line)}
+#area14 .a14Depth summary{margin:0;padding:16px 0;color:var(--a14-lit);font:500 14px/1.5 var(--mono)}
+#area14 .a14Depth p{max-width:70ch;margin:0 0 16px;color:var(--a14-fg);font:15px/1.6 var(--sans)}
+#area14 .a14Benefits h3{margin:0 0 8px;color:var(--a14-lit);font:600 14px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em}
+#area14 .a14Benefits p{margin:0;color:var(--a14-fg);font:14px/1.55 var(--sans)}
+#area14 .a14Questions p{margin:0 0 14px;max-width:72ch;color:var(--a14-fg);font:15px/1.62 var(--sans)}
+#area14 .a14Questions a{font:500 14px/1.6 var(--mono)}
+#area14 .a14Close{text-align:center;padding:38px 20px;background:var(--a14-panel);border:1px solid var(--a14-line-hi)}
+#area14 .a14Close p{margin:0 auto 22px;max-width:52ch;color:var(--a14-dim);font:14px/1.6 var(--sans)}
+#area14 .a14Close .a14Actions{justify-content:center}
+@media(max-width:860px){
+  #area14 .a14Pitch{grid-template-columns:1fr}
+  #area14.page .a14Lead{max-width:60ch}
+  #area14 .a14Steps,#area14 .a14Benefits{grid-template-columns:minmax(0,1fr);gap:16px}
+  #area14 .a14Steps,#area14 .a14Benefits{gap:30px}
+  #area14 .a14Benefits section{width:100%;max-width:440px;margin:auto}
+}
+@media(min-width:541px) and (max-width:860px){
+  #area14 .a14Steps li{display:grid;grid-template-columns:36% 1fr;column-gap:20px;align-content:center}
+  #area14 .a14Scene{grid-row:1/3;align-self:center;margin:0}
+}
+@media(max-width:540px){
+  #area14{padding:20px}
+  #area14 .a14Pitch{grid-template-columns:minmax(0,1fr)}
+  #area14 .a14Close{padding:24px 12px}
+  #area14 .a14Btn{width:100%}
+  #area14.page .a14Kicker{letter-spacing:.05em;font-size:clamp(11px,3.2vw,13px)}
+}
+
 </style>
 <body>
 <!-- Canonical S5U topbar header (inherited from MIT-licensed v2.6.1). -->
@@ -965,14 +1093,14 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
         <circle cx="14" cy="10" r="3" fill="#B8212F"/>
       </svg>
 
-      <h1 class="brand">S5 Unlocker <span class="brand-ver">3.0</span></h1>
+      <h1 class="brand">S5 Unlocker <span class="brand-ver">3.1</span></h1>
     </div>
     <div id="statusWrap" class="status" role="status" aria-label="Camera connection">
       <span id="statusDot" class="dot"></span>
       <span id="statusLabel">Not connected</span>
     </div>
   
-<nav id="mainNav" aria-label="Main"><a href="#unlock">Unlock</a><a href="#customize">Plugins</a></nav></header>
+<nav id="mainNav" aria-label="Main"><a href="#unlock">Unlock</a><a href="#customize">Plugins</a><a href="#area14" class="nav-area14">AREA 14</a></nav></header>
 <main class="viewport">
 <section id="viewWelcome" class="stage-card" aria-labelledby="welcomeTitle">
   <div class="welcomeHero">
@@ -1020,7 +1148,45 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
     </svg>
   </div>
 
-  <aside class="supportS5"><div><strong>Support S5 Unlocker</strong><span>Tips help fund support, development and camera testing.</span></div><a href="https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00" target="_blank" rel="noopener noreferrer">Leave a tip ↗</a></aside><div class="welcomeFeats" aria-label="Highlights">
+  
+  <a class="a14Launch" href="#area14" aria-label="Explore AREA 14, the new desktop grading app for S5 Unlocker 3.1">
+    <svg class="a14Night" viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="a14Sky" cy=".82" r=".8">
+          <stop stop-color="#65ffac"/><stop offset=".28" stop-color="#176958"/><stop offset=".72" stop-color="#0b2630"/><stop offset="1" stop-color="#07131c"/>
+        </radialGradient>
+        <linearGradient id="a14Beam" x2="0" y2="1">
+          <stop stop-color="#baffca"/><stop offset="1" stop-color="#52ffa4" stop-opacity=".1"/>
+        </linearGradient>
+        <path id="a14Pine" d="M0 0l-4 11 2-1-5 10 3-1-6 11 8-2v6h4v-6l8 2-6-11 3 1-5-10 2 1Z"/>
+      </defs>
+      <path fill="url(#a14Sky)" d="M0 0h240v140H0z"/>
+      <path stroke="#b5ffe2" d="M36 27h5m-2.5-2.5v5M178 37h6m-3-3v6M69 53h4m-2-2v4M145 15h3m-1.5-1.5v3"/>
+      <path stroke="#a5ffe5" stroke-width="1.5" d="M7 25h1m13 22h1m46-34h1m-9 21h1m32-15h1m117 5h1m-14 31h1m-42 10h1m-76 2h1m149-26h1m-68-18h1m-139-10h1m13 46h1"/>
+      <path fill="#154541" d="M0 78l35-20 23 20 12-6 25 16 31 12 32-20 21 5 35-28 26 11v65H0Z"/>
+      <path fill="#0c2d32" d="M0 56l46 25 13-3 43 25h28l48-15 62-24v60H0Z"/>
+      <path fill="url(#a14Beam)" d="M108 54h24l32 54H76z"/>
+      <path fill="#061e23" d="M0 103h240v37H0z"/>
+      <path fill="#64efa0" d="M90 103h65l-22 2-26 1 25 2-37 1 11-2zm12 9h40l-25 2-12-1zm5 5h20l-8 2zm10 5h15l-9 1z"/>
+      <g fill="#051015"><path d="M0 93l67 13 46 28 33-8 94-41v55H0Z"/>
+        <use href="#a14Pine" transform="translate(8 39) scale(2.3)"/><use href="#a14Pine" transform="translate(30 70) scale(1.35)"/>
+        <use href="#a14Pine" x="52" y="80"/><use href="#a14Pine" x="67" y="94"/>
+        <use href="#a14Pine" transform="translate(228 38) scale(2.4)"/><use href="#a14Pine" transform="translate(200 66) scale(1.6)"/>
+        <use href="#a14Pine" x="181" y="81"/><use href="#a14Pine" x="162" y="96"/>
+      </g>
+      <g stroke="#8affbc" stroke-width="1.5"><path fill="#0e4745" d="M102 43q18-36 36 0Z"/>
+        <path fill="#092a2d" d="M76 48l25-8h38l25 8-15 7H91Z"/>
+        <path d="M77 48h86" stroke="#68cd9f"/></g>
+      <path stroke="#96ffc2" stroke-width="2.5" d="M93 51h5m8 0h5m18 0h5m8 0h5"/>
+      <ellipse cx="120" cy="55" rx="14" ry="3" fill="#d9ffe6"/>
+    </svg>
+    <span class="a14Intro">
+      <span class="a14New"><svg class="a14Alien" viewBox="0 0 17 14" width="20" height="17" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/></svg> New in 3.1</span>
+      <strong>AREA 14</strong>
+      <span>Create <span>real-time</span> camera looks in <span>14-bit</span> linear color space.</span>
+    </span>
+    <span class="a14Explore">Explore AREA 14 &rarr;</span>
+  </a><div class="welcomeFeats" aria-label="Highlights">
     <div class="welcomeFeat">
       <svg viewBox="0 0 240 122" aria-hidden="true">
         <defs><pattern id="gatePixels" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#121521" opacity=".42"/></pattern>
@@ -1080,7 +1246,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
         </g>
       </svg>
       <h3>Modular SD Plugins</h3>
-      <p>Gyroflow, False Colour, Synchro Scan &amp; ARIA Log.</p>
+      <p>Gyroflow, False Colour, Synchro Scan, ARIA Log and AREA 14.</p>
     </div>
     <div class="welcomeFeat">
       <svg viewBox="0 0 240 122" aria-hidden="true">
@@ -1096,7 +1262,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
     </div>
   </div>
 
-</section>
+<aside class="supportS5"><div><strong>Support S5 Unlocker</strong><span>Tips help fund support, development and camera testing.</span></div><a href="https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00" target="_blank" rel="noopener noreferrer">Leave a tip ↗</a></aside></section>
 <section id="viewDisclaimer" class="stage-card" aria-labelledby="consentTitle" hidden>
   <a id="backHome" href="#unlock">&larr; Back</a>
   <h2 class="headline" id="consentTitle" tabindex="-1">Before you start</h2>
@@ -1145,7 +1311,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
 <div id="unlock" class="page stage-card" hidden>
 
 <p id="completionNote" class="hint-msg hidden" role="status"></p>
-<!-- Canonical S5 Unlocker 3.0 five-step wizard (inherited from MIT-licensed v2.6.1). -->
+<!-- Canonical S5 Unlocker 3.1 five-step wizard (inherited from MIT-licensed v2.6.1). -->
 <section id="viewReady" class="stage-card">
       <div id="progressRail" class="progress-rail">
         <div class="rail-meta">
@@ -1669,16 +1835,17 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
       </div>
 
       <div class="risk-box">
-        <p class="risk-title">Uninstall or change setup</p>
+        <div class="actions" style="margin:0 0 22px"><button id="btnChangePermOptions" class="btn-primary" type="button">Update or change setup&hellip;</button></div>
+        <p class="risk-title">Remove Always On</p>
         <p class="risk-copy">Start with both SD slots empty. If plugins have run, first select a factory video mode, switch off, unplug USB-C and remove the battery for 5 seconds. Reinsert it and reconnect in Service Mode. Keep battery above 50% and USB&#8209;C plugged in &mdash; losing power during removal can stop startup.</p>
         <label class="ack-row" for="ackUninstallFlash">
           <input id="ackUninstallFlash" type="checkbox">
-          <span>I understand the risk</span>
+          <span>I understand the risk of removing Always On</span>
         </label>
         <div class="actions" style="margin-top:14px;">
           <button id="btnUninstallFlash" class="btn-secondary" type="button" disabled>Remove Always On</button>
           <button id="btnForceUninstallFlash" class="btn-subtle hidden" type="button">Remove anyway</button>
-          <button id="btnChangePermOptions" class="btn-subtle" type="button">Change my setup&hellip;</button>
+          
         </div>
         <div id="armedProgWrap" class="prog hidden"><div id="armedProgBar" class="prog-bar"></div></div>
         <p id="armedNote" class="hint-msg hidden"></p>
@@ -1724,8 +1891,8 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
  <section id="pluginIntro">
   <div class="pluginHero">
    <div><small>FREE PLUGIN PACK</small><h1>Four new tricks. <br>One SD card.</h1>
-    <p>Get Gyroflow, False Colour, Synchro Scan and ARIA Log.</p>
-    <a class="cta primary" href="downloads/S5-Plugin-Pack.zip" download>Download free pack ↓</a><p><span class="packLinks"><a href="downloads/index.html">Installation guide →</a> <a href="https://github.com/rileydeacon/s5-unlocker">View source ↗</a></span></p>
+    <p>Get Gyroflow, False Colour, Synchro Scan and ARIA Log. The free AREA 14 camera plugin loads saved looks. The AREA 14 desktop editor is sold separately.</p>
+    <a class="cta primary" href="downloads/S5-Plugin-Pack.zip" download>Download free pack ↓</a><p><span class="packLinks"><a href="downloads/S5-Unlocker-3.1-camera-source.zip" download>Camera source and SDK ↓</a> · <a href="downloads/index.html">Installation guide →</a> <a href="https://github.com/rileydeacon/s5-unlocker">View source ↗</a></span></p>
    </div>
    <svg viewBox="0 0 440 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -1745,7 +1912,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
   <path fill="#111" d="M-70-93H40L71-62V95H-70Z"/>
   <path fill="url(#foil)" d="M-67-90H39L68-60V-10H-67Z"/>
   <path fill="url(#label)" d="M-67-6H68V41H-67Z"/>
-  <g fill="#191919" font-weight="700"><text x="-60" y="-23" font-size="69" letter-spacing="-5">S5</text><text x="26" y="-25" font-size="13">3.0</text></g>
+  <g fill="#191919" font-weight="700"><text x="-60" y="-23" font-size="69" letter-spacing="-5">S5</text><text x="26" y="-25" font-size="13">3.1</text></g>
   <path d="M-58 14h12m-6-6v12" stroke="white" stroke-width="2.8"/>
   <text x="-39" y="24" fill="white" font-size="20" font-weight="bold" letter-spacing=".1">PLUGINS</text>
   <g fill="none" stroke-width="3"><path d="M-67 48H68" stroke="#ff9145"/><path d="M-67 54H68" stroke="#ffcf69"/><path d="M-67 60H68" stroke="#69cdb4"/><path d="M-67 66H68" stroke="#678ae8"/></g>
@@ -1772,11 +1939,11 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
  <path fill="#517df8" d="M0 72L93 93L152 89L205 71L240 69V122H0Z"/>
  <path fill="#6635a6" d="M0 96L59 98L122 112L240 84V122H0Z"/>
 </svg>
-<h2>False Colour</h2><p>Check skin exposure and spot clipped highlights in V-Log with one tap.</p></section>
+<h2>False Colour</h2><p>Cycle monitoring, highlight warning and plain view on V-Log or ARIA Log. Some baked looks hide monitoring.</p></section>
    <section><svg viewBox="0 0 240 122" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <path transform="rotate(-90 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(-87 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-84 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-81 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-78 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-75 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(-72 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-69 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-66 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-63 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-60 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(-57 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-54 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-51 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-48 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-45 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(-42 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-39 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-36 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-33 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-30 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(-27 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-24 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-21 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-18 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-15 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(-12 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-9 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-6 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(-3 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(0 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(3 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(6 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(9 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(12 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(15 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V30"/><path transform="rotate(18 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(21 120 105)" stroke="#56d8ce" stroke-width="2" d="M120 13V21"/><path transform="rotate(24 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(27 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(30 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V30"/><path transform="rotate(33 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(36 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(39 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(42 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(45 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V30"/><path transform="rotate(48 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(51 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(54 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(57 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(60 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V30"/><path transform="rotate(63 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(66 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(69 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(72 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(75 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V30"/><path transform="rotate(78 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(81 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(84 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(87 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V21"/><path transform="rotate(90 120 105)" stroke="#61676c" stroke-width="2" d="M120 13V30"/><path d="M138 55L145 36" stroke="#fc6855" stroke-width="3"/><text x="120" y="92" font-family="monospace" font-size="25" fill="white" text-anchor="middle">48.0<tspan font-size="13" fill="#56d8ce"> Hz</tspan></text>
 </svg>
-<h2>Synchro Scan</h2><p>Fine-tune shutter frequency in 0.1&nbsp;Hz steps to tame flicker from LEDs and screens.</p></section>
+<h2>Synchro Scan</h2><p>Hold Fn2 and turn the top rear dial in ANGLE/ISO standby. See the <a href="downloads/index.html">setup guide</a> for Fn2 settings.</p></section>
    <section><svg viewBox="0 0 240 122" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <clipPath id="grade"><path d="M148 0H240V122H92Z"/></clipPath><path fill="#979393" d="M0 0H240V122H0Z"/>
  <circle cx="156" cy="42" r="25" fill="#e0d7bd"/>
@@ -1790,12 +1957,294 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
  <path fill="#2c3744" d="M0 72L93 93L152 89L205 71L240 69V122H0Z"/>
  <path fill="#10252f" d="M0 96L59 98L122 112L240 84V122H0Z"/></g><path d="M148 0L92 122" stroke="white"/>
 </svg>
-<h2>ARIA Log</h2><p>Select V-Log to record ARIA Log. Grade your clips with LUTs designed for ARRI LogC3.</p></section>
+<h2>ARIA Log</h2><p>For ARIA Log, set My Photo Style 1 to a V-Log base. ARIA leaves the regular V-Log slot available. Grade your clips with LUTs designed for ARRI LogC3.</p></section>
   </div>
  
  
+ <div class="list-card" style="margin:32px 0 0"><p class="list-card-title">Four one-time camera settings (required for plugins to show up)</p><ol><li><strong>Cold boot after copying to SD:</strong> Turn the camera off, unplug USB-C and remove the battery for 5 seconds. Reinsert the card and battery, power on, and open <strong>Menu → Video → Rec Quality</strong> once.</li><li><strong>Synchro Scan:</strong> Set <strong>SS/Gain Operation</strong> to <strong>ANGLE/ISO</strong> and assign <strong>Fn2</strong> to <strong>Off (Disable Press and Hold)</strong>. Hold Fn2 and turn the top rear dial in standby to trim in 0.1 Hz steps.</li><li><strong>ARIA Log:</strong> Reset <strong>My Photo Style 1</strong>, set its base to <strong>V-Log</strong>, and press <strong>DISP / Save</strong>. Regular V-Log stays available.</li><li><strong>False Colour &amp; View Assist:</strong> Load <strong>ARIA_FC.VLT</strong> (for ARIA) or <strong>VLOG_FC.VLT</strong> (for V-Log) into <strong>SET4</strong>, then select <strong>Vlog_709</strong> or SET1–3 for monitoring. Leave View Assist <strong>OFF</strong> on Print 709 looks.</li></ol></div>
  </section>
  </div>
+<div id="area14" class="page stage-card" hidden>
+  <section class="a14Pitch" aria-labelledby="area14Title">
+    <div>
+      <p class="a14Kicker"><svg class="a14Alien" viewBox="0 0 17 14" width="34" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/></svg><span>AREA 14 · macOS &amp; Windows</span></p>
+      <h1 id="area14Title">Design your own camera’s color science.</h1>
+      <p class="a14Lead">Create custom in-camera looks in <span>14-bit</span> linear color space. Take control of how your Lumix S5 or S5D renders color, contrast and light.</p>
+      <div class="a14Actions">
+        <a class="a14Btn a14BtnPrimary" href="https://area14-fulfillment.cliphouse.workers.dev/buy" target="_blank" rel="noopener noreferrer">Buy AREA 14 · $29.99 USD &nearr;</a>
+        <a class="a14Btn" href="#customize">Free plugins &rarr;</a>
+      </div>
+    </div>
+    <figure class="a14Shot">
+      <img src="area-14-preview.png" width="1920" height="1173" alt="AREA 14 editor with RGB curves, split-tone wheels and color controls">
+    </figure>
+  </section>
+
+  <ol class="a14Steps" aria-label="How it works">
+    <li><svg class="a14Scene" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144" width="320" height="144" fill="none">
+<rect x="0" y="0" width="320" height="144" fill="#000703"/>
+<path d="M16 8v128M32 8v128M48 8v128M64 8v128M80 8v128M96 8v128M112 8v128M128 8v128M144 8v128M160 8v128M176 8v128M192 8v128M208 8v128M224 8v128M240 8v128M256 8v128M272 8v128M288 8v128M304 8v128M8 8h304M8 24h304M8 40h304M8 56h304M8 72h304M8 88h304M8 104h304M8 120h304M8 136h304" stroke="#083620" stroke-width="0.65"/>
+<path d="M8 20V8H20M300 8h12v12M8 124v12h12M300 136h12v-12M4 72h8M308 72h8M160 4v8M160 132v8" stroke="#218459" stroke-width="1.2"/>
+<g fill="#001309" stroke="#6dffa0" stroke-width="1.6" stroke-linejoin="round">
+<path d="M42 46h45l8-16h37l8 16h29l6 7v55l-5 6H42l-5-6V52Z"/>
+<path d="M46 46v-7h24v7m78 0v-8h15v8M37 58h21l8 9v47M95 41h37"/>
+</g>
+<path d="M42 62h12l7 8v39H42ZM71 52h12m71 8h14m-14 4h14M78 108h12" stroke="#218459" stroke-width="1"/>
+
+<circle cx="114" cy="78" r="35" stroke="#58ff8b" stroke-width="1.6"/>
+<circle cx="114" cy="78" r="31" stroke="#218459" stroke-width="1"/>
+<circle cx="114" cy="78" r="24" stroke="#218459" stroke-width="1"/>
+<circle cx="114" cy="78" r="20" stroke="#58ff8b" stroke-width="1.3"/>
+<circle cx="114" cy="78" r="14" stroke="#218459" stroke-width="1"/>
+<circle cx="114" cy="78" r="6" stroke="#58ff8b" stroke-width="1"/>
+<path d="M140.0 78.0l3.0 0.0M139.9 80.3l3.0 0.3M139.6 82.5l3.0 0.5M139.1 84.7l2.9 0.8M138.4 86.9l2.8 1.0M137.6 89.0l2.7 1.3M136.5 91.0l2.6 1.5M135.3 92.9l2.5 1.7M133.9 94.7l2.3 1.9M132.4 96.4l2.1 2.1M130.7 97.9l1.9 2.3M128.9 99.3l1.7 2.5M127.0 100.5l1.5 2.6M125.0 101.6l1.3 2.7M122.9 102.4l1.0 2.8M120.7 103.1l0.8 2.9M118.5 103.6l0.5 3.0M116.3 103.9l0.3 3.0M114.0 104.0l0.0 3.0M111.7 103.9l-0.3 3.0M109.5 103.6l-0.5 3.0M107.3 103.1l-0.8 2.9M105.1 102.4l-1.0 2.8M103.0 101.6l-1.3 2.7M101.0 100.5l-1.5 2.6M99.1 99.3l-1.7 2.5M97.3 97.9l-1.9 2.3M95.6 96.4l-2.1 2.1M94.1 94.7l-2.3 1.9M92.7 92.9l-2.5 1.7M91.5 91.0l-2.6 1.5M90.4 89.0l-2.7 1.3M89.6 86.9l-2.8 1.0M88.9 84.7l-2.9 0.8M88.4 82.5l-3.0 0.5M88.1 80.3l-3.0 0.3M88.0 78.0l-3.0 0.0M88.1 75.7l-3.0 -0.3M88.4 73.5l-3.0 -0.5M88.9 71.3l-2.9 -0.8M89.6 69.1l-2.8 -1.0M90.4 67.0l-2.7 -1.3M91.5 65.0l-2.6 -1.5M92.7 63.1l-2.5 -1.7M94.1 61.3l-2.3 -1.9M95.6 59.6l-2.1 -2.1M97.3 58.1l-1.9 -2.3M99.1 56.7l-1.7 -2.5M101.0 55.5l-1.5 -2.6M103.0 54.4l-1.3 -2.7M105.1 53.6l-1.0 -2.8M107.3 52.9l-0.8 -2.9M109.5 52.4l-0.5 -3.0M111.7 52.1l-0.3 -3.0M114.0 52.0l-0.0 -3.0M116.3 52.1l0.3 -3.0M118.5 52.4l0.5 -3.0M120.7 52.9l0.8 -2.9M122.9 53.6l1.0 -2.8M125.0 54.4l1.3 -2.7M127.0 55.5l1.5 -2.6M128.9 56.7l1.7 -2.5M130.7 58.1l1.9 -2.3M132.4 59.6l2.1 -2.1M133.9 61.3l2.3 -1.9M135.3 63.1l2.5 -1.7M136.5 65.0l2.6 -1.5M137.6 67.0l2.7 -1.3M138.4 69.1l2.8 -1.0M139.1 71.3l2.9 -0.8M139.6 73.5l3.0 -0.5M139.9 75.7l3.0 -0.3" stroke="#218459" stroke-width="1"/>
+<path d="M175 72h7v12h-7M205 72h17v12h-17zM222 67h30v22h-30zM252 72h10v12h-10M262 75h49m-49 6h49" stroke="#52f992" stroke-width="1.4"/>
+<path d="M185 78h17m-11-5-5 5 5 5M227 70v16m20-16v16M211 75v6m4-6v6" stroke="#218459" stroke-width="1.2"/>
+<path d="M237 63V45h11" stroke="#218459" stroke-width="1"/>
+<g transform="translate(252 41)"><path d="M0 0V7L1 8H4L5 7V0" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(260 41)"><path d="M5 1L4 0H1L0 1V3L1 4H4L5 5V7L4 8H1L0 7" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(268 41)"><path d="M0 0H4L5 1V3L4 4H0V0M0 4V8H4L5 7V5L4 4" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(276 41)"><path d="M0 4H5" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(284 41)"><path d="M5 1L4 0H1L0 1V7L1 8H4L5 7" stroke="#87ffac" stroke-width="1.3"/></g>
+</svg>
+<h3>Connect</h3><p>Install S5 Unlocker with Always On and the free SD plugin pack. Start your S5 in Service Mode, connect it over USB-C and open AREA 14.</p></li>
+    <li><svg class="a14Scene" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144" width="320" height="144" fill="none">
+<rect x="0" y="0" width="320" height="144" fill="#000703"/>
+<path d="M16 8v128M32 8v128M48 8v128M64 8v128M80 8v128M96 8v128M112 8v128M128 8v128M144 8v128M160 8v128M176 8v128M192 8v128M208 8v128M224 8v128M240 8v128M256 8v128M272 8v128M288 8v128M304 8v128M8 8h304M8 24h304M8 40h304M8 56h304M8 72h304M8 88h304M8 104h304M8 120h304M8 136h304" stroke="#083620" stroke-width="0.65"/>
+<path d="M8 20V8H20M300 8h12v12M8 124v12h12M300 136h12v-12M4 72h8M308 72h8M160 4v8M160 132v8" stroke="#218459" stroke-width="1.2"/>
+<g transform="translate(26 19)"><path d="M0 8V0H4L5 1V3L4 4H0M2 4L5 8" stroke="#87ffac" stroke-width="1.3"/></g>
+<path d="M26 36h84v76h-84Z M26 74h84 M68 36v76" stroke="#218459" stroke-width="0.7"/>
+<g opacity=".55"><path d="M27 71.6v2M27 70.7v2M27 62.8v2M27 62.6v2M27 75.6v2M27 86.9v2M27 83.4v2M27 79.5v2M27 85.1v2M27 99.5v2M27 94.8v2M27 105.0v2M27 104.0v2M27 104.8v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M29 73.3v2M29 68.3v2M29 70.9v2M29 80.2v2M29 77.9v2M29 85.8v2M29 82.1v2M29 86.6v2M29 93.2v2M29 102.1v2M29 105.8v2M29 106.8v2M29 107.6v2M29 107.7v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M31 72.5v2M31 68.2v2M31 73.8v2M31 71.5v2M31 71.7v2M31 80.9v2M31 85.0v2M31 85.0v2M31 84.1v2M31 92.9v2M31 102.4v2M31 104.2v2M31 106.9v2M31 101.5v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M33 66.1v2M33 68.5v2M33 67.0v2M33 74.3v2M33 71.8v2M33 81.6v2M33 82.3v2M33 81.1v2M33 84.4v2M33 92.5v2M33 97.5v2M33 96.8v2M33 98.0v2M33 100.3v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M35 57.1v2M35 63.6v2M35 59.8v2M35 65.0v2M35 67.8v2M35 80.3v2M35 78.5v2M35 79.9v2M35 80.1v2M35 90.3v2M35 101.8v2M35 90.2v2M35 99.8v2M35 99.7v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M37 62.1v2M37 58.8v2M37 70.4v2M37 67.3v2M37 76.3v2M37 79.2v2M37 77.7v2M37 85.6v2M37 86.3v2M37 89.4v2M37 95.8v2M37 99.9v2M37 95.6v2M37 96.5v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M39 62.6v2M39 66.5v2M39 66.9v2M39 66.4v2M39 76.7v2M39 79.2v2M39 77.9v2M39 89.4v2M39 80.9v2M39 92.0v2M39 97.8v2M39 97.2v2M39 98.6v2M39 101.3v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M41 61.4v2M41 57.2v2M41 60.4v2M41 67.5v2M41 71.0v2M41 74.7v2M41 76.6v2M41 73.7v2M41 74.6v2M41 84.4v2M41 98.3v2M41 91.0v2M41 87.0v2M41 94.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M43 54.1v2M43 59.4v2M43 62.2v2M43 58.4v2M43 66.1v2M43 70.4v2M43 78.1v2M43 72.0v2M43 76.8v2M43 92.5v2M43 86.2v2M43 91.3v2M43 91.5v2M43 94.4v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M45 58.0v2M45 61.8v2M45 59.1v2M45 61.5v2M45 60.7v2M45 74.8v2M45 68.3v2M45 78.8v2M45 76.1v2M45 86.8v2M45 87.4v2M45 91.1v2M45 91.6v2M45 94.3v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M47 54.2v2M47 52.4v2M47 54.2v2M47 55.2v2M47 60.2v2M47 67.1v2M47 66.2v2M47 79.6v2M47 71.9v2M47 77.5v2M47 91.3v2M47 89.7v2M47 89.1v2M47 94.8v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M49 55.3v2M49 45.3v2M49 54.7v2M49 53.5v2M49 61.7v2M49 63.5v2M49 71.6v2M49 70.7v2M49 58.8v2M49 80.1v2M49 86.4v2M49 77.3v2M49 84.7v2M49 83.8v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M51 41.0v2M51 37.0v2M51 43.6v2M51 45.9v2M51 48.8v2M51 57.0v2M51 50.8v2M51 60.2v2M51 55.5v2M51 67.3v2M51 70.3v2M51 83.9v2M51 75.2v2M51 81.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M53 37.0v2M53 37.0v2M53 38.8v2M53 38.0v2M53 52.7v2M53 51.4v2M53 58.1v2M53 48.7v2M53 51.7v2M53 64.5v2M53 63.0v2M53 76.4v2M53 72.1v2M53 71.4v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M55 40.3v2M55 37.0v2M55 37.0v2M55 37.0v2M55 37.0v2M55 49.6v2M55 43.1v2M55 54.6v2M55 57.4v2M55 62.4v2M55 60.7v2M55 64.6v2M55 63.6v2M55 72.4v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M57 37.0v2M57 37.0v2M57 37.0v2M57 37.0v2M57 44.6v2M57 46.5v2M57 46.3v2M57 53.7v2M57 54.7v2M57 61.6v2M57 66.0v2M57 69.7v2M57 69.6v2M57 66.6v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M59 37.8v2M59 37.0v2M59 37.0v2M59 37.0v2M59 37.7v2M59 43.2v2M59 44.5v2M59 44.1v2M59 49.0v2M59 59.6v2M59 64.2v2M59 60.0v2M59 65.7v2M59 65.0v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M61 37.0v2M61 37.0v2M61 37.0v2M61 39.2v2M61 37.0v2M61 50.8v2M61 47.2v2M61 54.4v2M61 54.3v2M61 56.9v2M61 68.2v2M61 71.6v2M61 72.8v2M61 74.3v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M63 37.1v2M63 46.5v2M63 37.3v2M63 40.9v2M63 41.7v2M63 54.6v2M63 50.0v2M63 56.9v2M63 51.9v2M63 72.5v2M63 74.5v2M63 78.4v2M63 77.9v2M63 75.1v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M65 46.0v2M65 45.0v2M65 38.2v2M65 42.8v2M65 51.8v2M65 64.8v2M65 56.0v2M65 62.9v2M65 62.1v2M65 74.0v2M65 80.1v2M65 74.3v2M65 75.0v2M65 85.8v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M67 49.6v2M67 45.5v2M67 49.8v2M67 48.9v2M67 56.4v2M67 61.2v2M67 64.7v2M67 69.9v2M67 71.1v2M67 77.4v2M67 79.1v2M67 83.3v2M67 79.0v2M67 80.5v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M69 44.4v2M69 39.8v2M69 45.6v2M69 40.4v2M69 59.1v2M69 64.1v2M69 62.0v2M69 59.2v2M69 61.6v2M69 69.4v2M69 70.6v2M69 76.3v2M69 75.4v2M69 83.1v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M71 48.3v2M71 48.8v2M71 39.2v2M71 41.1v2M71 57.7v2M71 63.2v2M71 64.3v2M71 63.8v2M71 64.2v2M71 78.3v2M71 79.6v2M71 79.9v2M71 74.5v2M71 79.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M73 49.4v2M73 46.5v2M73 48.8v2M73 46.6v2M73 56.0v2M73 59.2v2M73 60.7v2M73 66.4v2M73 70.8v2M73 70.1v2M73 76.5v2M73 77.5v2M73 78.6v2M73 80.5v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M75 47.2v2M75 45.1v2M75 44.8v2M75 48.5v2M75 46.1v2M75 60.2v2M75 68.3v2M75 57.9v2M75 61.6v2M75 71.8v2M75 80.6v2M75 76.8v2M75 74.8v2M75 85.6v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M77 37.0v2M77 37.7v2M77 39.3v2M77 37.0v2M77 55.2v2M77 65.5v2M77 52.4v2M77 57.5v2M77 60.1v2M77 70.7v2M77 73.4v2M77 77.3v2M77 77.9v2M77 76.6v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M79 40.4v2M79 45.5v2M79 41.9v2M79 45.7v2M79 49.1v2M79 59.9v2M79 63.4v2M79 58.5v2M79 58.4v2M79 64.4v2M79 77.0v2M79 71.2v2M79 77.0v2M79 85.8v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M81 44.3v2M81 50.3v2M81 44.5v2M81 46.1v2M81 54.7v2M81 57.1v2M81 51.2v2M81 61.3v2M81 60.7v2M81 71.2v2M81 83.9v2M81 79.8v2M81 72.6v2M81 81.1v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M83 40.7v2M83 39.2v2M83 56.6v2M83 47.0v2M83 48.1v2M83 64.2v2M83 63.7v2M83 67.3v2M83 66.8v2M83 73.7v2M83 83.7v2M83 80.8v2M83 79.6v2M83 84.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M85 45.8v2M85 52.1v2M85 49.1v2M85 50.3v2M85 55.3v2M85 67.3v2M85 68.8v2M85 64.8v2M85 59.5v2M85 78.0v2M85 78.1v2M85 84.3v2M85 80.6v2M85 85.5v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M87 44.9v2M87 42.8v2M87 41.8v2M87 48.5v2M87 55.4v2M87 56.6v2M87 53.5v2M87 64.9v2M87 74.2v2M87 69.8v2M87 77.8v2M87 75.7v2M87 76.0v2M87 87.6v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M89 39.0v2M89 46.3v2M89 43.5v2M89 50.6v2M89 60.4v2M89 63.0v2M89 61.2v2M89 67.6v2M89 64.2v2M89 65.2v2M89 83.5v2M89 77.4v2M89 81.2v2M89 89.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M91 50.6v2M91 48.3v2M91 54.5v2M91 46.6v2M91 49.6v2M91 59.7v2M91 64.4v2M91 65.9v2M91 64.4v2M91 82.3v2M91 83.2v2M91 81.8v2M91 79.4v2M91 82.8v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M93 48.8v2M93 46.3v2M93 59.9v2M93 57.3v2M93 59.3v2M93 64.8v2M93 58.0v2M93 69.8v2M93 65.0v2M93 78.8v2M93 82.3v2M93 76.6v2M93 82.9v2M93 83.0v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M95 45.8v2M95 46.3v2M95 48.1v2M95 48.8v2M95 58.9v2M95 65.8v2M95 63.1v2M95 64.1v2M95 65.4v2M95 72.2v2M95 79.0v2M95 81.5v2M95 80.5v2M95 75.4v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M97 48.3v2M97 44.6v2M97 48.9v2M97 60.6v2M97 61.0v2M97 55.8v2M97 58.2v2M97 69.9v2M97 65.0v2M97 68.9v2M97 74.3v2M97 81.4v2M97 79.9v2M97 83.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M99 53.3v2M99 54.5v2M99 53.8v2M99 54.3v2M99 66.2v2M99 77.5v2M99 68.1v2M99 71.8v2M99 82.3v2M99 77.2v2M99 83.1v2M99 90.5v2M99 92.9v2M99 90.3v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M101 67.1v2M101 62.2v2M101 64.5v2M101 65.5v2M101 72.9v2M101 79.7v2M101 85.2v2M101 83.4v2M101 89.0v2M101 89.1v2M101 92.6v2M101 94.3v2M101 96.1v2M101 99.9v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M103 66.0v2M103 68.7v2M103 70.3v2M103 66.2v2M103 71.2v2M103 89.7v2M103 82.2v2M103 92.9v2M103 86.5v2M103 89.3v2M103 96.1v2M103 98.5v2M103 109.0v2M103 96.4v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M105 60.4v2M105 65.9v2M105 70.7v2M105 81.1v2M105 82.4v2M105 82.8v2M105 92.5v2M105 92.5v2M105 86.9v2M105 98.7v2M105 103.9v2M105 102.9v2M105 102.7v2M105 103.2v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M107 73.1v2M107 69.4v2M107 75.8v2M107 77.1v2M107 74.2v2M107 90.0v2M107 87.7v2M107 92.4v2M107 90.0v2M107 103.0v2M107 107.6v2M107 108.9v2M107 108.8v2M107 102.1v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M109 73.2v2M109 77.7v2M109 78.0v2M109 78.8v2M109 82.4v2M109 90.2v2M109 85.2v2M109 84.6v2M109 92.8v2M109 103.7v2M109 105.5v2M109 105.4v2M109 107.8v2M109 109.0v2" stroke="#ff6969" stroke-width="1.5"/></g>
+<path d="M26 116v4M30 116v2M34 116v2M38 116v2M42 116v2M46 116v2M50 116v2M54 116v4M58 116v2M62 116v2M66 116v2M70 116v2M74 116v2M78 116v2M82 116v4M86 116v2M90 116v2M94 116v2M98 116v2M102 116v2M106 116v2M110 116v4" stroke="#218459" stroke-width="1"/>
+<rect x="38" y="22" width="72" height="1" fill="#ff6969"/>
+<g transform="translate(118 19)"><path d="M5 1L4 0H1L0 1V7L1 8H5V4H3" stroke="#87ffac" stroke-width="1.3"/></g>
+<path d="M118 36h84v76h-84Z M118 74h84 M160 36v76" stroke="#218459" stroke-width="0.7"/>
+<g opacity=".55"><path d="M119 75.7v2M119 77.7v2M119 80.4v2M119 85.1v2M119 88.7v2M119 93.1v2M119 93.1v2M119 91.7v2M119 97.3v2M119 108.8v2M119 109.0v2M119 109.0v2M119 108.8v2M119 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M121 83.7v2M121 83.2v2M121 83.6v2M121 87.1v2M121 94.5v2M121 98.6v2M121 100.3v2M121 91.4v2M121 103.3v2M121 106.5v2M121 109.0v2M121 109.0v2M121 109.0v2M121 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M123 77.8v2M123 74.2v2M123 83.1v2M123 79.9v2M123 87.7v2M123 92.7v2M123 94.6v2M123 93.4v2M123 94.9v2M123 107.0v2M123 108.5v2M123 107.7v2M123 109.0v2M123 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M125 76.8v2M125 73.7v2M125 74.9v2M125 77.0v2M125 83.4v2M125 98.6v2M125 95.6v2M125 91.5v2M125 86.2v2M125 96.2v2M125 106.8v2M125 105.1v2M125 109.0v2M125 107.7v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M127 71.5v2M127 71.4v2M127 68.9v2M127 67.8v2M127 77.5v2M127 84.0v2M127 83.1v2M127 88.0v2M127 94.3v2M127 95.3v2M127 101.2v2M127 99.6v2M127 105.8v2M127 106.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M129 69.8v2M129 74.9v2M129 71.1v2M129 76.0v2M129 76.7v2M129 87.5v2M129 82.8v2M129 90.0v2M129 94.5v2M129 92.5v2M129 98.9v2M129 104.1v2M129 104.0v2M129 108.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M131 56.9v2M131 64.9v2M131 70.0v2M131 70.9v2M131 71.9v2M131 86.8v2M131 84.5v2M131 85.1v2M131 86.1v2M131 93.6v2M131 102.3v2M131 95.7v2M131 89.0v2M131 105.4v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M133 53.5v2M133 63.5v2M133 63.9v2M133 67.1v2M133 67.5v2M133 81.9v2M133 78.6v2M133 78.9v2M133 81.8v2M133 86.5v2M133 102.0v2M133 94.3v2M133 97.8v2M133 97.4v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M135 60.4v2M135 59.9v2M135 59.6v2M135 62.9v2M135 69.3v2M135 77.5v2M135 80.8v2M135 77.3v2M135 79.4v2M135 88.7v2M135 92.2v2M135 95.3v2M135 97.0v2M135 87.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M137 59.8v2M137 57.8v2M137 54.3v2M137 57.5v2M137 63.0v2M137 80.2v2M137 80.8v2M137 77.5v2M137 79.0v2M137 82.2v2M137 100.3v2M137 99.1v2M137 95.4v2M137 92.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M139 57.8v2M139 55.8v2M139 54.6v2M139 57.1v2M139 63.8v2M139 72.7v2M139 76.9v2M139 72.6v2M139 80.1v2M139 86.0v2M139 95.0v2M139 97.4v2M139 102.2v2M139 98.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M141 51.6v2M141 52.2v2M141 64.7v2M141 51.9v2M141 62.3v2M141 74.7v2M141 70.1v2M141 72.9v2M141 79.9v2M141 83.5v2M141 86.3v2M141 89.4v2M141 89.2v2M141 91.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M143 48.3v2M143 45.0v2M143 47.4v2M143 50.1v2M143 54.4v2M143 61.2v2M143 66.7v2M143 55.7v2M143 65.2v2M143 77.1v2M143 80.3v2M143 75.7v2M143 77.4v2M143 89.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M145 44.9v2M145 42.1v2M145 43.7v2M145 44.3v2M145 52.7v2M145 56.0v2M145 60.0v2M145 60.1v2M145 63.1v2M145 72.9v2M145 68.6v2M145 76.0v2M145 78.0v2M145 79.1v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M147 42.3v2M147 43.9v2M147 47.5v2M147 43.7v2M147 52.2v2M147 62.4v2M147 58.8v2M147 64.3v2M147 59.9v2M147 74.0v2M147 76.4v2M147 81.8v2M147 82.6v2M147 74.9v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M149 46.3v2M149 44.6v2M149 44.1v2M149 44.2v2M149 53.2v2M149 58.8v2M149 59.8v2M149 60.8v2M149 63.0v2M149 68.8v2M149 70.5v2M149 77.4v2M149 65.3v2M149 79.7v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M151 41.7v2M151 41.7v2M151 41.2v2M151 46.3v2M151 53.1v2M151 57.2v2M151 56.8v2M151 56.4v2M151 57.6v2M151 70.8v2M151 74.8v2M151 81.4v2M151 71.3v2M151 73.9v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M153 44.5v2M153 42.3v2M153 46.3v2M153 43.8v2M153 57.7v2M153 60.0v2M153 62.4v2M153 66.2v2M153 59.5v2M153 69.6v2M153 73.0v2M153 81.2v2M153 72.3v2M153 78.1v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M155 47.2v2M155 53.0v2M155 56.8v2M155 52.9v2M155 65.7v2M155 69.2v2M155 61.6v2M155 66.9v2M155 65.8v2M155 79.6v2M155 84.3v2M155 84.8v2M155 81.4v2M155 84.8v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M157 50.3v2M157 54.7v2M157 61.2v2M157 57.0v2M157 69.3v2M157 72.4v2M157 70.8v2M157 75.0v2M157 69.5v2M157 87.9v2M157 88.9v2M157 84.7v2M157 92.7v2M157 87.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M159 58.8v2M159 60.1v2M159 60.0v2M159 54.0v2M159 63.1v2M159 76.5v2M159 74.2v2M159 75.4v2M159 84.3v2M159 86.2v2M159 87.5v2M159 85.0v2M159 87.9v2M159 85.9v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M161 49.5v2M161 52.9v2M161 48.6v2M161 55.6v2M161 59.4v2M161 71.2v2M161 64.6v2M161 67.6v2M161 72.6v2M161 81.3v2M161 85.7v2M161 75.3v2M161 86.5v2M161 81.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M163 49.8v2M163 46.6v2M163 47.7v2M163 51.3v2M163 61.2v2M163 67.1v2M163 69.4v2M163 68.3v2M163 68.7v2M163 82.0v2M163 90.7v2M163 81.6v2M163 85.7v2M163 80.9v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M165 50.1v2M165 46.8v2M165 55.9v2M165 54.5v2M165 59.9v2M165 71.1v2M165 68.2v2M165 57.6v2M165 76.0v2M165 83.2v2M165 83.5v2M165 88.6v2M165 86.8v2M165 80.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M167 42.4v2M167 53.7v2M167 52.7v2M167 57.5v2M167 64.5v2M167 64.6v2M167 68.1v2M167 68.8v2M167 71.1v2M167 77.3v2M167 79.5v2M167 83.6v2M167 76.3v2M167 86.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M169 42.9v2M169 41.9v2M169 46.9v2M169 48.9v2M169 54.7v2M169 58.9v2M169 59.3v2M169 61.7v2M169 64.1v2M169 70.1v2M169 73.6v2M169 79.3v2M169 77.0v2M169 80.4v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M171 39.2v2M171 37.0v2M171 44.5v2M171 47.6v2M171 51.5v2M171 63.5v2M171 60.8v2M171 60.4v2M171 67.6v2M171 71.4v2M171 73.5v2M171 77.6v2M171 76.6v2M171 75.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M173 48.9v2M173 45.7v2M173 45.3v2M173 49.0v2M173 62.8v2M173 68.9v2M173 68.0v2M173 60.1v2M173 60.6v2M173 73.2v2M173 79.6v2M173 82.7v2M173 81.9v2M173 85.2v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M175 47.1v2M175 53.4v2M175 51.2v2M175 57.2v2M175 61.8v2M175 61.2v2M175 67.6v2M175 73.6v2M175 74.9v2M175 81.0v2M175 81.9v2M175 83.0v2M175 88.5v2M175 82.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M177 54.9v2M177 51.3v2M177 56.7v2M177 60.3v2M177 60.9v2M177 66.2v2M177 66.7v2M177 70.8v2M177 61.6v2M177 81.4v2M177 84.6v2M177 89.5v2M177 94.4v2M177 79.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M179 46.2v2M179 50.5v2M179 46.1v2M179 53.8v2M179 67.2v2M179 63.5v2M179 64.1v2M179 67.3v2M179 74.4v2M179 73.4v2M179 85.7v2M179 84.9v2M179 85.4v2M179 80.2v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M181 51.5v2M181 52.2v2M181 47.6v2M181 63.5v2M181 61.0v2M181 65.4v2M181 69.8v2M181 68.5v2M181 71.4v2M181 74.0v2M181 88.0v2M181 85.5v2M181 84.8v2M181 90.7v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M183 51.0v2M183 56.5v2M183 57.4v2M183 61.8v2M183 68.9v2M183 73.6v2M183 73.6v2M183 70.0v2M183 65.4v2M183 85.0v2M183 90.9v2M183 83.9v2M183 81.2v2M183 86.3v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M185 51.6v2M185 57.7v2M185 60.5v2M185 57.4v2M185 60.8v2M185 76.2v2M185 72.5v2M185 69.1v2M185 74.3v2M185 85.5v2M185 90.5v2M185 84.8v2M185 88.9v2M185 92.4v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M187 60.9v2M187 58.8v2M187 64.2v2M187 55.6v2M187 65.7v2M187 69.8v2M187 79.1v2M187 69.1v2M187 75.2v2M187 88.2v2M187 88.2v2M187 92.7v2M187 89.1v2M187 93.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M189 68.8v2M189 55.4v2M189 59.7v2M189 64.1v2M189 70.6v2M189 83.9v2M189 72.4v2M189 83.1v2M189 82.3v2M189 85.7v2M189 92.8v2M189 91.3v2M189 99.3v2M189 96.4v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M191 64.5v2M191 68.0v2M191 59.7v2M191 68.2v2M191 70.0v2M191 84.2v2M191 82.6v2M191 81.8v2M191 84.4v2M191 92.4v2M191 99.0v2M191 101.3v2M191 104.2v2M191 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M193 77.7v2M193 73.9v2M193 74.9v2M193 76.6v2M193 86.4v2M193 88.4v2M193 93.8v2M193 87.2v2M193 87.6v2M193 97.5v2M193 109.0v2M193 107.5v2M193 103.3v2M193 98.6v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M195 79.0v2M195 81.3v2M195 76.6v2M195 76.2v2M195 86.6v2M195 93.5v2M195 94.9v2M195 101.4v2M195 97.4v2M195 99.1v2M195 109.0v2M195 105.2v2M195 109.0v2M195 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M197 80.2v2M197 79.3v2M197 78.9v2M197 77.7v2M197 88.1v2M197 94.8v2M197 85.5v2M197 99.4v2M197 94.6v2M197 109.0v2M197 109.0v2M197 107.4v2M197 109.0v2M197 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M199 79.7v2M199 74.4v2M199 71.9v2M199 86.2v2M199 87.9v2M199 101.9v2M199 92.8v2M199 101.3v2M199 99.4v2M199 98.1v2M199 109.0v2M199 108.8v2M199 109.0v2M199 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M201 79.9v2M201 71.1v2M201 81.5v2M201 82.8v2M201 94.0v2M201 95.4v2M201 99.4v2M201 99.5v2M201 101.8v2M201 109.0v2M201 109.0v2M201 109.0v2M201 109.0v2M201 109.0v2" stroke="#58ff8b" stroke-width="1.5"/></g>
+<path d="M118 116v4M122 116v2M126 116v2M130 116v2M134 116v2M138 116v2M142 116v2M146 116v4M150 116v2M154 116v2M158 116v2M162 116v2M166 116v2M170 116v2M174 116v4M178 116v2M182 116v2M186 116v2M190 116v2M194 116v2M198 116v2M202 116v4" stroke="#218459" stroke-width="1"/>
+<rect x="130" y="22" width="72" height="1" fill="#58ff8b"/>
+<g transform="translate(210 19)"><path d="M0 0H4L5 1V3L4 4H0V0M0 4V8H4L5 7V5L4 4" stroke="#87ffac" stroke-width="1.3"/></g>
+<path d="M210 36h84v76h-84Z M210 74h84 M252 36v76" stroke="#218459" stroke-width="0.7"/>
+<g opacity=".55"><path d="M211 91.1v2M211 88.9v2M211 88.2v2M211 95.2v2M211 96.3v2M211 107.2v2M211 99.1v2M211 109.0v2M211 109.0v2M211 109.0v2M211 109.0v2M211 109.0v2M211 109.0v2M211 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M213 88.2v2M213 83.2v2M213 85.9v2M213 92.2v2M213 103.3v2M213 107.8v2M213 103.7v2M213 104.2v2M213 109.0v2M213 109.0v2M213 109.0v2M213 109.0v2M213 109.0v2M213 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M215 84.9v2M215 81.3v2M215 84.9v2M215 85.5v2M215 93.2v2M215 107.3v2M215 105.4v2M215 105.9v2M215 104.5v2M215 109.0v2M215 109.0v2M215 109.0v2M215 109.0v2M215 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M217 83.8v2M217 82.9v2M217 74.8v2M217 79.2v2M217 88.7v2M217 98.5v2M217 95.5v2M217 96.9v2M217 97.7v2M217 103.5v2M217 109.0v2M217 109.0v2M217 109.0v2M217 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M219 71.8v2M219 74.6v2M219 72.5v2M219 80.3v2M219 82.1v2M219 94.2v2M219 85.0v2M219 93.4v2M219 94.5v2M219 103.0v2M219 103.8v2M219 108.6v2M219 109.0v2M219 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M221 75.1v2M221 66.0v2M221 77.4v2M221 78.9v2M221 79.9v2M221 89.7v2M221 102.8v2M221 97.2v2M221 95.8v2M221 102.1v2M221 103.4v2M221 100.2v2M221 106.8v2M221 106.8v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M223 68.4v2M223 71.0v2M223 69.5v2M223 66.1v2M223 79.3v2M223 91.8v2M223 86.8v2M223 91.4v2M223 91.0v2M223 99.9v2M223 103.1v2M223 104.3v2M223 99.1v2M223 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M225 61.6v2M225 61.4v2M225 64.2v2M225 69.0v2M225 74.4v2M225 84.2v2M225 80.7v2M225 82.1v2M225 85.0v2M225 91.7v2M225 98.1v2M225 96.7v2M225 102.7v2M225 105.1v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M227 64.1v2M227 69.4v2M227 61.5v2M227 62.4v2M227 65.5v2M227 78.5v2M227 77.6v2M227 77.6v2M227 79.0v2M227 88.5v2M227 91.2v2M227 91.7v2M227 99.0v2M227 89.5v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M229 64.8v2M229 63.6v2M229 71.4v2M229 72.5v2M229 69.3v2M229 83.6v2M229 76.3v2M229 82.7v2M229 80.9v2M229 85.7v2M229 97.5v2M229 101.6v2M229 100.8v2M229 96.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M231 60.4v2M231 64.3v2M231 61.3v2M231 68.5v2M231 74.5v2M231 85.2v2M231 83.1v2M231 82.7v2M231 90.4v2M231 91.2v2M231 93.1v2M231 99.1v2M231 102.7v2M231 94.8v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M233 59.7v2M233 65.0v2M233 60.1v2M233 66.2v2M233 72.3v2M233 79.3v2M233 74.8v2M233 75.4v2M233 77.8v2M233 88.8v2M233 89.1v2M233 85.7v2M233 98.6v2M233 90.5v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M235 55.2v2M235 50.4v2M235 52.1v2M235 64.5v2M235 69.0v2M235 70.2v2M235 71.0v2M235 73.4v2M235 73.1v2M235 79.9v2M235 88.5v2M235 86.1v2M235 88.7v2M235 91.8v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M237 52.0v2M237 49.2v2M237 54.3v2M237 57.7v2M237 61.6v2M237 69.6v2M237 72.0v2M237 67.6v2M237 71.6v2M237 80.9v2M237 84.5v2M237 84.6v2M237 82.5v2M237 87.3v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M239 49.2v2M239 51.7v2M239 54.7v2M239 55.0v2M239 61.7v2M239 67.4v2M239 71.3v2M239 71.2v2M239 72.0v2M239 83.9v2M239 85.8v2M239 88.9v2M239 92.3v2M239 93.7v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M241 56.0v2M241 51.6v2M241 54.9v2M241 50.8v2M241 67.5v2M241 63.6v2M241 68.0v2M241 70.2v2M241 69.7v2M241 83.1v2M241 89.4v2M241 88.8v2M241 93.3v2M241 93.2v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M243 53.3v2M243 55.3v2M243 53.0v2M243 61.2v2M243 60.9v2M243 66.6v2M243 69.3v2M243 71.8v2M243 67.8v2M243 81.0v2M243 81.0v2M243 85.3v2M243 81.3v2M243 86.9v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M245 57.6v2M245 51.3v2M245 57.0v2M245 55.8v2M245 67.0v2M245 79.0v2M245 69.9v2M245 75.9v2M245 78.3v2M245 85.0v2M245 87.3v2M245 87.1v2M245 89.3v2M245 91.8v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M247 57.0v2M247 60.7v2M247 55.6v2M247 59.5v2M247 64.5v2M247 78.5v2M247 82.1v2M247 76.5v2M247 84.8v2M247 90.4v2M247 84.8v2M247 95.4v2M247 97.2v2M247 98.9v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M249 70.3v2M249 62.6v2M249 69.0v2M249 59.5v2M249 76.3v2M249 76.4v2M249 86.4v2M249 83.8v2M249 82.1v2M249 90.7v2M249 102.4v2M249 104.3v2M249 101.3v2M249 99.7v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M251 66.2v2M251 53.6v2M251 64.8v2M251 75.9v2M251 68.6v2M251 77.1v2M251 75.6v2M251 81.0v2M251 81.0v2M251 89.1v2M251 97.5v2M251 93.4v2M251 96.2v2M251 100.7v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M253 60.2v2M253 63.2v2M253 61.5v2M253 60.3v2M253 67.4v2M253 67.8v2M253 68.0v2M253 74.1v2M253 82.8v2M253 82.2v2M253 92.1v2M253 88.3v2M253 96.4v2M253 97.2v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M255 52.4v2M255 55.9v2M255 57.1v2M255 62.0v2M255 75.8v2M255 69.4v2M255 75.8v2M255 79.5v2M255 74.1v2M255 85.9v2M255 92.4v2M255 85.4v2M255 91.4v2M255 89.9v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M257 51.1v2M257 54.1v2M257 54.7v2M257 55.8v2M257 57.4v2M257 73.3v2M257 68.0v2M257 67.7v2M257 76.2v2M257 80.8v2M257 84.5v2M257 87.1v2M257 87.9v2M257 95.1v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M259 48.0v2M259 49.2v2M259 56.0v2M259 56.7v2M259 55.2v2M259 66.5v2M259 66.2v2M259 67.2v2M259 66.4v2M259 75.6v2M259 82.2v2M259 92.3v2M259 93.2v2M259 97.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M261 60.3v2M261 44.0v2M261 52.3v2M261 50.7v2M261 61.5v2M261 67.8v2M261 59.2v2M261 62.4v2M261 67.3v2M261 73.9v2M261 86.1v2M261 74.0v2M261 80.2v2M261 81.5v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M263 50.7v2M263 44.8v2M263 51.5v2M263 46.2v2M263 59.9v2M263 62.7v2M263 63.2v2M263 64.9v2M263 68.4v2M263 75.1v2M263 76.5v2M263 88.2v2M263 83.3v2M263 84.5v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M265 46.2v2M265 48.2v2M265 50.2v2M265 53.4v2M265 61.2v2M265 69.4v2M265 70.5v2M265 63.9v2M265 70.5v2M265 74.9v2M265 90.1v2M265 82.7v2M265 76.2v2M265 89.9v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M267 52.2v2M267 56.1v2M267 56.2v2M267 56.4v2M267 63.8v2M267 70.3v2M267 77.4v2M267 71.1v2M267 81.0v2M267 76.7v2M267 86.1v2M267 85.2v2M267 91.6v2M267 98.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M269 59.7v2M269 54.3v2M269 62.2v2M269 61.7v2M269 62.5v2M269 72.1v2M269 75.5v2M269 75.7v2M269 76.4v2M269 82.6v2M269 89.6v2M269 98.2v2M269 89.4v2M269 96.1v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M271 54.6v2M271 52.4v2M271 62.9v2M271 60.9v2M271 65.6v2M271 76.0v2M271 74.5v2M271 81.6v2M271 75.3v2M271 86.3v2M271 87.3v2M271 86.6v2M271 92.2v2M271 98.2v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M273 52.4v2M273 56.9v2M273 59.9v2M273 62.1v2M273 67.1v2M273 79.2v2M273 74.0v2M273 81.8v2M273 78.1v2M273 89.5v2M273 94.7v2M273 97.2v2M273 93.8v2M273 96.7v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M275 66.2v2M275 72.4v2M275 69.4v2M275 74.6v2M275 70.9v2M275 80.8v2M275 80.4v2M275 84.4v2M275 85.6v2M275 89.0v2M275 90.8v2M275 98.3v2M275 96.8v2M275 98.9v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M277 64.6v2M277 60.8v2M277 64.5v2M277 70.4v2M277 74.7v2M277 83.7v2M277 85.6v2M277 80.7v2M277 88.9v2M277 96.5v2M277 103.6v2M277 93.2v2M277 102.2v2M277 104.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M279 69.0v2M279 67.7v2M279 73.4v2M279 70.2v2M279 78.9v2M279 83.3v2M279 80.2v2M279 84.9v2M279 95.9v2M279 87.2v2M279 105.1v2M279 106.4v2M279 109.0v2M279 108.5v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M281 73.9v2M281 69.0v2M281 67.2v2M281 73.0v2M281 75.7v2M281 85.7v2M281 86.0v2M281 89.7v2M281 89.7v2M281 95.6v2M281 103.9v2M281 104.7v2M281 103.5v2M281 105.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M283 78.6v2M283 80.1v2M283 79.2v2M283 72.5v2M283 86.5v2M283 86.3v2M283 96.1v2M283 90.3v2M283 94.3v2M283 101.3v2M283 109.0v2M283 109.0v2M283 105.1v2M283 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M285 83.2v2M285 79.7v2M285 83.6v2M285 83.5v2M285 98.2v2M285 98.5v2M285 101.3v2M285 102.1v2M285 100.5v2M285 107.1v2M285 109.0v2M285 109.0v2M285 109.0v2M285 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M287 92.9v2M287 89.1v2M287 84.6v2M287 86.7v2M287 94.2v2M287 104.6v2M287 99.9v2M287 101.2v2M287 104.9v2M287 109.0v2M287 109.0v2M287 109.0v2M287 109.0v2M287 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M289 80.3v2M289 80.9v2M289 85.8v2M289 86.8v2M289 95.8v2M289 99.8v2M289 96.7v2M289 102.1v2M289 109.0v2M289 109.0v2M289 109.0v2M289 109.0v2M289 109.0v2M289 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M291 78.9v2M291 79.2v2M291 90.2v2M291 79.6v2M291 90.8v2M291 93.1v2M291 102.6v2M291 98.8v2M291 100.0v2M291 108.0v2M291 109.0v2M291 109.0v2M291 109.0v2M291 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<g opacity=".55"><path d="M293 83.4v2M293 86.0v2M293 85.9v2M293 83.4v2M293 100.1v2M293 97.8v2M293 100.3v2M293 99.8v2M293 104.0v2M293 109.0v2M293 109.0v2M293 109.0v2M293 109.0v2M293 109.0v2" stroke="#57aaff" stroke-width="1.5"/></g>
+<path d="M210 116v4M214 116v2M218 116v2M222 116v2M226 116v2M230 116v2M234 116v2M238 116v4M242 116v2M246 116v2M250 116v2M254 116v2M258 116v2M262 116v2M266 116v4M270 116v2M274 116v2M278 116v2M282 116v2M286 116v2M290 116v2M294 116v4" stroke="#218459" stroke-width="1"/>
+<rect x="222" y="22" width="72" height="1" fill="#57aaff"/>
+</svg>
+<h3>Create</h3><p>Develop your look in 14-bit linear color space. Adjust the RGB curves and see the result on your camera in real time. Toggle Original to compare.</p></li>
+    <li><svg class="a14Scene" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144" width="320" height="144" fill="none">
+<rect x="0" y="0" width="320" height="144" fill="#000703"/>
+<path d="M16 8v128M32 8v128M48 8v128M64 8v128M80 8v128M96 8v128M112 8v128M128 8v128M144 8v128M160 8v128M176 8v128M192 8v128M208 8v128M224 8v128M240 8v128M256 8v128M272 8v128M288 8v128M304 8v128M8 8h304M8 24h304M8 40h304M8 56h304M8 72h304M8 88h304M8 104h304M8 120h304M8 136h304" stroke="#083620" stroke-width="0.65"/>
+<path d="M8 20V8H20M300 8h12v12M8 124v12h12M300 136h12v-12M4 72h8M308 72h8M160 4v8M160 132v8" stroke="#218459" stroke-width="1.2"/>
+<path d="M179 25h58l18 18v73l-3 3h-73l-3-3V28Z" fill="#001409" stroke="#67ff98" stroke-width="1.7"/>
+<path d="M182 28v28h54v-28M176 50h-5v16h5M181 65h69v48h-69z" stroke="#218459" stroke-width="1"/>
+<rect x="185.0" y="30" width="4" height="21" fill="#8fffb2"/>
+<rect x="191.3" y="30" width="4" height="17" fill="#8fffb2"/>
+<rect x="197.6" y="30" width="4" height="17" fill="#8fffb2"/>
+<rect x="203.9" y="30" width="4" height="21" fill="#8fffb2"/>
+<rect x="210.2" y="30" width="4" height="17" fill="#8fffb2"/>
+<rect x="216.5" y="30" width="4" height="17" fill="#8fffb2"/>
+<rect x="222.8" y="30" width="4" height="21" fill="#8fffb2"/>
+<rect x="229.1" y="30" width="4" height="17" fill="#8fffb2"/>
+<g transform="translate(207 86)"><path d="M5 1L4 0H1L0 1V3L1 4H4L5 5V7L4 8H1L0 7" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(215 86)"><path d="M0 0H3L5 2V6L3 8H0Z" stroke="#87ffac" stroke-width="1.3"/></g>
+<path d="M185 69h61m-61 39h61" stroke="#218459" stroke-width="1"/>
+<path d="M53 72h99m-10-10 10 10-10 10" stroke="#58ff8b" stroke-width="2"/>
+<g transform="translate(54 37)"><path d="M2 7V8" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(62 37)"><path d="M0 8V2L2 0H3L5 2V8M0 5H5" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(70 37)"><path d="M0 8V0H4L5 1V3L4 4H0M2 4L5 8" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(78 37)"><path d="M5 0H0V8H5M0 4H4" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(86 37)"><path d="M0 8V2L2 0H3L5 2V8M0 5H5" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(94 37)"><path d="M1 2L3 0V8M1 8H5" stroke="#87ffac" stroke-width="1.3"/></g><g transform="translate(102 37)"><path d="M4 8V0L0 5H6" stroke="#87ffac" stroke-width="1.3"/></g>
+<rect x="53" y="54" width="3" height="12" fill="#58ff8b"/>
+<rect x="53" y="84" width="3" height="12" fill="#58ff8b"/>
+<rect x="58" y="54" width="3" height="12" fill="#58ff8b"/>
+<rect x="58" y="84" width="3" height="12" fill="#58ff8b"/>
+<rect x="63" y="54" width="3" height="12" fill="#218459"/>
+<rect x="63" y="84" width="3" height="12" fill="#218459"/>
+<rect x="68" y="54" width="3" height="12" fill="#218459"/>
+<rect x="68" y="84" width="3" height="12" fill="#218459"/>
+<rect x="73" y="54" width="3" height="12" fill="#218459"/>
+<rect x="73" y="84" width="3" height="12" fill="#58ff8b"/>
+<rect x="78" y="54" width="3" height="12" fill="#58ff8b"/>
+<rect x="78" y="84" width="3" height="12" fill="#218459"/>
+<rect x="83" y="54" width="3" height="12" fill="#218459"/>
+<rect x="83" y="84" width="3" height="12" fill="#58ff8b"/>
+<rect x="88" y="54" width="3" height="12" fill="#218459"/>
+<rect x="88" y="84" width="3" height="12" fill="#218459"/>
+<rect x="93" y="54" width="3" height="12" fill="#58ff8b"/>
+<rect x="93" y="84" width="3" height="12" fill="#218459"/>
+<rect x="98" y="54" width="3" height="12" fill="#218459"/>
+<rect x="98" y="84" width="3" height="12" fill="#218459"/>
+<rect x="103" y="54" width="3" height="12" fill="#58ff8b"/>
+<rect x="103" y="84" width="3" height="12" fill="#218459"/>
+<rect x="108" y="54" width="3" height="12" fill="#218459"/>
+<rect x="108" y="84" width="3" height="12" fill="#218459"/>
+<rect x="113" y="54" width="3" height="12" fill="#58ff8b"/>
+<rect x="113" y="84" width="3" height="12" fill="#58ff8b"/>
+<rect x="118" y="54" width="3" height="12" fill="#218459"/>
+<rect x="118" y="84" width="3" height="12" fill="#218459"/>
+<rect x="123" y="54" width="3" height="12" fill="#218459"/>
+<rect x="123" y="84" width="3" height="12" fill="#218459"/>
+<rect x="128" y="54" width="3" height="12" fill="#218459"/>
+<rect x="128" y="84" width="3" height="12" fill="#218459"/>
+<path d="M53 104h99v-5M53 99v5" stroke="#218459" stroke-width="1"/>
+</svg>
+<h3>Save</h3><p>Choose Save to SD to recall your look through the camera’s Photo Styles. Export an editable copy to your computer to refine it later.</p></li>
+  </ol>
+
+  <section class="a14Science" aria-labelledby="area14Controls">
+    <h2 id="area14Controls">Shape your look in 14-bit linear color space.</h2>
+    <div class="a14Benefits">
+      <section><h3>Emulsion</h3><p>Shape the RGB curves before demosaicing. Use split toning to cool the shadows and warm the highlights.</p></section>
+      <section><h3>Tone</h3><p>Design the camera’s tone curve, from the depth of the blacks to the roll-off in the highlights.</p></section>
+      <section><h3>Color</h3><p>Adjust hue, chroma and density across 16 color ranges. Deepen a blue sky while keeping skin tones intact.</p></section>
+    </div>
+    <details class="a14Depth">
+      <summary>What is 14-bit linear color space?</summary>
+      <p>In the S5’s linear sensor data, twice the light gives twice the signal until the sensor clips. Each sample has 16,384 possible values. AREA 14 lets you shape the RGB curves at this 14-bit stage.</p>
+      <p>Further along, the camera’s fundamental tone curve maps a 17-bit linear input to a 12-bit output. This is where the S5 defines curves like V-Log.</p>
+      <p>Record your look in compact 10-bit HEVC. You save storage compared with RAW, with less room to change exposure and white balance later.</p>
+    </details>
+  </section>
+
+  <section class="a14Science" aria-labelledby="area14Library">
+    <h2 id="area14Library">Build your own library of camera looks.</h2>
+    <p>Develop a signature look, experiment with new palettes or recreate the colors of a favorite film stock. AREA 14 supports 19 Photo Style slots.</p>
+    <dl class="a14Styles" style="--frame:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmcmFtZVNreSIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzM0MjU1YyIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZjc1NGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmU5ODgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGZpbGw9InVybCgjZnJhbWVTa3kpIiBkPSJNMCAwaDEyMHY4MEgweiIvPgogIDxjaXJjbGUgY3g9IjgzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjZmZmNGEwIi8+CiAgPHBhdGggZmlsbD0iIzkzMzY1MCIgZD0iTTAgMzdsMTYtOSAyMSAxNSAxNS00IDE2IDE2IDEyLTUgMTktNiAyMS0xMnY0OEgwWiIvPgogIDxwYXRoIGZpbGw9IiMyNzE5MzkiIGQ9Ik0wIDQwbDE5IDEyIDE4IDEgMzAgMTIgMjMtMTMgMTUtMiAxNS0xMnY0MkgwWiIvPgogIDxwYXRoIGZpbGw9IiMwNzBkMTgiIGQ9Ik0wIDUybDM1IDEzaDQ0bDQxLTE1djMwSDBaIi8+CiAgPHBhdGggZmlsbD0iI2ZmYjE3OSIgZD0iTTU1IDY1aDI4bC0xNSAyIDggMi0yNSAyIDE0LTNaIi8+CiAgPHBhdGggZmlsbD0iIzIxMTkyYiIgZD0iTTIxIDI0bDgtNGExMCAxMCAwIDAgMSAxOSAwbDggNC04IDRIMjlaIi8+CiAgPHBhdGggc3Ryb2tlPSIjZjhlZGM2IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0yOSAyNGg0bTMgMGg1bTMgMGg0Ii8+Cjwvc3ZnPgo=')">
+      <div><dt>Rec.709</dt><dd><span class="a14Frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>14 built-in Photo Styles, including Standard, Natural, Cinelike D2, Cinelike V2 and Like709.</span></dd></div>
+      <div><dt>V-Log / V-Gamut</dt><dd><span class="a14Frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Up to 5 slots. Use native V-Log and set My Photo Style 1–4 to a V-Log base. Enabling ARIA Log reserves My Photo Style 1, leaving 4 slots for AREA 14.</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="a14Questions" aria-labelledby="area14Faq">
+    <h2 id="area14Faq">Before you buy</h2>
+    <p><strong>AREA 14 requires S5 Unlocker with Always On and SD plugin support enabled.</strong> The <a href="#unlock">unlocker</a> and <a href="#customize">camera plugin</a> are free and open source.</p>
+    <p>You’ll need an original Lumix DC-S5 or DC-S5D on firmware 2.9 and either an Apple Silicon Mac or a Windows x64 PC. The S5II, S5IIX, S9 and Intel Macs are unsupported.</p>
+    <p><strong>Windows Beta.</strong> The installer is unsigned. We tested installation and offline editing in a Windows 11 virtual machine. We haven’t verified USB camera control on a physical Windows PC yet.</p>
+    <p>One purchase gives you a personal lifetime license for both platforms. The editor works offline.</p>
+    <a href="#area14-help">AREA 14 FAQ &amp; troubleshooting &rarr;</a>
+  </section>
+
+  <section class="a14Close" aria-labelledby="area14CloseTitle">
+    <h2 id="area14CloseTitle">Make your camera your own.</h2>
+    <p>After payment, download the app and AREA 14.license from the confirmation page. Choose Open License in the app and select your license file. Keep a backup.</p>
+    <div class="a14Actions">
+      <a class="a14Btn a14BtnPrimary" href="https://area14-fulfillment.cliphouse.workers.dev/buy" target="_blank" rel="noopener noreferrer">Buy AREA 14 · $29.99 USD &nearr;</a>
+      <a class="a14Btn" href="#unlock">Get S5 Unlocker 3.1 &rarr;</a>
+    </div>
+  </section>
+</div>
 <div id="help" class="page stage-card" hidden>
  <h1 id="fieldGuide">FAQ &amp; Troubleshooting</h1>
  <label class="helpSearch">
@@ -1873,7 +2322,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
         </div>
         <div class="kv-row">
           <span class="kv-key">Upgrading</span>
-          <span class="kv-val">Use the matching released installer to check your existing setup. For a recognized Always On installation, select <strong>Change my setup</strong> to review options. If plugins have run, select a factory video mode before reconnecting. Turn the camera off, unplug USB-C, empty both card slots and remove the battery for 5 seconds. Reinsert it and reconnect in Service Mode. Stop if the installer reports unknown software or an incomplete save.</span>
+          <span class="kv-val">If you see <strong>Always On is installed</strong>, choose <strong>Update or change setup</strong>. You can update to 3.1 without uninstalling. Select all the modes you want to keep, then choose <strong>Save to camera</strong>. If plugins have run, select a factory video mode before reconnecting. Turn the camera off, unplug USB-C, empty both card slots and remove the battery for 5 seconds. Reinsert it and reconnect in Service Mode. Stop if the installer reports unknown software or an incomplete save.</span>
         </div>
       </div></details>
 <details id="faq-slots"><summary>Which camera slots are shared or replaced?</summary><p class="faq-summary">In NTSC, the extra recording modes use additional slots &mdash; stock 4K 60p stays untouched. In PAL, only optional CinemaScope 50p replaces a stock 4K slot.</p>
@@ -1921,17 +2370,18 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
 <details id="faq-black-flash"><summary>Why is there a brief black flash when recording starts or stops?</summary><p class="faq-summary">That is normal when the sensor switches between Live View preview and full-width 6K or CinemaScope recording. It happens outside your clip and never affects your footage.</p></details>
 </section>
 <section class="topic"><h2 id="pluginHelp">Plugins &amp; ARIA Log</h2>
-<details id="help-sd-slot"><summary>Which SD card slot takes priority?</summary><p>The loader checks slot B first. An explicit LIST.TXT there takes priority over slot A. Settings files are also read from B first. A missing setting in a readable file on B does not trigger a search on A. Check both cards. ARIA Log replaces V-Log only.</p></details>
-<details id="help-cinelook"><summary>What does the plugin pack include?</summary><p>Gyroflow, False Colour, Synchro Scan and ARIA Log are free and open source. Tips are optional. <a href="#customize">View the pack</a>.</p></details>
-<details id="help-plugin-toggle"><summary>Can I turn off a plugin?</summary><p>Yes. Open <code>S5PLUG/LIST.TXT</code> and add <code>#</code> before the filename. For example, use <code>#ARIA.S5P</code> to restore V-Log. Save as plain text, keep the file on the card and follow the restart steps in the <a href="downloads/index.html">installation guide</a>.</p></details>
+<details id="faq-plugin-settings"><summary>Plugins aren’t showing up — which camera settings do I need?</summary><p>If you copied the files onto the card and a tool still seems missing, check these four one-time settings:</p><ol><li><strong>Cold boot with the card already inserted:</strong> Power off, unplug USB-C, and remove the battery for 5 seconds. Reinsert the battery, power on, and open <strong>Menu → Video → Rec Quality</strong> once. Flipping the power switch without pulling the battery will not reload plugins.</li><li><strong>Synchro Scan (Fn2):</strong> Set <strong>SS/Gain Operation</strong> to <strong>ANGLE/ISO</strong> and set <strong>Fn2</strong> to <strong>Off (Disable Press and Hold)</strong>. If Fn2 is assigned to anything else, Synchro Scan stays off and hides its Hz badge.</li><li><strong>ARIA Log (My Photo Style 1):</strong> Reset <strong>My Photo Style 1</strong>, set its base to <strong>V-Log</strong>, and press <strong>DISP / Save</strong>. ARIA only activates on My Photo Style 1 with a V-Log base — regular V-Log stays stock (or open for an AREA 14 look).</li><li><strong>False Colour (SET4):</strong> Under V-Log View Assist, load <strong>ARIA_FC.VLT</strong> (for ARIA) or <strong>VLOG_FC.VLT</strong> (for V-Log) into <strong>SET4</strong>, then set LUT Select to <strong>Vlog_709</strong> or SET1–3. Leave LCD and HDMI View Assist <strong>OFF</strong> when shooting finished Print 709 looks.</li></ol><p>Still stuck? Check <a href="#help-sd-slot">SD slot priority</a> or run read-only <a href="diagnostics.html" target="_blank" rel="noopener">Diagnostics ↗</a>.</p></details>
+<details id="help-sd-slot"><summary>Which SD card slot takes priority?</summary><p>The loader checks slot B first. An explicit LIST.TXT there takes priority over slot A. Settings files are also read from B first. A missing setting in a readable file on B does not trigger a search on A. Check both cards. For ARIA Log, set My Photo Style 1 to a V-Log base. ARIA leaves the regular V-Log slot available.</p></details>
+<details id="help-cinelook"><summary>What does the plugin pack include?</summary><p>Gyroflow, False Colour, Synchro Scan and ARIA Log are free and open source. The free AREA 14 camera plugin loads saved looks. The AREA 14 desktop editor is sold separately. Tips are optional. <a href="#customize">View the pack</a>.</p></details>
+<details id="help-plugin-toggle"><summary>Can I turn off a plugin?</summary><p>Yes. Open <code>S5PLUG/LIST.TXT</code> and add <code>#</code> before the filename. For example, use <code>#ARIA.S5P</code> to disable ARIA Log. Save as plain text, keep the file on the card and follow the restart steps in the <a href="downloads/index.html">installation guide</a>.</p></details>
 <details id="help-plugin-updates"><summary>How do I get updates?</summary><p>Download the latest free pack from the <a href="#customize">Plugins page</a>. Back up your existing setup before installing the new version.</p></details>
 <details id="help-existing-plugins"><summary>Can I keep my current plugins?</summary><p>Keep your original card intact. The pack is a complete setup for a clean card. It does not include any custom files already on your card. Never merge two plugin folders.</p></details>
-<details id="help-shared"><summary>Can I use ARIA Log with other colour plugins?</summary><p>Use only one colour plugin at a time. Always use a clean card for a new setup.</p></details>
-<details id="faq-plugins"><summary>How do S5 Plugins and the SDK work?</summary><p class="faq-summary">Plugins are tiny add-on tools (like Gyroflow stabilization, False Color, and Live Synchro Scan) that load straight from your SD card. Once a compatible Always On loader is installed, plugin changes use the SD card.</p>
+<details id="help-shared"><summary>Can I use ARIA Log with other colour plugins?</summary><p>For ARIA Log, set My Photo Style 1 to a V-Log base. ARIA leaves the regular V-Log slot available. Use a different slot for your AREA 14 looks.</p></details>
+<details id="faq-plugins"><summary>How do S5 Plugins and the SDK work?</summary><p class="faq-summary">Plugins are tiny add-on tools (like Gyroflow motion logging, False Color, and Live Synchro Scan) that load straight from your SD card. Once a compatible Always On loader is installed, plugin changes use the SD card.</p>
       <div class="faq-body">
         <div class="kv-row">
           <span class="kv-key">What you need</span>
-          <span class="kv-val">Plugins require <strong>Always On with the 16 KiB SD loader</strong>. Temporary and older video-only installations cannot load them. Switching off alone can leave plugins in RAM. To load changes, switch off, unplug USB-C and remove the battery for 5 seconds. Insert the prepared card, reinsert the battery, switch on and open <strong>Menu → Video → Rec Quality</strong> once. See <a href="#customize">3.0 plugin setup</a> or the <a href="#sdk">legacy 2.6 pack</a>.</span>
+          <span class="kv-val">Plugins require <strong>Always On with the 16 KiB SD loader</strong>. Temporary and older video-only installations cannot load them. Switching off alone can leave plugins in RAM. To load changes, switch off, unplug USB-C and remove the battery for 5 seconds. Insert the prepared card, reinsert the battery, switch on and open <strong>Menu → Video → Rec Quality</strong> once. See <a href="#customize">3.1 plugin setup</a> or the <a href="#sdk">legacy 2.6 pack</a>.</span>
         </div>
         <div class="kv-row">
           <span class="kv-key">Are they safe?</span>
@@ -1943,13 +2393,38 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
         </div>
       </div></details>
 </section>
+<section class="topic"><h2 id="area14-help">AREA 14</h2>
+<details id="area14-requirements"><summary>What do I need, and what’s free?</summary>
+ <p>Use an original Lumix DC-S5 or DC-S5D on firmware 2.9. Install S5 Unlocker 3.1 with Always On and the <a href="#customize">free SD plugin pack</a>. The camera plugin loads saved looks without a computer.</p>
+ <p>The <a href="#area14">AREA 14 desktop editor</a> includes one personal lifetime license covering both Apple Silicon Macs and Windows x64 (Beta). The S5II, S5IIX, S9 and Intel Macs are unsupported.</p></details>
+<details id="area14-windows"><summary>What does Windows Beta mean?</summary>
+ <p>We tested installation, updates, offline activation, editing and reopening looks in Windows 11 on ARM using x64 emulation. Physical Windows camera control still needs testing. The unsigned installer may trigger a Windows warning.</p>
+ <p>For camera control, follow <a href="#faq-windows-zadig">Using a Windows PC</a>. In Zadig, select only the DC-S5 Service Mode device (USB ID 04DA 2370). If that ID is missing, stop. Leave the normal file transfer device unchanged.</p></details>
+<details id="area14-license"><summary>Where do I get my license and how do I activate the app?</summary>
+ <p>After payment, stay on the confirmation page. Download the app for your computer and the separate <strong>AREA 14.license</strong> file. Keep a private backup of the file.</p>
+ <p>Start AREA 14, choose <strong>Open License</strong> and select <strong>AREA 14.license</strong>. You can now work offline. The license stays on your computer. Only the camera files go on your SD card.</p></details>
+<details id="area14-download"><summary>I paid but can’t find my download. Should I buy again?</summary>
+ <p>No. If the page says it’s confirming your order, wait a few seconds and refresh it. If you closed the page, try reopening the tab from your browser history. Search your Downloads folder for <strong>AREA 14.license</strong>.</p>
+ <p>Keep your Stripe receipt as proof of purchase. If you still need help, email <a href="mailto:support@rileydeacon.com">support@rileydeacon.com</a> from the address you used at checkout. Keep your receipt, download link and license out of public issue reports.</p></details>
+<details id="area14-activation"><summary>Why won’t the app accept my license?</summary>
+ <p>Choose <strong>Open License</strong> and select the original <strong>AREA 14.license</strong> file. A receipt, a .BIN camera look and an editable .area14 project won’t unlock the app. If the file was edited or the download stopped early, download it again from the confirmation page.</p></details>
+<details id="area14-connect"><summary>Why won’t AREA 14 connect to my camera?</summary>
+ <p>Check that the 3.1 plugin pack is on the card and Always On is installed with SD support. Start the camera in Service Mode with the card inserted. Open <strong>Video → Rec Quality</strong> once, return to standby and choose <strong>Standard</strong>. Connect a USB-C data cable and choose <strong>Connect</strong> in AREA 14.</p>
+ <p>Still stuck? Check the <a href="#not-showing-up">camera detection checklist</a>.</p></details>
+<details id="area14-save"><summary>Why did my look disappear when I chose End?</summary>
+ <p><strong>End</strong> restores the starting or last saved look. To shoot with a new look, choose <strong>Save to SD</strong> first and wait for confirmation. If the save is unclear, wait for card activity to stop, restart the camera and check the matching Photo Style before trying again.</p></details>
+<details id="area14-files"><summary>How do I save editable projects vs. camera files?</summary>
+ <p>Use <strong>Export</strong> to keep an editable .area14 project on your computer so you can reopen and refine your controls later. Camera .BIN files hold compiled looks for the SD card and cannot restore your original sliders. Save your changes before quitting.</p></details>
+<details id="area14-disconnect"><summary>The USB cable came loose during a preview. Can I keep shooting?</summary>
+ <p>The preview may still affect your recording. Return to standby, export any edits you can still see, then reconnect and check that the saved look is back before recording.</p></details>
+</section>
 <section class="topic"><h2>Recovery &amp; removal</h2>
 <details id="transfer"><summary>What if a transfer stops?</summary>
  <p><strong>Always On save or removal</strong> · Keep the battery in and power stable until all activity stops. Follow the recovery screen to reconnect and recheck. If the result is unclear, stop and retain the exact message and last completed step for support. Do not start another write.</p>
  <p><strong>Temporary</strong> · If the installer requests a reset, turn off the camera, take the battery out for 5 seconds, then restart and reconnect. A reconnected session cannot use a previous session’s restore point.</p>
  <p>Follow the on-screen recovery steps carefully. <a href="#unlock">Return to the installer</a> for the current instructions.</p></details>
-<details id="help-previous-plugins"><summary>How do I return to my previous plugins?</summary><p>Wait for card activity to stop. Power off, remove the new card and battery, wait five seconds and return to your original card. Loaded plugins stay in memory until power is removed.</p></details>
-<details id="help-original-look"><summary>How do I restore V-Log?</summary><p>Start with a clean card without ARIA Log. Power off, unplug USB and remove the battery for five seconds. Reinstall the battery and restart.</p></details>
+<details id="help-previous-plugins"><summary>How do I return to my previous plugins?</summary><p>Wait for card activity to stop. Power off, unplug USB-C, remove the new card and battery, wait five seconds and return to your original card. Loaded plugins stay in memory until power is removed.</p></details>
+<details id="help-original-look"><summary>How do I restore V-Log?</summary><p>For ARIA Log, set My Photo Style 1 to a V-Log base. ARIA leaves the regular V-Log slot available. Select V-Log without a saved AREA 14 grade for stock output.</p></details>
 <details id="faq-uninstall"><summary>How do I go back to factory stock?</summary><p class="faq-summary">You can remove S5 Unlocker and return to stock behavior while the camera can enter Service Mode. <em>(Note: an interrupted Always On flash write can prevent startup and may require service.)</em></p>
       <div class="faq-body">
         <div class="kv-row">
@@ -1963,7 +2438,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
       </div></details>
 </section>
 <section class="topic"><h2>Advanced &amp; developers</h2>
-<details id="sdkGuide"><summary>Legacy plugin pack (v2.6) and developer SDK</summary><p>For 3.0, use <a href="#customize">plugin setup</a>. The public 2.6 pack below contains Gyroflow, False Color and Synchro Scan. Keep it separate from the 3.0 download. ARIA Log requires a compatible runtime. The free SDK describes API 1.1. The public 2.6 runtime provides API 1.2. Advanced colour controls require the appropriate 1.3 build. <a href="#faq">FAQ</a> · <a href="#unlock">Installer</a></p><!-- Plain-English Explainer -->
+<details id="sdkGuide"><summary>Legacy plugin pack (v2.6) and developer SDK</summary><p>For 3.1, use <a href="#customize">plugin setup</a>. The public 2.6 pack below contains Gyroflow, False Color and Synchro Scan. Keep it separate from the 3.1 download. ARIA Log requires a compatible runtime. The free SDK describes API 1.1. The public 2.6 runtime provides API 1.2. Advanced colour controls require the appropriate 1.3 build. <a href="#faq">FAQ</a> · <a href="#unlock">Installer</a></p><!-- Plain-English Explainer -->
   <div class="card-list">
     <div class="card">
       <h2>How S5 Plugins Work</h2>
@@ -2142,7 +2617,7 @@ body .supportS5 a:hover,#customize .supportS5 a:not(.cta):hover{background:#ce26
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  // Canonical S5 Unlocker 3.0 profile catalog, NTSC/PAL rules, and pure profile selector.
+  // Canonical S5 Unlocker 3.1 profile catalog, NTSC/PAL rules, and pure profile selector.
 // Inherited from public MIT v2.6.1 (commit 647f09b).
 // Offline expectations only. The installer does not measure camera memory.
 'use strict';
@@ -2347,7 +2822,7 @@ const Profiles = (() => {
 if (typeof module !== 'undefined') module.exports = Profiles;
 
 const PB2_DATA = {"constants":{"BLOCK_BYTES":1024,"BLOCK_FRAME":1030,"BULK_IN_PKT":512,"DIRTY_MARKER_ADDR":2265939968,"DIRTY_MARKER_VAL":1395999817,"FLASH_DONE_MAGIC":1179403342,"HOOK_ADDR":2255040746,"HOOK_PATCH":[62025,57225],"HOOK_STOCK":[61473,64502],"LOADER_ADDR":2265829376,"PB2_RAM_BASE":2272161792,"PB2_SIZE":131072,"PID":9072,"RAM_CMD_COPY_OFF":4352,"RAM_CMD_TOTAL_LEN":11308,"RAM_CMD_U16_OFF":2048,"RAM_CMD_U32_OFF":16,"RAM_MAGIC":1380011314,"RAM_SCRATCH_RESTORE_LEN":6956,"RB_RAM":2265923584,"REC_FLAGS_ADDR":145715416,"SRC_RAM":2265907200,"STATUS_ADDR":2265829760,"STOCK_HOOK_SHA256":"5063cc1595c737725b3748669af77d350189a201042fb400115da9b67d95d21b","STOCK_PB2_SHA256":"76a627dc813626668f242f3da0001e9c7df6cb6983a68093951b42d4b8a81284","USB_TIMEOUT_MS":4000,"VID":1242},"flash_stub_16k":[46463,19476,26656,10240,53535,8193,24608,63282,55032,18449,18705,18962,63276,56244,24672,18447,18704,18959,63276,56501,24736,18448,18704,32769,3081,32833,63282,55013,63282,55285,19722,26664,24800,26856,24864,18443,24928,59581,16511,62935,40004,48896,53632,34573,0,1807,0,16456,16384,0,16384,1807,16384,34575,12522,34409,61473,64502,17486,17996],"pb2":{"desc":{"DESC2398_BASE":2258668248,"DESC24_BASE":2258668132,"DESC4K_4795_BASE":2258669872,"DESC4K_4800_BASE":2258669756,"DESC4K_5000_BASE":2258664884,"DESC4K_5994_BASE":2258664768,"DESC59K_2398_BASE":2258668944,"DESC59K_2400_BASE":2258668828,"DESC59K_2500_BASE":2258668712,"DESC_C4K48_BASE":2258669524,"DESC_OG24_BASE":2258669640,"DESC_OG25_BASE":2258669524,"DESC_OG48_BASE":2258669872,"DESC_OG50_BASE":2258667668,"DESC_OG60_BASE":2258667552,"TILE1_BASE":2258701268,"TILE2_BASE":2258701652,"TILE4K_4795_BASE":2258707028,"TILE4K_4800_BASE":2258706644,"TILE4K_5000_BASE":2258690516,"TILE4K_5994_BASE":2258690132,"TILE59K_2398_BASE":2258703956,"TILE59K_2400_BASE":2258703572,"TILE59K_2500_BASE":2258703188,"TILE_C4K48_BASE":2258705876},"layout":{"ALLI_UI_OFF_IN_BLOB":2960,"ALLI_WL_OFF_IN_BLOB":3672,"COPY_BLOB_LEN":6240,"COPY_DST_UNCACHED":2265829888,"DIR1_EXTRA_OFF_IN_BLOB":4680,"DIR1_OFF_IN_BLOB":3900,"HOOKS_CACHED_BASE":118347024,"HOOKS_MAX_LEN":2176,"HOOKS_OFF_IN_BLOB":784,"IMG_SIZE":12288,"IMG_SIZE_CORE":12288,"IMG_SIZE_HYBRID":16384,"M7_CLONE_STRUCT_LEN":716,"M7_CLONE_TBL_OFF_IN_BLOB":6112,"M7_CLONE_TBL_UNCACHED":2265836000,"MAGIC_V21":825374035,"MAGIC_V30":808662355,"MAX_U16_ENTRIES":280,"MAX_U32_ENTRIES":248,"MODE_DIAL_ADDR":147593248,"MODE_DIAL_CREATIVE_VIDEO":18,"NEW_DIR1_CACHED":118350140,"NEW_NTSC_UI":2265829888,"NEW_NTSC_UI_ALLI":2265832848,"NEW_NTSC_WL":2265830464,"NEW_NTSC_WL_ALLI":2265833560,"NEW_PAL_UI":2265830240,"NEW_PAL_WL":2265830592,"NEW_PAL_WL_PAL25":2265830588,"OFF_COPY_BLOB":5984,"OFF_DIGEST":12240,"OFF_HOOK_WIN":496,"OFF_HYBRID_DIGEST":16336,"OFF_HYBRID_META":16320,"OFF_META":12224,"OFF_TELEM":12256,"OFF_U16_TBL":3496,"OFF_U32_TBL":512,"SCHEMA_V21":3,"SCHEMA_V30":4},"m7_clones":{"clone_24p":[2265836128,24,1350,40960625,2700],"clone_25p":[2265836128,25,1500,35389980,3000],"default_48p":[2265834648,48,1350,40960625,2700],"slots":{"24p":2265836128,"48p":2265834648},"timings":{"48p":[48,1350,625,2700]}},"res":{"HEVC_BITRATES":{"100m":[100000000,100000000,96000000],"150m":[150000000,150000000,144000000],"200m":[200000000,200000000,192000000],"72m":[72000000,72000000,69120000]},"OG_RES":{"288k":[2880,1920,1536,1344],"384k":[3840,2560,1920,1920],"42k":[4224,2816,2176,2048],"46k":[4608,3072,2304,2304],"6k":[5952,3968,3072,2880]},"SCOPE24_RES":{"288k_scope":[2880,1152,1408,1472,5,2,"CS3K"],"4k_scope":[4096,1664,2048,2048,32,13,"CS4K"],"6k_scope":[5952,2432,3072,2880,93,38,"CS6K"],"uhd_scope":[3840,1536,1920,1920,5,2,"CS4K"]}},"t4_str":{"4k48":[2270019762,"3840x2160(16:9),48.00p"],"4k50":[2270019084,"3840x2160(16:9),50.00p"],"4k60":[2270018900,"3840x2160(16:9),59.94p"],"59k":[2270019356,"5888x3312(16:9),23.98p"],"59k25":[2270019946,"5888x3312(16:9),25.00p"],"6k":[2270019222,"5952x3968(3:2),23.98p"],"c4k48":[2270019624,"4096x2160(17:9),48.00p"],"og24":[2270020760,"4096x2160(17:9),47.95p"],"og25":[2270019624,"4096x2160(17:9),48.00p"],"og48":[2270020806,"3840x2160(16:9),47.95p"],"og50":[2270020080,"4096x2160(17:9),50.00p"],"og60":[2270019578,"4096x2160(17:9),59.94p"]},"tables":{"ALLI_U32":[[2256433168,1018,1020],[2256433200,1018,1020],[2256433208,1018,1020],[2256433244,1018,1020],[2256433268,1018,1020],[2256433280,1018,1020],[2256433316,1018,1020],[2256433328,1018,1020],[2256433340,1018,1020],[2256433344,1018,1020],[2256433400,1018,1020],[2256433424,1018,1020],[2256433436,1018,1020]],"ANA4K_LG_U32":[[2256433336,1018,1020]],"ANA_DESQUEEZE_U16":[[2265490462,257,260],[2265490494,257,260],[2265492014,257,260],[2265492046,257,260],[2265492094,257,260],[2265492126,257,260],[145136230,257,260],[145136262,257,260],[145137782,257,260],[145137814,257,260],[145137862,257,260],[145137894,257,260]],"BASE_U16":[[2256691638,17960,8192],[2255146140,53735,48896],[2254717532,53627,48896]],"BASE_U32":[[2252745780,116481584,2265830464],[2252745792,116481690,2265830592],[2255040952,145132396,2265829888],[2255040980,145132676,2265830240]],"CINEMA_U16":[[2253475772,53254,57350],[2253576836,8221,8203],[2256327300,8222,8203],[2253543092,18553,8961],[2253543094,62029,59385],[2253543096,17212,48896],[2256311146,18571,8193],[2256311148,63053,57525],[2256311150,29518,48896],[2253540008,18577,8193],[2253540010,63054,57350],[2253540012,25076,48896]],"CS_C4K48_DESC_1664_U32":[[36,2160,1664],[84,67,52],[92,68,52],[96,17152,13312]],"CS_C4K48_FMT_U32":[[2256433160,1018,1020]],"CS_C4K48_ROUTE_U16":[[2252987184,1055,7967],[2252987244,3095,3175]],"CS_C4K48_TILE_1664_U32":[[68,1114129,851981],[72,17,13],[220,2160,1664],[228,2160,1664],[260,2160,1664],[268,2160,1664],[356,2160,1664],[364,2160,1664]],"FHD120_U16":[[2256687606,9341,9371]],"FHD120_U32":[[2265734840,0,1],[2265734844,0,1],[145380608,0,1],[2292864256,0,1],[145380612,0,1],[2292864260,0,1],[2263078620,100000000,30000000]],"HDMI1080_U16":[[2255222366,53513,57388]],"NTSC_FPS_ADMIT_U16":[[2255190168,45368,8603],[2255190170,10243,16577],[2255190172,53253,1993],[2255190174,10247,54276],[2255190176,53251,48896],[2273920494,26816,8193],[2252989446,8195,8193],[2252986892,3351,5911],[2252987078,5902,3598],[2252987180,3350,5654],[2252987354,5645,3341]],"NTSC_FPS_ADMIT_V23_U16":[[2255190168,45368,8635],[2255190170,10243,16577],[2255190172,53253,1993],[2255190174,10247,54276],[2255190176,53251,48896],[2273920494,26816,8193],[2252989446,8195,8193],[2252986892,3351,5911],[2252987078,5902,3598],[2252987180,3350,5654],[2252987354,5645,3341]],"OG24_U16":[[2264598986,65535,48],[2264599152,65535,2398],[2264663192,4800,2398]],"OG24_U32":[[2256433156,1018,1020],[2265735180,4,1],[145380948,4,1],[2265735192,1,2],[145380960,1,2],[2263079924,2,8],[2264598748,65535,18],[2264599496,65535,1],[2264599828,65535,1073741832],[2264663188,14,7],[2264663196,117172644,118353136],[2258669672,4096,2880],[2258669676,2160,1920],[2258669680,5,8],[2258669700,24,12],[2258669716,1001,1000],[2258669724,67,60],[2258669732,68,60],[2258669736,17152,10800],[2258706260,4194306,3145730],[2258706328,1114129,983055],[2258706332,17,15],[2258706476,2048,1536],[2258706480,2160,1920],[2258706484,4096,2880],[2258706488,2160,1920],[2258706508,2048,1536],[2258706516,2048,1344],[2258706520,2160,1920],[2258706524,4096,2880],[2258706528,2160,1920],[2258706612,2048,1536],[2258706616,2160,1920],[2258706620,2048,1344],[2258706624,2160,1920],[2258394660,1572864,786432],[2258590896,24,12]],"OG25_U16":[[2264598986,65535,50],[2264599152,65535,2500],[2264663192,4800,2500],[2269453340,13621,12191],[2269455876,13621,6689],[2269457332,13621,12191],[2269460636,13621,6025],[2269462412,13621,4937],[2269465364,13621,6025],[2269574012,13621,4937]],"OG25_U32":[[2256433160,1018,1020],[2265735220,5,2],[145380988,5,2],[2265735232,1,2],[145381000,1,2],[2263079984,9,1],[2263079988,10,5],[2264598748,65535,18],[2264599496,65535,1],[2264599828,65535,1073741832],[2264663188,14,7],[2264663196,117172644,118353136],[2258669556,4096,2880],[2258669560,2160,1920],[2258669564,4,7],[2258669584,24,12],[2258669608,67,60],[2258669616,68,60],[2258669620,17152,10800],[2258705876,4194306,3145730],[2258705944,1114129,983055],[2258705948,17,15],[2258706092,2048,1536],[2258706096,2160,1920],[2258706100,4096,2880],[2258706104,2160,1920],[2258706124,2048,1536],[2258706132,2048,1344],[2258706136,2160,1920],[2258706140,4096,2880],[2258706144,2160,1920],[2258706228,2048,1536],[2258706232,2160,1920],[2258706236,2048,1344],[2258706240,2160,1920],[2258392792,1572864,786432],[2258590876,24,12]],"OG48_FULL_AREA_U32":[[2265735912,1,2],[145381680,1,2]],"OG48_U16":[[2264662880,5994,4795]],"OG48_U32":[[2256433220,1018,1020],[2263080704,2,9],[2264663176,14,7],[2264663184,117172584,118351656],[2258669904,3840,2880],[2258669908,2160,1920],[2258669912,5,4],[2258669948,1001,1000],[2258669956,67,60],[2258669964,68,60],[2258669968,16080,10800],[2258707028,3932162,3145730],[2258707096,1114129,983055],[2258707100,17,15],[2258707244,1920,1536],[2258707248,2160,1920],[2258707252,3840,2880],[2258707256,2160,1920],[2258707276,1920,1536],[2258707284,1920,1344],[2258707288,2160,1920],[2258707292,3840,2880],[2258707296,2160,1920],[2258707380,1920,1536],[2258707384,2160,1920],[2258707388,1920,1344],[2258707392,2160,1920]],"OG50_FULL_AREA_U32":[[2265735152,1,2],[145380920,1,2]],"OG50_PAL_U16":[[2264662880,5994,5000]],"OG50_PAL_U32":[[2264638644,34406925,35389980],[2264638648,2574,3000],[2264638316,60,50],[2264638352,1287,1500],[2258667700,4096,2880],[2258667704,2160,1920],[2258667752,67,60],[2258667760,68,60],[2258667764,17152,10800],[2258699732,4194306,3145730],[2258699800,1114129,983055],[2258699804,17,15],[2258699948,2048,1536],[2258699952,2160,1920],[2258699956,4096,2880],[2258699960,2160,1920],[2258699980,2048,1536],[2258699988,2048,1344],[2258699992,2160,1920],[2258699996,4096,2880],[2258700000,2160,1920],[2258700084,2048,1536],[2258700088,2160,1920],[2258700092,2048,1344],[2258700096,2160,1920]],"OG60_FULL_AREA_U32":[[2265735112,1,2],[145380880,1,2]],"OG60_U32":[[2258667584,4096,2880],[2258667588,2160,1920],[2258667636,67,60],[2258667644,68,60],[2258667648,17152,10800],[2258699348,4194306,3145730],[2258699416,1114129,983055],[2258699420,17,15],[2258699564,2048,1536],[2258699568,2160,1920],[2258699572,4096,2880],[2258699576,2160,1920],[2258699596,2048,1536],[2258699604,2048,1344],[2258699608,2160,1920],[2258699612,4096,2880],[2258699616,2160,1920],[2258699700,2048,1536],[2258699704,2160,1920],[2258699708,2048,1344],[2258699712,2160,1920]],"PAL25_U16":[[2256689854,8361,8362],[2264662692,26396,26336],[2269453412,13621,12185],[2269455948,13621,6683],[2269465436,13621,6016],[2269574084,13621,4937]],"PAL25_U32":[[2258668172,8,7],[2263079504,8,1],[2263079508,10,5],[2265739100,0,2],[145384868,0,2],[2292868516,0,2],[2269457404,13621,12185],[2269460708,13621,6016],[2269462484,13621,4937]],"PLAYBACK_24P_PAL_U16":[[2273920498,26880,8193]],"S35_UHD48_DIR1_U32":[[2264598392,117111996,118350140],[2264598396,39,41]],"S35_UHD48_FMT_U32":[[2256433224,1018,1020]],"S35_UHD48_ROUTE_U16":[[2252987082,1056,8224],[2252987144,3090,3170]],"SCOPE24_2398_EXTRA_U32":[[2264653204,32768500,32440815]],"SCOPE24_ISOLATION_HOOK_SITES":[[2253840612,62017,28672,"hook_s3_59k"],[2255354006,62017,28672,"hook_s4_59k"],[2273058462,62017,32256,"hook_vcl_59k"]],"SCOPE24_NTSC_TG_BASE_U32":[[2264653228,117168176,117167520]],"SCOPE24_TRUE24_U16":[[2256689872,8365,8366],[2273920494,26816,8193]],"SCOPE25_PAL_TG_U16":[[2264663036,4795,2500]],"SCOPE25_PAL_TG_U32":[[2264653264,32965123,32768500],[2264653268,3280,6480],[2264653288,117168832,117167520]],"SCOPE48_48P_EXTRA_U16":[[2252987144,3090,3170],[2255190168,45368,8603],[2255190170,10243,16577],[2255190172,53253,1993],[2255190174,10247,54276],[2255190176,53251,48896]],"SCOPE48_48P_EXTRA_U32":[[2265735820,7,4],[145381588,7,4],[2292865236,7,4],[2264595784,103,98],[2264595800,145407713,145407647],[2264595864,151,146],[2264595880,145407911,145407845]],"SCOPE48_DESC_1600_OFFSETS_U32":[[36,2160,1600],[84,67,50],[92,68,50],[96,16080,12000]],"SCOPE48_DESC_1664_OFFSETS_U32":[[36,2160,1664],[84,67,52],[92,68,52],[96,16080,12480]],"SCOPE48_EXACT_U16":[[2264599126,4795,4800],[2264599190,4795,4800],[2273920494,26816,8193]],"SCOPE48_EXACT_U32":[[2264653324,32113134,32113140],[2264653328,3416,3375],[2264653348,0,117168832]],"SCOPE48_HOOK_SITES":[[2253640242,62017,32,"hook_c4k_crop"],[2253840422,63040,1904,"hook_s3_h"],[2255353958,63040,2672,"hook_s4_h"],[2256096948,63040,2928,"hook_sel_h"],[2256097038,62016,30516,"hook_lvc1"],[2256097054,62016,30516,"hook_lvc2"],[2273056800,62016,16952,"hook_vcl_h"]],"SCOPE48_TILE_1600_OFFSETS_U32":[[68,1114129,851981],[72,17,13],[220,2160,1600],[228,2160,1600],[260,2160,1600],[268,2160,1600],[356,2160,1600],[364,2160,1600]],"SCOPE48_TILE_1664_OFFSETS_U32":[[68,1114129,851981],[72,17,13],[220,2160,1664],[228,2160,1664],[260,2160,1664],[268,2160,1664],[356,2160,1664],[364,2160,1664]],"SCOPE_CROP_HOOK_SITES":[[2253640256,59861,326,"hook_59k_crop"],[2253642620,59856,4166,"hook_59k_crop2"],[2253641424,59845,256,"hook_59k_crop3"],[2255526568,63704,84,"hook_m11_vstart"]],"SCOPE_HIFPS_CROP_U16":[],"SCOPE_HIFPS_CROP_U32":[],"TRUE24_4K_U32":[[2256433276,1018,1020]],"TRUE24_U16":[[2256689854,8361,8362],[2264662692,26396,26456],[2273920494,26816,8193]],"TRUE48_LUT_U16":[[2264599126,4795,4800],[2264599190,4795,4800]]},"ui_wl":{"DIR1_V23_EXTRA":[[98,17,34,48,145407647],[146,17,66,48,145407845]],"NTSC_UI_ALLI":[237,33005,244,33012,241,33009,144,32912,146,32914,148,32916,149,32917,150,32918,151,32919,152,32920,154,32922,155,32923,159,32927,161,32929,163,32931,165,32933,168,32936,167,32935,169,32937,171,32939,172,32940,181,32949,184,32952,187,32955,188,32956,190,32958,192,32960,202,32970,204,32972,206,32974,208,32976,209,32977,210,32978,211,32979],"NTSC_UI_NEW":[237,33005,244,33012,241,33009,146,32914,148,32916,149,32917,150,32918,151,32919,155,32923,159,32927,161,32929,165,32933,168,32936,167,32935,171,32939,190,32958,192,32960,204,32972,206,32974,209,32977,210,32978],"NTSC_WL_ALLI":[237,33005,244,33012,241,33009,33,32801,35,32803,38,32806,28,32796,31,32799,249,33017,251,33019,253,33021,139,32907,146,32914,148,32916,149,32917,150,32918,151,32919,159,32927,165,32933,167,32935,155,32923,161,32929,168,32936,171,32939,190,32958,192,32960,204,32972,206,32974,209,32977,210,32978,144,32912,152,32920,154,32922,163,32931,169,32937,172,32940,181,32949,184,32952,187,32955,188,32956,202,32970,208,32976,211,32979],"NTSC_WL_NEW":[237,33005,244,33012,241,33009,33,32801,35,32803,38,32806,28,32796,31,32799,249,33017,251,33019,253,33021,139,32907,146,32914,148,32916,149,32917,150,32918,151,32919,159,32927,165,32933,167,32935,155,32923,161,32929,168,32936,171,32939,190,32958,192,32960,204,32972,206,32974,209,32977,210,32978],"NTSC_WL_V23":[237,33005,244,33012,241,33009,33,32801,35,32803,38,32806,28,32796,31,32799,249,33017,251,33019,253,33021,139,32907,146,32914,148,32916,149,32917,150,32918,151,32919,159,32927,165,32933,167,32935,155,32923,161,32929,168,32936,171,32939,190,32958,192,32960,204,32972,206,32974,209,32977,210,32978,144,32912,152,32920,154,32922,163,32931,169,32937,172,32940,181,32949,184,32952,187,32955,188,32956,202,32970,208,32976,211,32979,142,32910,157,32925,158,32926,186,32954],"NTSC_WL_V24":[237,33005,244,33012,241,33009,33,32801,35,32803,38,32806,28,32796,31,32799,249,33017,251,33019,253,33021,139,32907,146,32914,148,32916,149,32917,150,32918,151,32919,159,32927,165,32933,167,32935,155,32923,161,32929,168,32936,171,32939,190,32958,192,32960,204,32972,206,32974,209,32977,210,32978,144,32912,152,32920,154,32922,163,32931,169,32937,172,32940,181,32949,184,32952,187,32955,188,32956,202,32970,208,32976,211,32979,142,32910,157,32925,158,32926,186,32954,153,32921],"NTSC_WL_V26":[237,33005,244,33012,241,33009,33,32801,35,32803,38,32806,28,32796,31,32799,249,33017,251,33019,253,33021,139,32907,146,32914,148,32916,149,32917,150,32918,151,32919,159,32927,165,32933,167,32935,155,32923,161,32929,168,32936,171,32939,190,32958,192,32960,204,32972,206,32974,209,32977,210,32978,144,32912,152,32920,154,32922,163,32931,169,32937,172,32940,181,32949,184,32952,187,32955,188,32956,202,32970,208,32976,211,32979,142,32910,157,32925,158,32926,186,32954,153,32921,141,32909],"PAL_UI_NEW":[243,33011,147,32915,254,33022,255,33023,156,32924,160,32928,162,32930,166,32934,191,32959,193,32961,205,32973,207,32975],"PAL_UI_PAL25":[237,33005,243,33011,147,32915,254,33022,255,33023,156,32924,160,32928,162,32930,166,32934,191,32959,193,32961,205,32973,207,32975],"PAL_WL_NEW":[243,33011,34,32802,36,32804,29,32797,250,33018,252,33020,140,32908,147,32915,255,33023,254,33022,160,32928,166,32934,156,32924,162,32930,191,32959,193,32961,205,32973,207,32975],"PAL_WL_PAL25":[237,33005,243,33011,34,32802,36,32804,29,32797,250,33018,252,33020,140,32908,147,32915,255,33023,254,33022,160,32928,166,32934,156,32924,162,32930,191,32959,193,32961,205,32973,207,32975],"V23_ALLI_CATALOG":[["c4k_2997",144,2256433168,"C4K 29.97p 400M ALL-I"],["c4k_2398",152,2256433200,"C4K 23.98p 400M ALL-I"],["c4k_2400",154,2256433208,"C4K 24.00p 400M ALL-I"],["4k_2997",163,2256433244,"4K 29.97p 400M ALL-I"],["4k_2398",169,2256433268,"4K 23.98p 400M ALL-I"],["4k_2400",172,2256433280,"4K 24.00p 400M ALL-I"],["4ka_2997",181,2256433316,"4K-A 4:3 29.97p 400M ALL-I"],["4ka_2398",184,2256433328,"4K-A 4:3 23.98p 400M ALL-I"],["4ka_2400",187,2256433340,"4K-A 4:3 24.00p 400M ALL-I"],["fhd_5994",188,2256433344,"1080p 59.94p 200M ALL-I"],["fhd_2997",202,2256433400,"1080p 29.97p 200M ALL-I"],["fhd_2398",208,2256433424,"1080p 23.98p 200M ALL-I"],["fhd_2400",211,2256433436,"1080p 24.00p 200M ALL-I"]],"V23_STOCK_NTSC":[[244,"5.9K 29.97p 200M 10-bit",false,false,true],[241,"5.9K 23.98p 200M 10-bit",false,false,false],[146,"C4K 29.97p 150M 10-bit 4:2:2",false,false,true],[148,"C4K 29.97p 100M 8-bit",true,false,true],[149,"C4K 23.98p 150M 10-bit 4:2:2",false,false,false],[150,"C4K 23.98p 100M 8-bit",true,false,false],[151,"C4K 24.00p 150M 10-bit 4:2:2",false,false,false],[155,"4K 59.94p 200M 10-bit (APS-C)",false,false,true],[159,"4K 59.94p 150M 8-bit (APS-C)",true,false,true],[161,"4K 29.97p 150M 10-bit 4:2:2",false,false,true],[165,"4K 29.97p 100M 8-bit",true,false,true],[168,"4K 23.98p 150M 10-bit 4:2:2",false,false,false],[167,"4K 23.98p 100M 8-bit",true,false,false],[190,"1080p 59.94p 100M 10-bit 4:2:2",false,true,true],[192,"1080p 59.94p 100M 8-bit",true,true,true],[204,"1080p 29.97p 100M 10-bit 4:2:2",false,true,true],[206,"1080p 29.97p 100M 8-bit",true,true,true],[209,"1080p 23.98p 100M 10-bit 4:2:2",false,true,false],[210,"1080p 23.98p 100M 8-bit",true,true,false]],"V24_STOCK_NTSC":[[244,"5.9K 29.97p 200M 10-bit",false,false,true],[241,"5.9K 23.98p 200M 10-bit",false,false,false],[146,"C4K 59.94p 150M 8-bit",true,false,true],[148,"C4K 29.97p 150M 10-bit 4:2:2",false,false,true],[149,"C4K 29.97p 100M 8-bit",true,false,true],[150,"C4K 23.98p 150M 10-bit 4:2:2",false,false,false],[151,"C4K 23.98p 100M 8-bit",true,false,false],[155,"4K 59.94p 200M 10-bit (APS-C)",false,false,true],[159,"4K 59.94p 150M 8-bit (APS-C)",true,false,true],[161,"4K 29.97p 150M 10-bit 4:2:2",false,false,true],[165,"4K 29.97p 100M 8-bit",true,false,true],[168,"4K 23.98p 150M 10-bit 4:2:2",false,false,false],[167,"4K 23.98p 100M 8-bit",true,false,false],[190,"1080p 59.94p 100M 10-bit 4:2:2",false,true,true],[192,"1080p 59.94p 100M 8-bit",true,true,true],[204,"1080p 29.97p 100M 10-bit 4:2:2",false,true,true],[206,"1080p 29.97p 100M 8-bit",true,true,true],[209,"1080p 23.98p 100M 10-bit 4:2:2",false,true,false],[210,"1080p 23.98p 100M 8-bit",true,true,false]]}},"plugin_hook_offsets":[0,8,16,24,32,40,48,256,288,320,352,416,448,480],"ram_stub_hws":[46591,62447,34560,61511,1664,62342,33024,18499,18755,32769,3081,32833,19517,26656,18749,17032,53525,26725,11520,53514,61440,63523,61440,63534,61440,63567,61440,63576,61440,63583,57349,61440,63580,61440,63569,61440,63508,9472,57344,19762,19252,18328,19252,18328,19500,24677,18733,24737,8193,24608,62343,33024,48383,63581,60164,62935,39988,19239,26778,10752,53255,18476,18732,26627,24587,12292,12548,14852,53753,18288,46128,19500,26661,11520,53275,18473,17961,62016,8908,26627,24587,12292,12548,14852,53753,26720,63685,336,26784,63685,372,26848,63685,664,26912,63685,668,104,2112,63685,688,13332,59360,48176,18288,18460,18716,62016,12812,26627,24587,12292,12548,14852,53753,18288,18450,26625,10496,53251,26690,24586,12296,59384,18288,18447,26625,10496,53251,34946,32778,12296,59384,18288,53632,34573,0,34575,19762,21057,8449,47829,12522,34409,61473,64502,65027,1600,39,1601,4352,34575,53760,34573,16,34575,2048,34575,41500,34555,59872,34573,64700,34554,57660,34573],"schema":"s5u-pb2-data-v2.6.2","sig_checks":[[2252862940,[17229],"model_mc801_0"],[2252862942,[12344],"model_mc801_1"],[2252862944,[49],"model_mc801_2"],[2255178042,[10241],"rtos_sig1"],[2255178046,[45792],"rtos_sig2"],[2255178066,[18539],"rtos_sig3"],[2255178070,[48400],"rtos_sig4"],[2256691636,[17933],"cap_prev"],[2256691638,[17960,8192],"cap_ret"],[2256691640,[59581],"cap_pop"],[2255146140,[53735,48896],"hdmi_6k_rec1"],[2254717532,[53627,48896],"hdmi_6k_rec2"],[2252745780,[24112,54336,56064,56128,56160,56200,56424,56552,57432],"ptr_ntsc_wl_lo"],[2252745782,[1777,34573],"ptr_ntsc_wl_hi"],[2252745792,[24218,54464,54460],"ptr_pal_wl_lo"],[2252745794,[1777,34573],"ptr_pal_wl_hi"],[2255040952,[35692,53760,55568,55792,55920,56720],"ptr_ntsc_ui_lo"],[2255040954,[2214,34573],"ptr_ntsc_ui_hi"],[2255040980,[35972,54112,55920,56720],"ptr_pal_ui_lo"],[2255040982,[2214,34573],"ptr_pal_ui_hi"],[2263965316,[192],"ntsc_wl_anchor"],[2263965336,[65535],"ntsc_wl_sentinel"],[2263965394,[193],"pal_wl_anchor"],[2263965406,[65535],"pal_wl_sentinel"],[2265486820,[192],"ntsc_rom_anchor"],[2265486900,[65535],"ntsc_rom_sentinel"],[2265487036,[193],"pal_rom_anchor"],[2265487084,[65535],"pal_rom_sentinel"],[2256574340,[59693],"flash_write"],[2256574866,[46448],"flash_read"],[2256931172,[10241],"flash_lock"],[2256931216,[8200],"flash_unlock"],[2252406274,[46584],"dcache_clean_inval"],[2252406646,[46584],"dcache_clean"],[2252406822,[46344],"icache_inval"],[2273059006,[62017,63040],"vcl_w_hw0"],[2273059008,[28736,8192,128,28672,16384,12352],"vcl_w_hw1"],[2273059012,[63040,62016],"vcl_h_hw0"],[2273059014,[28800,16384,12288,8192,0],"vcl_h_hw1"],[2253840624,[62017,63040],"s3_w_hw0"],[2253840626,[28736,8192,128,28672,16384,12352],"s3_w_hw1"],[2253840630,[63040,62016],"s3_h_hw0"],[2253840632,[28800,16384,12288,8192,0],"s3_h_hw1"],[2255353994,[62017,63040],"s4_w_hw0"],[2255353996,[28992,8448,384,28928,16640,12608],"s4_w_hw1"],[2255354000,[63040,62016],"s4_h_hw0"],[2255354002,[29056,16640,12544,8448,256],"s4_h_hw1"],[2258668280,[5952,4608,4224,3840,3072,2880],"enc_w"],[2258668324,[1001],"enc_den"],[2258701504,[2],"tile1_cores"],[2258701888,[2],"tile2_cores"]],"source_commit":"be93d15","unlocked_qids":[237,241,243,244,141,157,139,140,142,158,153,171,186,144,152,154,163,169,172,181,184,187,188,202,208,211],"v24_loader_code_b64":"8LRZTCBoWUmIQgDQguAgagEoANGV4AAoANB74CYAEDZQTFJIIWhCAYAYSEAENLRC+NMxaIhCbdFNTE5OIGgAKBHQtEJm0oEHZNHA8wZhBjkHKV/SA2hhaItCAtCiaJNCWNEMNOrnRExETiBoACgR0LRCT9LBB03RwPMGYQY5BylI0gOIoYiLQgLQ4oiTQkHRCDTq5+/zAIdH8IAGhvMAgTdIOElB9mACAPBV+D9MJWgALRfQPEgpRkDyzCIA8Ev4YGjF+FABoGjF+HQB4GjF+JgCIGnF+JwCaABACMX4sAIUNOTnMkgzSUDyDDIA8DP4H0wgaAAoA9CiaAJgDDT45x1MIGgAKAPQ4ogCgAg0+OcAJQbg7/MAh0fwgAaG8wCBGU0aSBpLGWhaaAFgQmAOTAEgIGJlYhdLmEcXS5hHh/MAgfC8ACAVS5hHACgB0RRLGEcUSxhHA2gLYAQwBDEEOvnRcEcAcG6HwJ9uh1M1MjEAcm6HoH1uh6h9bodohm6HYIduhwDSDYcAIdW66DBphvBxbocD/kAGJwBBBttIawYVMWkG8TBpBhyi+4bg6Q2HvPz6hjzhDYc=","v30_sd_stage_b64":"H7UA8Af4vegfQAFLGEcAv9tIawawtQKvSvLgdcjybnUoaACxsL0BIAIiKGBD8gEAy/bVIAD1IEFpYAAhwPIDAqlg6WApYWlhqmHpYUn25HHI8m5xCmgisULyADDL9tUgM+BD8lNS1fjgN8PyMwKTQivRAvV/AgAjAeuDBALrQhIBM+Rps/X8f4LqBAL00dX48BeKQhnRSvLMUAIhwPJucADwFfhN8gQBy/bVIYhCHr9N8gEBy/bVIYhCBtFK8tdQASHA8m5wAPAC+GhgsL3wtQOvLekADZywDEYAIUHytTYbkc3pGREbqRmqyPIxdgAjsEdN8gEFy/bVJQXxAwYgsTBGHLC96AAN8L0bmJCxACEZmgGRAiFD8q9oAJEaqcjyXWgAI8BHOLFK8gZBiEIIvy5G5ecuRuPnDfEkChqYaxxAIlFGAPAL+Qixg0ZQ4J34LQBA9q1rnfguEMv21Sud+CzAAAKd+CTgQOoBQJ34LxCd+CYwQOoBYZ34JwAB6wwCnfglEAWSTuoBIUHqA0FB6gBgQ/JTUcPyVRGIQgG/nfgpAJ34KBBB6gAgASgg0Z34KwCd+CoQQeoAIEjyEgGIQgG/nfgxAJ34MBBB6gAgnfgyEAG/QOoBQJ34MxBA6gFgR/IgAQK/wPLucUscmEIm0BqYCPF0AgAhkEcAKH/0gK9eRrvxAA9/9HuvSvLodU/2d3bI8m51wPJAZixgBZhoYLBHBvGwAIBHR/IgAMDy7nBBHCBGiEfoYLBHACZg5534NQCd+DQwQ+oAIJ34NjBA6gNAnfg3MEDqA26+8QEPx9id+DkAvvEAD534ODBD6gAgnfg6MEDqA0Cd+DswQOoDYE/wOAMEkAi/GCMa+AMAACiu0QEzQCv40UHyACtf6sxwy/bVK6TRovFAALD1/V+f2BqYqxzN+AzgDUYA8FD4CLGDRpXnACAGqc3pBgAI9dxiGpirRpBHCLGzRonn3fgU4N3pBhIO8UAASEAQQyzRSPIgMU/w/zJP8AAMzva4URv4DDCC6gMFCCOB6lUC6AcIv2oIATsVRvfRDPEBDPRF7tFK8uhx0EPI8m5xiGAEmYFCDdEDmCixBZgK8RgBAPAt+FCxT/AAC1PnR/YRKwHgTPLAO8v21StL50XyoEv557C1Aq+EsEPybXwcRhVGA5IAIgOrzekAIsjyXWwqRuBHA5lKG03yBAHL9tUhGL8iRgAoCL8RRghGBLCwvfC1A68t6QANmLCLRkry5FEQqoBGACDA8m5xUfggMEL4IDABMAgo+NFH8iAFDfFACsDy7nVERlBGKUYA8FX4QDxANT8s99gAIG5GACFwVAExQCn70aSxACApXDFUATCgQvrTgCA3LDBVDNkQqDFGAPA7+AAgACFwVAExQCn70QHggCAwVU/qyAA/IQAiIPoC87LxIAVYvwAjc1QBOQgyNyn00WlGUEYA8B/4ACAAIQvrAAMb+AAgXnideNt4NgRG6gJiQuoFIhpEWvgAMAQwICiC6gMCQeoCAenRsfqB8EAJGLC96AAN8L3wtS3pAA3KsA3xKA4AJAsZCl1eeJ1423g2BEbqAmJC6gUiGkRO+AQgBDRALO/RCpkAJg7rhgIBNjAulWtTaNL4JMBP6nVEhOr1RITqlSVP6vMUhOqzRITq0wQhRGFEKUQRZBlG5dHCaE/wAAzQ+BzghWnQ+BSA0PgQoENo0PgIsAFoB5EJkRFGCJDN6QWzApLN6QDlzekDilxGm0YJm1BGikaL6gQBLkYL6gQFGUBCRmlAT+qzBYXqczWF6rNVBesBCALqAAUm6gABKURP6rAVherwJYXqcGV1RLZGKURK8gRlwPJudVX4LFApRAqtVfgsUAzxAQy88UAPKUQI6wEFikQJlSFGFUaARsXRAJkxRAie8WEBmRFEsWEDmQhEcGEEmAmZUEQwYQKYIETwYAWYWESwYAaYGERwYAeYCEQwYEqwvegADfC9AABCOlxTNVUuQklOAEE6XFM1VS5CSU4AAABn5glqha5nu3Lzbjw69U+lf1IOUYxoBZur2YMfGc3gW5gvikKRRDdxz/vAtaXbtelbwlY58RHxWaSCP5LVXhyrmKoH2AFbgxK+hTEkw30MVXRdvnL+sd6Apwbcm3Txm8HBaZvkhke+78adwQ/MoQwkbyzpLaqEdErcqbBc2oj5dlJRPphtxjGoyCcDsMd/Wb/zC+DGR5Gn1VFjygZnKSkUhQq3JzghGy78bSxNEw04U1RzCmW7Cmp2LsnCgYUscpKh6L+iS2YaqHCLS8KjUWzHGeiS0SQGmdaFNQ70cKBqEBbBpBkIbDceTHdIJ7W8sDSzDBw5SqrYTk/KnFvzby5o7oKPdG9jpXgUeMiECALHjPr/vpDrbFCk96P5vvJ4ccY="};
-// Canonical S5 Unlocker 3.0 postboot2 16 KiB Hybrid & volatile RAM command builder.
+// Canonical S5 Unlocker 3.1 postboot2 16 KiB Hybrid & volatile RAM command builder.
 // Pure JS (zero DOM / WebUSB dependencies). Audited parity with v2.6.2 (commit be93d15).
 'use strict';
 
@@ -2786,6 +3261,396 @@ const Pb2Builder = (() => {
     const out = new Uint8Array(L.HOOKS_MAX_LEN); out.fill(0xFF);
     const dv = new DataView(out.buffer);
     for (let i = 0; i < hws.length; i++) dv.setUint16(i * 2, hws[i], true);
+    // 3K 24p MF Assist. Only known original layouts are eligible.
+    if (c4kQids.includes(0x8D)) {
+      const layouts = {"9b7e0cc8eb1a6ff3e4bdf8f45148216b40aa41acc673ee5843905d07baa81ddf":[638,
+"00f041b8",
+772,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"6fec3b3e2f6a19abcf67d9f3c36fd74330aeb6cbc05369e3519a4b277b501448"],
+"532eefbea75199db0120e75378fed16ef2d9a72e71721212c80f4f6c777e9619":[904,
+"00f042b8",
+1040,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"11b6705b7f8cb388d560577a38eca8228f7f8a814ffeccaa928209bb921f8475"],
+"ca6522a749cde395ae58b6780fd1b6a7090fa27f6754c0e1a8e503185b37679f":[916,
+"00f042b8",
+1052,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"e15f9d59db4bfb77a4e1fb5e187c488cdff1c2660bd644302c764790b62fc072"],
+"5d99bc391c890333196a90986ee9670ccd8105db3858a72bf58b13d04d6b7c93":[904,
+"00f042b8",
+1040,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"f79674986adb3caf5451ea8ea7c4b2454c5cd17108db36e18fa62bb3ce9bf756"],
+"f4b6e4bc1b5854c45cdbc1a387dde35349e787137e69defbfc737c8658fb1b15":[916,
+"00f042b8",
+1052,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"2a2aed15e8629e57dc4e5bafa0bccb3401be2ed0fa25eb20005f1de209a24eff"],
+"9c5bc21ff5ed9e2da63e3f15632be714527fb25ae481dd919132a213430b7a13":[904,
+"00f042b8",
+1040,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"bc7704499296fbc67b03e4e84d5529f0819a2c3b27e0adf83a1dec65f9382776"],
+"ec27372d425a35290ca3570f8eeaf1d545638eaa88796017972e17975ff201b7":[916,
+"00f042b8",
+1052,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"a0940ae2652ab26f117c0c2b6de90afc9b0421655f19d91b8c82b0d518d2ce6d"],
+"484916c675c6eb5387bac179b955cb3daba3a909406b84d8c49cc3a01e9c3f3c":[904,
+"00f042b8",
+1040,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"faa32dd7b9c899568efb99354e6ee80d0977253f851b80e9d9de51de107c5506"],
+"965768c89e833a9949042bd938f62819c47bfbe90170b81dd8860650d0c5019b":[916,
+"00f042b8",
+1052,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"83869fa59a03de675718652a5471de5c7d0af861f8ea40cbe8e0e6ad39455e3b"],
+"6d214d4d2951e26280ed35fa34bebb4e1f670efa3571494df23998f047c541fa":[750,
+"00f049b8",
+900,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"5feb52ed556d7ec7cbd0ff5a5e8a50834c669430ae728d1b2de7978260de2270"],
+"b6d653808b4c58ac201a524003a0c9ba8589eea4d290bba8112fefea78513ee3":[1016,
+"00f048b8",
+1164,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"9eba1a46816c26c2614a9d193efe28fe12e2b490a09813ac1ebf3dd5a7ee80f3"],
+"10cfec2a2b3b40157ab811a2c1e11f9ae770072b6f95794a7962c13c5230e52f":[1028,
+"00f048b8",
+1176,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"b380b653385df7f58787b3a6d36d366f172b6bc0c3980e98e29dcf9844dc93d0"],
+"1de26cac8743210955e801ef243aab7622f00d4573dd80e5e9c8f3da30b3bc6d":[1016,
+"00f048b8",
+1164,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"639e2231218577cef5fa09bc0377c14da05c38a573d2cf8b14f1b0cc4d7c441d"],
+"0d80499dc7d2ba9baf4de7decee6ccde78a74257d4f75eae27214db8b2fa5c6b":[1028,
+"00f048b8",
+1176,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"fa2e76356cd1363f986ce76316276c3d1afc49b3fa9dd1107101e7149cc46e2f"],
+"e2e6a16ce4be7fde4b9b20ec990dd5de5ae9aeb9ee44426be766c709c6deca02":[1016,
+"00f048b8",
+1164,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"c2acaa105610859a49d980abf57b422ba70bc4d6e71eb254211f8ea36935278a"],
+"411d2cf15b4cace99381034b7d4b974e7c4443c7b48defd52e4ee719080f59c9":[1028,
+"00f048b8",
+1176,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"60a65c39ee2b4285ae8bfc980b4093b06a42e0d7849beaa49e9b357e2eec5e73"],
+"ac542cf54ea9595d6465e9579ab8e1f643f8a4848ffbb4da9dafb68731b52969":[1016,
+"00f048b8",
+1164,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"5fdf8bc6cd3e42f426d2ad4cf852aaccd5845c82bd8f59e2860699d02049458b"],
+"54def83b55b0de9df3f47b4f436f5227e566b568ee2d07cc34bd1ffe63131634":[1028,
+"00f048b8",
+1176,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"0853d7c3e88ed8fd55bffc7bcac2627882b8e0f281569c07ab9f82ce194e8876"],
+"b1d9b94deec2bebb3ed19c331ba3f74ba322e3db8e8886d087409e58cfd29f8b":[888,
+"00f042b8",
+1024,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff746bf40f6a072fff742bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"104b23c800470bb9226b430b2890a259790a847a003fdcdc0151011361a6353b"],
+"8f2a2722b7254eb901dcf7f12c41291e47e7b37b60889d2a59a57ac4ca7bef7c":[1154,
+"00f041b8",
+1288,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"5a63bb9f75d2b718aff71e57f5e9051b208a475bddf769da0daee97ebb2ec914"],
+"e78c0331c761e4b83aab18ff1da56954e03706f777b1ec69e6abd843d820f37c":[1166,
+"00f041b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"4ac41b0aa9b05980abe6fdd35d266a517a9f72a86c075be94a51900b441c0b67"],
+"d0eb1f94279c71009ab83568b931930bb04fa2658ec802432da3d1419fc94023":[1154,
+"00f041b8",
+1288,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"0a95541a802a88f0c4c2909abde4e851512583273a6b7299f058a8fb4d2dd2c4"],
+"2433e1f3e008019fdae7d574e68c307a1d3234790d017a68c19bd628be5c2886":[1166,
+"00f041b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"efe73aebfd31c274aef44899420a421dd325cc8fb77b310c5759b7ac18b4a83c"],
+"1725e2c5a12344425b6260728846d63d02e3af01daa2258fbc9a2d3ceb8c07ea":[1154,
+"00f041b8",
+1288,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"0032a2b7b7a5c96c38115142ef4eb7479eeb2641d626352ba0820caa758fad1e"],
+"d45dc0a3a619d78bcc9ac082881c7a75dae96b46dc6ba0f19d71210dc36d01a0":[1166,
+"00f041b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"8f97ceb589539986ddad3c5427ffaa635c16fcef227b5769d0ab5af455cb791e"],
+"c65bedf67ab5c4d40c1d3b9aae5a09bf59ecb1f636337a53c62d0428421d2b37":[1154,
+"00f041b8",
+1288,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"59273039d13e820503015b278b6ee6e41a8c9a7aa7162cd825457d7957d26975"],
+"0fac83e88fd7be23787ba59db93cb0bcb6b123a7a1e3b45b20231b972a690457":[1166,
+"00f041b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff747bf40f6a072fff743bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"fbe8fe3aa0a2c444df6baa230ae5988d3653ff4d06f728c853cd524c5e110517"],
+"2eaed74d3c8ce99c815839778378f1c264503f3ece2b553bcfc3989b9017045e":[988,
+"00f048b8",
+1136,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff740bf40f6a072fff73cbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"e26bcb43e7a39fb0088f2f0b05aa14727a7fbc5c8e269976839760d50d988f22"],
+"b7eabc78074cdbb6506e72a1e11b56ad6cc897db47500122776d356d5babcc35":[1254,
+"00f049b8",
+1404,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d1c9404fd3491e01a5be7c3dd987567f567b7d6300ea6fe189d3c5a86b28e3c8"],
+"6b47fa16dcdd6c811fecbd9de21413ae393f96d6567cc7e0ef1942527b9a100d":[1266,
+"00f049b8",
+1416,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"fd71a595b779c871e4a703f91d1039cb1eae47c080b964f6654e1b8315e56153"],
+"4ddaa46ed97ea7b1c5f6c3db2ea4366048449a0975a8482db371ef2e806fd2f8":[1254,
+"00f049b8",
+1404,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"89bf6797996b7fa4bacb4e63d3ee6c847c3da936072aa54adb7ea0ddcdbcaabf"],
+"cd0e043b204c9deb01e9a04b3f35f90aa2de2a857ef04d44957fd5ea284a35f0":[1266,
+"00f049b8",
+1416,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d90cccb0610cf87952662d9f4b17ec544405173a076614c12e7b0ea0832e942e"],
+"d946cf419ffcb17a87ad4cacdea3077643711c649db6ba3c7867f11d44f88237":[1254,
+"00f049b8",
+1404,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"da1827cf734ab9cfda328c1a69b4dbdcbda60d8c94e28dbfe64861640ec3c2da"],
+"f465d19748c0e2e7d2ddca88d93248718356eacb86bc14a705f13deb2af3b256":[1266,
+"00f049b8",
+1416,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"52fbac6bebe865f292af05ca69c1b1f120b9f49d7df20893ccaa79765fa93bdb"],
+"b1ddbd25bed90f151e5ff9a8fe08733309a5e96a9edbfb7c56d46bcf9c4e4a7a":[1254,
+"00f049b8",
+1404,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"933627bcf128f9d2510ca4c02ddb7731c5a1855d40e240f429af7af9f4b08485"],
+"f116a3c04273a5e99c765877b11c5763759466138ba9e4bc5095080359519f9e":[1266,
+"00f049b8",
+1416,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff73fbf40f6a072fff73bbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"1d70a14b9eca608e127df1958a02a5fe14d8008aa32e2f5283730532e186e493"],
+"7b00a303d653e0b6f59eed74bc30b376b961ef5d76743dd5d9db1230a8dd5b0c":[882,
+"00f065b8",
+1088,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"a10ab1f4a50fd2886eaafc67ce65552e44c8063251d18516adfc4386952d6d63"],
+"60b27e8f63259f492bde596fd5febfa3d391cf3cca7274ddfd252c99358b4236":[894,
+"00f065b8",
+1100,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"43fb9bc4b20c9dcc8f204d415666457bfd8e167c93423b70f8a1d8050dbf16a7"],
+"15c4a77dae32922c5d2e8c4b4b10741ace68e3caeac312d33742dd51deb7fb1e":[1094,
+"00f065b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d9d1502c644fc373e5622f25f8f521b6bd13f4464c37d071082295c2e183f7ff"],
+"2a9ef06df106771dd53f8c9280e5e1b2c9b5ddeb17ba31abdd56d9dedaf7e513":[1118,
+"00f065b8",
+1324,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"4c5e1d70d8cf45dc3a4b8c3cf71b866e1ab23bc313a90d35ef4b7f8d99be83a9"],
+"3806edd1c13cd272325e1cb880b594dd19322d0195a950be1530616586e796ec":[1094,
+"00f065b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"e4c610db1ba765a5aed06fb21027a07f2941597cf3b41e6de58aedab5dfb75f7"],
+"a6e92b342bd8ffaebb9b3361447e20453206954afff15af2591fa73da5936911":[1118,
+"00f065b8",
+1324,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"551bc7ddc44aa8d40e535bf7decec8702e8cf38af68ca44a57476745b353fb04"],
+"1a7c999b7c937f057e3722b96dc0fd68e5a750a18f76c458058b80cee5505413":[1094,
+"00f065b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"634ca7fd62202107c1ab02ba579efc6759ff85c28ce32b529a2572a3a56120fb"],
+"5e95177c13e0bd526956bfa9160794785f0e245e68d9cc014245aceb0c0e95bc":[1118,
+"00f065b8",
+1324,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"1b665ab5135a36b61f71509d6f8dc2aac8ae9a8f004f0e3a7afe928e25a14749"],
+"a487e4b8e685b760af15b0177d3b95257fa7e57187e606ea5b99d18e266a2f9f":[1094,
+"00f065b8",
+1300,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"4ec7501f380c09997749b93d70ba24e6cc9be9fd306684a28f3bc1f947db892d"],
+"21f2dba9eca7af48314d061c8cd57fb66a115b3f4800777ff45561f15af71208":[1118,
+"00f065b8",
+1324,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff723bf40f6a072fff71fbfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"b9575bcee51fabb76279bf8cf886f1fa40167877376b7306a2787d494626a5ec"],
+"60f63f82db364ceaca139a16a0cc10503056435047552ed67adabf6044dd8582":[994,
+"00f06db8",
+1216,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"14e4c3404a105b34a0a973d639fece65425c05e76401ae5f6a0db829b0886688"],
+"268284ffcb313630e802c1aaf614653c002b2e753027c2b2a6287ce6a48018bd":[1006,
+"00f06db8",
+1228,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"6c4be192353c24a5c2bacbd11e5d42d8ed345cd45cddffb95388d14a0d0a599a"],
+"be18180aec73fef2feab257782f61f9d7fe4150d4affe208492bbd53ab6140bd":[1206,
+"00f06db8",
+1428,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"0ea5f8e6aa0830debbec217cf5ab6b5e9882eff9f4b45ca0c2c01dfe91e75f21"],
+"01e8cb8e3d53d2edc073aef329bb3bd99f197ceb0e4fb54798742782317b9903":[1230,
+"00f06db8",
+1452,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"2036d9c750a7fef54f2c95e680d2e87aa2ec672c2243c0600c2c0db650eef64b"],
+"e56b579ed1c8887f1d94f33aa898c5d4d804dec209503f980f185140b1f0f126":[1206,
+"00f06db8",
+1428,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"e9e51d1f28b29c93928e9b662a5e065c49c25d93ab7ac422ea21e0a28cda04c3"],
+"c6c24d6674c5f07fd52b3eb63b340697dba803c681f3785c929a4248f15b8acb":[1230,
+"00f06db8",
+1452,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"7e2d46301b65ea205e3af83eb761e28af4ecde5b33ad4f56163275f5a447d61b"],
+"8b084d6199761863ed0cad2b23f67b8b5c287dd0fc5847a6d0435cd9adc32643":[1206,
+"00f06db8",
+1428,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"67ed39c29299c993b90b7836d9d25afc727e2e1a526e6eebcf9fd8568dbbfc04"],
+"3bfdb16da0131acdac35aacf9bfb10b8fca6bf975f506c187f374ff811e58b37":[1230,
+"00f06db8",
+1452,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d951b2397785893c3b5c206781858194ad5caf68153042fccb3bdeccdf209750"],
+"f51fdf2e822984a8b944599cc50c32732221f079be2aff3c6f991a758545a619":[1206,
+"00f06db8",
+1428,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"97e9754e26aac308c97c3455fb3efa5674405b53c58630a4411ad46c1462af57"],
+"51f59c1a8a0cb6669f80fd15a0f34cec6804c95b7de9a9828179b437eca48592":[1230,
+"00f06db8",
+1452,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71bbf40f6a072fff717bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"8ccb9f9c5902e19ca192ed231cc6a13b0c16a649cd82965ed5fe72054b1ec6bb"],
+"acf52b329c40449a92fdb1e1f6bbc6116366c817a21c87e71cdccb93fe384b61":[1132,
+"00f066b8",
+1340,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"2cdfba0e40a0108fc41100087fbc5a7863225a5a1413e58289276bcaa5e1e37a"],
+"a563989d0941ffa0dd582dd9f629f2be76f37a31ff51fd3ae7f2071862f5eabf":[1144,
+"00f066b8",
+1352,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"1259f7745d52dbb6ca234353779950e6291a85e9dfa0b7b8cb6ac2897308839c"],
+"6f69f6c38dd7835d5aab5478b253558042cfa901d8b62c287a1cdcface201fd7":[1344,
+"00f066b8",
+1552,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"43b9181bfbeac1a7ae8ca529152f22af0014910f6246d407c47bc8f91d8d603d"],
+"e5fa2b363aa3ddf1b32aa1814ce302105943e84376077603bbc940fd6a28e69d":[1368,
+"00f066b8",
+1576,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"bc30bf7fcbd65b06579c6028f88b30f48872d8e7ca07d46ff153800dc7a0cd90"],
+"8ce4c24130eb987bf9eb46525257af147985f264092fdfc4ff257573aa2dc633":[1344,
+"00f066b8",
+1552,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"131222e434c7f3fff1ffb3bd09e2a0a1e4916a7620871a325147a8ae65aae190"],
+"db11e81eb6671d3a03aa526a6693496d7bca819a5c22f95d108fa32ad6e93189":[1368,
+"00f066b8",
+1576,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"e6be7e47da26a3a23f8d196697b5eb555aa831fba76d6ec0c262a69dd52f7736"],
+"9b2a37a2387722116c5ac3cd5f0ae668733edd0145ef5f9c2d79addff1b6e564":[1344,
+"00f066b8",
+1552,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"15cd0038fe6cb091a2d36058c336d9fe453c15c322a052794d6553244364b5c3"],
+"d421c783da681209d9819f144b2e0ca2df104bd6adc3e55efab1a8e0e0ed3ae2":[1368,
+"00f066b8",
+1576,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"9df740972144e2db36509645bd3cc159ec667a51088c1ee035d572a3c9685619"],
+"441c8129c7b7e23a2ed4c358579c134b15aa0992fabae442fdd0633c056e35a9":[1344,
+"00f066b8",
+1552,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"e73fb433c0fd757d96ab72117ce6c87ae6e6d11dfa66ff7e7355d8fa4b5cf7a4"],
+"d036afabeadbf1f9f7af4b3c085b24e80c74d888565cd62f275af621fa414d07":[1368,
+"00f066b8",
+1576,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff722bf40f6a072fff71ebfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"0ea08579ad03cd4af78ba3e53c04d5958e21e9421a388647d540a62cdd75b5b4"],
+"5942cb467b13579e18128ad3bce323d34f231a68e3d262694f6d9f1a63dbad34":[1232,
+"00f06cb8",
+1452,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d42b57735da645940db5a0caffadc7b546a3a3c7425f80376062a37aaccaf44b"],
+"539860f311f82b3f2b276552e101af0a6e4e29ad3123afdcec5091c9138c2f3e":[1244,
+"00f06cb8",
+1464,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"69e50a26e11bf8725d43aeb9420fa66fdf333de20b5ae546b228501d1767e3fa"],
+"236b37db7bb19a8aefd5c7d8dfeb89ec2a4df86260d180ad5ad6056c0cb998d5":[1444,
+"00f06cb8",
+1664,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"fb83d8a12cee825a1f9aa19d76e496fb96f36fb8883e1598c78ac71e533a6de4"],
+"1767222ba3dbf4fffaf34a8444c59c1d90c9e34646ea9c5adb89544fb12a434f":[1468,
+"00f06cb8",
+1688,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d5000bbbe2b49b0a5830c78cb28d60733070435c320a96b2d4f8a341c03de4b2"],
+"291766bcb99dad0523313e27fffefb2a5212bf88d7662f238f7ad65927678e70":[1444,
+"00f06cb8",
+1664,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"5ea7cdb313bdf7b376e96ee707ca6fd217e275bdeb482eb7b03e066d4244fb32"],
+"9d748b6d37cce1f7efe482de66431ccf80851a57fded47ece843c5133fb2f074":[1468,
+"00f06cb8",
+1688,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"267f8cee81167175522f6a68c1e6d4db7e2d06ce9f96dd40add3f39c3118426e"],
+"12702de338b786a4ed7338e202fec9cd7a1b3669878b00cea04578296eef6504":[1444,
+"00f06cb8",
+1664,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"a21c0bb967582e9f0d44b0e82de011bcd29e3b7a111ee9b1e9c22201dc08efa4"],
+"8637b9b3593aa059cfc86649bb95e79e486ad2c69147305d83f6ad6ad44a187e":[1468,
+"00f06cb8",
+1688,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"7d0981fc990e8818a149ad8d2f8daec1aa46bda03a9121bf31fb632a0c8860c7"],
+"b3bc82c5b63c9b7810f9c4d786e36029d5d22e19afdff9908ccbf360245ca27f":[1444,
+"00f06cb8",
+1664,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"99581255c97ec63a86008a09f341f61bdf4dd56bfe366bc6f1913594de4902b7"],
+"0806f163369678ffdbb5f5dc30a065d35282cd060e47774c9039056c83beb551":[1468,
+"00f06cb8",
+1688,
+"012f75d13c48864272d11c983b4a90426ed128983a4a90426ad13a98394a904266d14898384a904262d11098374a90425ed1106a08285bd1354ad069b0f50b7f56d1108d022853d1d06a1e2850d13148007840f2060290424ad12f48007840f20002904244d12d48007840f2000290423ed12b48008840f28d02904238d12948007840f20302904232d12748008840f2001290422cd12548008841f20102904226d12348006840f20002904220d12148008810f0060f1bd1306841f27072904216d1706840f6a072904211d1d6f8180140f6907290420bd1d6f81c0140f66022904205d106f2181640f66042fff71cbf40f6a072fff718bfb42efb0679de530687d753063f245c06876b780650baf50820baf508764bcc08ec59cc08e659cc083a55cc08dd84cc082c1dcc088c28a90810953c0bd870af08",
+"d5a27028f81c9937ae984c01a6572527ce9afd724cff7ca35d37157be526ad8e"]};
+      const key = sha256Hex(out);
+      const row = layouts[key];
+      if (!row) throw new Error('Unsupported 3K 24p MF Assist layout');
+      for (const index of [0,2]) {
+        out.set(row[index+1].match(/../g).map(x => parseInt(x,16)),row[index]);
+      }
+      if (sha256Hex(out) !== row[4]) throw new Error('3K 24p MF Assist verification failed');
+    }
     return { hooksBlob: out, labels };
   }
 
@@ -3773,7 +4638,7 @@ const WebUsbTransport = (() => {
 
 if (typeof module !== 'undefined') module.exports = WebUsbTransport;
 
-// Canonical S5 Unlocker 3.0 wizard UI bindings (inherited from MIT-licensed v2.6.1).
+// Canonical S5 Unlocker 3.1 wizard UI bindings (inherited from MIT-licensed v2.6.1).
 // Depends on Profiles (02-unlocker/profiles.js) and shell.js ($ and changed).
   const OG_SPECS = Profiles.OG_SPECS;
   const SC24_SPECS = Profiles.SC24_SPECS;
@@ -4046,10 +4911,10 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
     $(id).onclick = () => { st.alliRate = r; syncUI(); };
 
 
-  const pages={unlock:'unlock',customize:'customize',help:'help'};
+  const pages={unlock:'unlock',customize:'customize',area14:'area14',help:'help'};
   let accepted=false, connected=false;
   const fixture=$('connectionFixture');
-    // Live WebUSB workflow for S5 Unlocker 3.0.
+    // Live WebUSB workflow for S5 Unlocker 3.1.
   // Inherits all audited v2.6.2 (commit be93d15) safety guards and stability fixes,
   // plus both post-audit polishes (preserved recovery headlines, QID double-click lock).
   const C = Pb2Builder.C;
@@ -4084,7 +4949,7 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
     const box = $('logBox');
     if (box) box.textContent = logLines.join('\n');
     const rpt = $('reportText');
-    if (rpt) rpt.textContent = ['S5 Unlocker 3.0 · session log', ...logLines].join('\n');
+    if (rpt) rpt.textContent = ['S5 Unlocker 3.1 · session log', ...logLines].join('\n');
   }
 
   function setStatus(txt, cls = '') {
@@ -4230,7 +5095,7 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
     const hybrid = (pb2Kind === 'v24_16k' || pb2Kind === 'v26_16k');
     $('pluginPrerequisite').textContent = hybrid
       ? 'Always On includes the SD plugin loader. Prepare your SD card in Plugins.'
-      : 'This older Always On setup has no SD plugin loader. Use Change my setup\u2026 to update to 3.0.';
+      : 'This older Always On setup has no SD plugin loader. Choose “Update or change setup” to add SD plugin support.';
     if (fresh) {
       const { options } = selectedProfile();
       const pal = options.mode === 'pal_standard';
@@ -4240,9 +5105,9 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
       const guide = $('permCameraGuide');
       guide.replaceChildren();
       const li1 = document.createElement('li');
-      li1.innerHTML = '<strong>Cold boot the camera</strong>Unplug USB-C and turn the camera off. Remove the battery for 5 seconds, reinsert it and turn the camera on.';
+      li1.innerHTML = '<strong>Update to S5 Unlocker 3.1</strong>Choose “Update or change setup” to review your options. No need to uninstall first.';
       const li2 = document.createElement('li');
-      li2.innerHTML = '<strong>Open Menu → Video → Rec Quality</strong>Open this list once after each cold boot to activate your modes.';
+      li2.innerHTML = '<strong>Choose your modes</strong>The installer starts with default settings. Select every mode you want to keep, then choose Save to camera.';
       guide.append(li1, li2);
     }
     setHint('armedNote', '');
@@ -5174,7 +6039,7 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
     route();
   };
   // Accept both the public FAQ fragments and the integrated article IDs.
-  const topics=new Map([['plugin-help',$('pluginHelp')],['faq',$('fieldGuide')],['fieldGuide',$('fieldGuide')],
+  const topics=new Map([['area14-help',$('area14-help')],['plugin-help',$('pluginHelp')],['faq',$('fieldGuide')],['fieldGuide',$('fieldGuide')],
     ['sdk',$('sdkGuide')],['sdkGuide',$('sdkGuide')],['transfer',$('transfer')]]);
   const search=$('searchHelp');
   const groups=[...document.querySelectorAll('#faq .topic')];
@@ -5239,7 +6104,7 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
     }
     const cleanTitle=el=>{const t=document.createElement('div');t.innerHTML=el.innerHTML.replace(/<br\s*\/?>/gi,' ');return t.textContent.replace(/\s+/g,' ').trim();};
     if(welcome){
-      document.title=consent?'Before you start - S5 Unlocker':'S5 Unlocker 3.0';
+      document.title=consent?'Before you start - S5 Unlocker':'S5 Unlocker 3.1';
       $(consent?'consentTitle':'welcomeTitle').focus({preventScroll:true});
       window.scrollTo(0,0);
       return;
@@ -5255,7 +6120,7 @@ if (typeof module !== 'undefined') module.exports = WebUsbTransport;
       return;
     }
     const title=key==='unlock'&&!waiting?$(view).querySelector(':scope > .headline,div:not(.hidden) > .headline'):waiting?$('viewWaiting').querySelector('h2'):$(pages[key]).querySelector('h1,div:not(.hidden) > .headline');
-    if(title){title.tabIndex=-1;title.focus({preventScroll:true});document.title=(key==='customize'?'SD Card Plugins':cleanTitle(title))+' - S5 Unlocker';}
+    if(title){title.tabIndex=-1;title.focus({preventScroll:true});document.title=(key==='customize'?'SD Card Plugins':key==='area14'?'AREA 14':cleanTitle(title))+' - S5 Unlocker';}
     window.scrollTo(0,0);
   }
   addEventListener('hashchange',route);

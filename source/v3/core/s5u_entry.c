@@ -1,3 +1,4 @@
+#include "paired.h"
 #include <stddef.h>
 #include "s5u_abi.h"
 #include "../plugins/s5p_host.h"
@@ -55,7 +56,7 @@ struct s5u_rt_state {
     volatile uint8_t osd_force_refresh;
     uint8_t  va_cycle;        /* 0=Monitoring LUT, 1=False Color (SET4), 2=Raw Log (OFF) */
     uint8_t  va_last_ui_lcd;  /* 0xFF=uninit, else last FW29_UI_VA_LCD_ADDR (0/1) */
-    uint8_t  va_pad;
+    uint8_t  relative_angle;
     uint32_t synchro_target_dhz; /* 0 = off, else 0.1 Hz (e.g. 603 = 60.3 Hz) */
     char     last_clip_path[64]; /* prevents clobbering prior clip .gcsv if new .MOV lags */
 };
@@ -395,10 +396,30 @@ S5U_CODE uint32_t s5u_isp_back_16axis_apply(
     uint8_t do_sh = (cl->apply_16axis != 0u) ? 1u : 0u;
     uint8_t do_lm = (cl->apply_luma16 != 0u) ? 1u : 0u;
 
+    /* Old split looks may contain only High. Treat them as density off. */
+    if (do_lm && (cl->apply_luma16==2u || cl->apply_luma16==3u)) {
+        do_lm=0;
+        for (unsigned i=0;i<16;i++) {
+            uint8_t low = cl->apply_luma16==2u ?
+                ((uint8_t)cl->luma16_hi[i]&15u) :
+                (uint8_t)cl->luma16_lo[4+i/2];
+            if (low) { do_lm=1; break; }
+        }
+    }
     if (do_sh) {
         for (uint32_t i = 0u; i < 64u; ++i)
             saved_sh[i] = tbl[0x38u + i];
         for (uint32_t i = 0u; i < 16u; ++i) {
+            if (cl->apply_16axis == 2u) {
+                /* Two native banks, potentially different even within the same frame. */
+                for (unsigned j=i; j<32; j+=16) {
+                    unsigned sat = (saved_sh[j]*cl->sat16[i]+50u)/100u;
+                    int hue = (int8_t)saved_sh[32+j] + cl->hue16[i];
+                    tbl[0x38u+j] = (uint8_t)(sat > 255u ? 255u : sat);
+                    tbl[0x58u+j] = (uint8_t)(hue < -128 ? -128 : hue > 127 ? 127 : hue);
+                }
+                continue;
+            }
             uint8_t s = cl->sat16[i];
             uint8_t h = (uint8_t)cl->hue16[i];
             tbl[0x38u + i] = s;
@@ -416,8 +437,19 @@ S5U_CODE uint32_t s5u_isp_back_16axis_apply(
             saved_bit1[i] = tbl[0x304u + i];
 
         for (uint32_t i = 0u; i < 16u; ++i) {
-            tbl[0x1CCu + i] = (uint8_t)cl->luma16_lo[i];
-            tbl[0x1DCu + i] = (uint8_t)cl->luma16_hi[i];
+            /* B6G5 stores signed Low commands at 492..507. Retain only
+             * Low from B6G3/B6G4, leaving the crossover fields stock. */
+            if (cl->apply_luma16==4u) {
+                tbl[0x1CCu+i]=(uint8_t)cl->luma16_hi[i];
+            } else if (cl->apply_luma16==3u || cl->apply_luma16==2u) {
+                uint8_t pair = cl->apply_luma16==3u ?
+                    (uint8_t)cl->luma16_lo[4+i/2] : (uint8_t)cl->luma16_hi[i];
+                uint8_t low = (cl->apply_luma16==3u && (i&1u)) ? (pair>>4) : (pair&15u);
+                tbl[0x1CCu+i]=(uint8_t)((low^8)-8);
+            } else {
+                tbl[0x1CCu+i]=(uint8_t)cl->luma16_lo[i];
+            }
+            tbl[0x1DCu+i]=0u;
             /* p3_enum = 1u (LE u32): halves neutral bleed while keeping ~85% hue gain */
             tbl[0x20Cu + i * 4u + 0u] = 1u;
             tbl[0x20Cu + i * 4u + 1u] = 0u;
@@ -572,7 +604,7 @@ static S5U_CODE void cam_cache_sync(void *addr, uint32_t len, void *ctx)
     FW29_ICACHE_INVAL();
 }
 
-#define S5U_STAGE2_CFG_BUF_CAP  1024u
+#define S5U_STAGE2_CFG_BUF_CAP  3072u
 #define S5U_STAGE2_CFG_BUF_ADDR ((S5U_SD_SCRATCH_ADDR | 0x80000000u) + S5U_SD_SCRATCH_CAP - S5U_STAGE2_CFG_BUF_CAP)
 
 static S5U_CODE int cam_api_cfg_read_int(const char *cfg_name, const char *key, int32_t *out)
@@ -585,7 +617,7 @@ static S5U_CODE int cam_api_cfg_read_int(const char *cfg_name, const char *key, 
     char *path = mem_nc->cfg_scratch.path;
 #ifdef S5U_STAGE2
     uint8_t *buf = (uint8_t *)(uintptr_t)S5U_STAGE2_CFG_BUF_ADDR;
-    uint32_t cap = S5U_STAGE2_CFG_BUF_CAP;
+    uint32_t cap = 1024u;
 #else
     uint8_t *buf = mem_nc->cfg_scratch.buf;
     uint32_t cap = (uint32_t)sizeof(mem_nc->cfg_scratch.buf);
@@ -1273,6 +1305,9 @@ typedef void (*fn_set_lcd_va_t)(uint32_t lcd_on, uint32_t lut_id);
 #define S5P_VA_CMD_ARM_FC      0x80u       /* Enable 1-tap LCD False Color hook on lut_slot */
 #define S5P_VA_CMD_DISARM_FC   0x81u       /* Disable 1-tap LCD False Color hook */
 
+#ifdef S5U_STAGE2
+static S5U_CODE const volatile s5p_cinelook_t *cam_v12_find_cinelook(uint8_t style);
+#endif
 static S5U_CODE void cam_lcd_va_hook(uint32_t lcd_on, uint32_t lut_id)
 {
     struct s5u_mutable_region *mem =
@@ -1283,15 +1318,7 @@ static S5U_CODE void cam_lcd_va_hook(uint32_t lcd_on, uint32_t lut_id)
     if (va_mode != 2u) {
 #ifdef S5U_STAGE2
         uint8_t film_mode = *(const volatile uint8_t *)(uintptr_t)0x08CC185Au;
-        const volatile s5p_cinelook_t *cl = NULL;
-        for (uint32_t s = 0u; s < 4u; ++s) {
-            const volatile s5p_cinelook_t *cand =
-                (const volatile s5p_cinelook_t *)(uintptr_t)(0x07EEDF00u - (s << 8));
-            if (cand->enable != 0u && cand->target_style == film_mode) {
-                cl = cand;
-                break;
-            }
-        }
+        const volatile s5p_cinelook_t *cl = cam_v12_find_cinelook(film_mode);
         uint8_t is_cl = (cl != NULL) ? 1u : 0u;
 
         /* 3-state False Color cycle on V-Log View Assist Fn button (works in V-Log AND CINELOOK target_style):
@@ -1519,7 +1546,7 @@ static S5U_CODE int cam_api_get_exposure_info(s5p_exposure_t *out)
     uint16_t angle = *(const volatile uint16_t *)(uintptr_t)0x08CC5EEEu; /* [PROVEN LIVE] UI ANGLE dial in 0.01 deg (18000=180.0, 9000=90.0) */
     const struct s5u_mutable_region *mem =
         (const struct s5u_mutable_region *)(uintptr_t)S5U_MUTABLE_CACHED;
-    if (mem->plugin_host.b.rt.synchro_enabled && out->ss_gain_mode == 1u) {
+    if (mem->plugin_host.b.rt.synchro_enabled && !mem->plugin_host.b.rt.relative_angle && out->ss_gain_mode == 1u) {
         uint16_t uist = *(const volatile uint16_t *)(uintptr_t)0x08A9288Cu; /* FW29_UIST_ADDR */
         if (uist != 0x1001u) {
             /* Outside clean Live View (Menu / Q.Menu / Photo Style / Playback):
@@ -1604,6 +1631,18 @@ static S5U_CODE int cam_api_set_shutter_synchro(uint32_t target_dhz)
         (struct s5u_mutable_region *)(uintptr_t)S5U_MUTABLE_CACHED;
     struct s5u_rt_state *rt = &mem->plugin_host.b.rt;
 
+    uint8_t paired = (target_dhz & RELATIVE_FLAG) != 0u;
+    uint16_t restore = 18000u;
+    if (paired) {
+        restore = RELATIVE_ANGLE(target_dhz);
+        target_dhz &= RELATIVE_HZ_MASK;
+        if (target_dhz < 240u || target_dhz > 25000u || restore > 36000u ||
+            *(const volatile uint8_t *)(uintptr_t)0x08CC561Fu != 1u ||
+            *(const volatile uint16_t *)(uintptr_t)0x08A9288Cu != 0x1001u ||
+            rt->rec_active || *(const volatile uint8_t *)(uintptr_t)0x08A9D78Fu ||
+            *(const volatile uint32_t *)(uintptr_t)FW29_VCL_STATE_ADDR == 3u)
+            return -1;
+    }
     if (target_dhz == 0u) {
         rt->synchro_enabled = 0u;
         __asm__ volatile ("" ::: "memory");
@@ -1620,13 +1659,13 @@ static S5U_CODE int cam_api_set_shutter_synchro(uint32_t target_dhz)
 
     rt->synchro_target_dhz = target_dhz;
     __asm__ volatile ("" ::: "memory");
+    rt->relative_angle = paired;
     rt->synchro_enabled = 1u;
     rt->osd_force_refresh = 1u;
-    /* Auto-recenter ANGLE/ISO UI angle (0x08CC5EEE) to 180.00 deg (18000) so the
-     * rear shutter wheel has infinite travel in both directions without hitting 360/11. */
-    if (*(const volatile uint8_t *)(uintptr_t)0x08CC561Fu == 1u) {
-        *(volatile uint16_t *)(uintptr_t)0x08CC5EEEu = 18000u;
-    }
+    /* Paired calls only restore a sampled pre-edit angle on an Fn2 turn.
+     * Legacy callers keep the original 180-degree recenter behaviour. */
+    if (restore && *(const volatile uint8_t *)(uintptr_t)0x08CC561Fu == 1u)
+        *(volatile uint16_t *)(uintptr_t)0x08CC5EEEu = restore;
     return 0;
 }
 
@@ -1722,20 +1761,21 @@ extern void cam_nr_2d1_hook_asm(void)    __attribute__((visibility("hidden")));
 extern void cam_nr_2d2_hook_asm(void)    __attribute__((visibility("hidden")));
 extern void cam_nr_2d3_hook_asm(void)    __attribute__((visibility("hidden")));
 
-static S5U_CODE const volatile s5p_cinelook_t *cam_v12_find_cinelook(uint8_t style)
-{
-    for (uint32_t s = 0u; s < S5U_V12_CINELOOK_SLOTS; ++s) {
-        const volatile s5p_cinelook_t *cl = S5U_V12_CINELOOK_SLOT(s);
-        if (cl->enable != 0u && cl->target_style == style)
-            return cl;
-    }
-    return NULL;
-}
+static S5U_CODE int prepare_look_stages(int nr_off);
+static S5U_CODE void commit_looks(void);
+/* Unused aligned tail of the 256-byte ARIA page, outside the 216-byte look. */
+#define COLOUR_STATE ((volatile colour_state_t *)(S5U_V12_CINELOOK_SLOT(0)+1))
+#include "colour_engine.h"
 
 S5U_CODE void cam_v12_isp_front_hook(void)
 {
     uint8_t style = *(const volatile uint8_t *)(uintptr_t)FW29_FILM_MODE_ADDR;
-    const volatile s5p_cinelook_t *cl = cam_v12_find_cinelook(style);
+    const grade_t *grade=grade_for(style);
+    const volatile s5p_cinelook_t *cl = (style==10 || style==30) ? cam_v12_find_cinelook(style) :
+                                        (grade ? &grade->look : NULL);
+    apply_raw(grade, (volatile uint32_t *)0x08AB321Cu,
+              (volatile uint32_t *)0x08AB33E8u, (const volatile uint16_t *)0x08AB3350u,
+              (const volatile uint16_t *)0x08B443B8u);
     if (cl == NULL || !cl->apply_curve)
         return;
     volatile uint32_t *dst = (volatile uint32_t *)(uintptr_t)FW29_LOG_GAMMA_SHADOW;
@@ -1760,13 +1800,16 @@ static S5U_CODE uint32_t cam_v12_va_style_check(uint32_t style)
     return 0u;
 }
 
-S5U_CODE void cam_v12_isp_yc_hook(void)
+#include "relative.h"
+static S5U_CODE void apply_yc(int built)
 {
     uint8_t style = *(const volatile uint8_t *)(uintptr_t)FW29_FILM_MODE_ADDR;
     const volatile s5p_cinelook_t *cl = cam_v12_find_cinelook(style);
     if (cl == NULL)
         return;
-    if (cl->apply_chroma) {
+    if (built && cl->apply_chroma == 2u)
+        relative_yc(cl, (volatile uint32_t *)(uintptr_t)FW29_YC_CHROMA_SHADOW);
+    if (cl->apply_chroma == 1u) {
         volatile uint32_t *dst = (volatile uint32_t *)(uintptr_t)FW29_YC_CHROMA_SHADOW;
         uint32_t m0 = ((uint32_t)(uint16_t)cl->chroma_mat[0]) |
                       (((uint32_t)(uint16_t)cl->chroma_mat[1]) << 16);
@@ -1787,6 +1830,9 @@ S5U_CODE void cam_v12_isp_yc_hook(void)
         sl[2] = 1u;
     }
 }
+
+S5U_CODE void cam_v12_yc_built(void) { apply_yc(1); }
+S5U_CODE void cam_v12_isp_yc_hook(void) { apply_yc(0); }
 
 static S5U_CODE uint32_t cam_v12_isp_back_16axis_hook(uint8_t *tbl)
 {
@@ -1837,10 +1883,22 @@ static S5U_CODE void commit_looks(void)
 {
     __asm__ volatile ("" ::: "memory");
     *(volatile uint16_t *)(uintptr_t)FW29_ISP_COMMIT_FLAG_ADDR = 0x0101u;
+    *(volatile uint32_t *)(uintptr_t)0x08AA02A4u = 1u;
     *(volatile uint32_t *)(uintptr_t)FW29_YC_DISPATCH_ADDR = 2u;
 }
 
 #include "look_bank.h"
+#define LIVE_PAGE ((volatile live_page_t *)(uintptr_t)0x07EEDC00u)
+static S5U_CODE int live_standby(uint8_t style)
+{
+    return *(volatile uint8_t *)FW29_FILM_MODE_ADDR==style &&
+           *(volatile uint8_t *)FW29_MODE_DIAL_ADDR==0x12u &&
+           *(volatile uint8_t *)FW29_VA_MODE_ADDR!=2u &&
+           *(volatile uint8_t *)0x08A9D78Fu==0 &&
+           *(volatile uint32_t *)FW29_VCL_STATE_ADDR!=3u;
+}
+#define LIVE_STILL_READY(s) live_standby(s)
+#include "live.h"
 
 static S5U_CODE uint8_t cam_api_get_photo_style(void)
 {
@@ -1939,18 +1997,25 @@ S5U_CODE void cam_v11_osd_dirty_hook(uint32_t dirty, uint32_t plane)
     struct s5u_mutable_region *mem =
         (struct s5u_mutable_region *)(uintptr_t)S5U_MUTABLE_CACHED;
     struct s5u_rt_state *rt = &mem->plugin_host.b.rt;
-    if (!rt->osd_has_painters || rt->osd_in_hook)
+    int needs_worker = (rt->worker_tid > 0);
+    if ((!rt->osd_has_painters && !needs_worker) || rt->osd_in_hook)
         return;
     rt->osd_in_hook = 1u;
     /* Self-healing worker watchdog: if stock Panasonic deleted our dynamic TID
-     * during a video-mode switch, recreate s5u_worker_task cleanly in standby. */
-    if (!rt->rec_active && rt->worker_tid > 0) {
+     * during a video-mode or USB transition, recreate s5u_worker_task cleanly in standby. */
+    if (!rt->rec_active && !rt->sidecar_open && rt->worker_tid > 0) {
         void *const volatile *tcb_tbl = (void *const volatile *)(uintptr_t)FW29_RTOS_TCB_TBL;
         if (tcb_tbl[rt->worker_tid - 1] == NULL) {
+            if (COLOUR_STATE->bank) {
+                ++LIVE_PAGE->epoch;
+                LIVE_PAGE->ready = 0u;
+            }
             s5u_start_worker_task(mem);
         }
     }
-    cam_v11_paint_osd_now(mem, rt->rec_active);
+    if (rt->osd_has_painters) {
+        cam_v11_paint_osd_now(mem, rt->rec_active);
+    }
     rt->osd_in_hook = 0u;
 }
 
@@ -2051,6 +2116,10 @@ static S5U_CODE void s5u_worker_task(uint32_t arg)
         }
         s5u_worker_step(mem, rec);
 #ifdef S5U_STAGE2
+        if (COLOUR_STATE->bank) {
+            uint8_t style=cam_api_get_photo_style();
+            live_tick(LIVE_PAGE,style,!rec && live_standby(style));
+        }
         cam_v11_maybe_paint_osd(mem, rec);
 #endif
         if (mem_nc->mailbox.v3.last_error == 0 ||
@@ -2072,6 +2141,9 @@ static S5U_CODE void s5u_worker_task(uint32_t arg)
 
 static S5U_CODE int s5u_host_needs_worker(const s5p_host_t *host)
 {
+#ifdef S5U_STAGE2
+    if (COLOUR_STATE->bank) return 1;
+#endif
     for (uint8_t i = 0u; i < host->plugin_count; ++i) {
         const s5p_hooks_t *h = &host->plugins[i].hooks;
         if (h->on_rec_start != NULL || h->on_rec_frame != NULL ||
@@ -2161,7 +2233,7 @@ S5U_CODE uint32_t s5u_entry(uint32_t loaded_slot)
         .camera_id           = S5P_CAM_DC_S5_FW29,
         .slot_drive          = (loaded_slot == 2u) ? (uint8_t)'B' : (uint8_t)'A',
 #ifdef S5U_STAGE2
-        .api_minor           = S5P_API_MINOR_V13,
+        .api_minor           = COLOUR_MINOR,
 #else
         .api_minor           = S5P_API_MINOR_V10,
 #endif
@@ -2188,7 +2260,7 @@ S5U_CODE uint32_t s5u_entry(uint32_t loaded_slot)
         .get_audio_levels    = cam_api_get_audio_levels,
         .set_shutter_synchro = cam_api_set_shutter_synchro,
         .get_exposure_info   = cam_api_get_exposure_info,
-        .set_cinelook        = cam_api_set_cinelook,
+        .set_cinelook        = NULL, /* granted only during ARIA init */
         .get_photo_style     = cam_api_get_photo_style,
 #else
         .set_dual_iso        = NULL,
@@ -2210,6 +2282,12 @@ S5U_CODE uint32_t s5u_entry(uint32_t loaded_slot)
     };
 
 #ifdef S5U_STAGE2
+    COLOUR_STATE->preview = NULL;
+    COLOUR_STATE->validate = NULL;
+    COLOUR_STATE->bank = NULL;
+    for (unsigned i=0;i<sizeof(live_page_t);++i)
+        ((volatile uint8_t *)LIVE_PAGE)[i]=0;
+    COLOUR_STATE->raw_active = 0;
     /* Zero CINELOOK state slot before plugin init so hooks always start pass-through. */
     for (uint32_t s = 0u; s < S5U_V12_CINELOOK_SLOTS; ++s) {
         S5U_V12_CINELOOK_SLOT(s)->enable = 0u;
@@ -2250,7 +2328,8 @@ S5U_CODE uint32_t s5u_entry(uint32_t loaded_slot)
     /* Pre-install synchronous OSD dirty hook and SHS1 hook right at boot (with
      * synchro_enabled == 0 pass-through) so runtime dial/GUI callbacks never execute
      * code patches or cache flushes from inside the GUI task hook. */
-    if (mem->plugin_host.b.rt.osd_has_painters) {
+    if (mem->plugin_host.b.rt.osd_has_painters ||
+        s5u_host_needs_worker(&mem->plugin_host.b.host)) {
         cam_v11_install_osd_hook(&mem->plugin_host.b.rt);
     }
     if ((mem->plugin_host.b.host.claimed_caps & S5P_CAP_SHUTTER_TG) != 0u) {

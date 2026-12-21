@@ -162,7 +162,7 @@ _cam_nr_2d3_hook_asm:
 .globl _cam_yc_build_hook_asm
 _cam_yc_build_hook_asm:
     push {r0, r1, r2, r3, r12, lr}
-    bl _cam_v12_isp_yc_hook
+    bl _cam_v12_yc_built
     pop {r0, r1, r2, r3, r12, lr}
     add.w r0, r4, #0x240
     ldr.w pc, 1f

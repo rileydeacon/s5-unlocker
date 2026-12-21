@@ -1,5 +1,5 @@
 /* ARIA Log. Fixed V-Log slot, no SD settings or custom styles. */
-#include "s5p_abi.h"
+#include "colour.h"
 #include <stdint.h>
 
 /* Stage 2 passes through the firmware LUT, or reads LUT Select during False Colour cycling. */
@@ -18,7 +18,7 @@ static void aria_settings(s5p_cinelook_t *cfg)
 {
     const uint32_t *src = k_curve_arri_logc3;
     cfg->enable         = 1u;
-    cfg->target_style   = 10u;
+    cfg->target_style   = 30u; /* My Photo Style 1 (guarded on V-Log base 0x08CC1864 == 10) */
     cfg->apply_curve    = 1u;
     cfg->apply_chroma   = 1u;
     cfg->mon_lut        = ARIA_FOLLOW_UI_LUT;
@@ -26,22 +26,24 @@ static void aria_settings(s5p_cinelook_t *cfg)
     cfg->slot_idx       = 0u;
     cfg->nr_off         = 0u;
 
-        cfg->chroma_mat[0] =  -9; cfg->chroma_mat[1] = 25;
-        cfg->chroma_mat[2] =   1; cfg->chroma_mat[3] =  7;
-        cfg->chroma_sat[0] =  58; cfg->chroma_sat[1] = 56;
-        cfg->chroma_sat[2] = 132; cfg->chroma_sat[3] = 139;
-        cfg->sat_vs_luma[0] = 0xCCCCCCCCu;
-        cfg->sat_vs_luma[1] = 0xCCCCCCCCu;
+    /* ARIA v2 recording fit. Keep the release View Assist policy. */
+    cfg->chroma_mat[0] = -26; cfg->chroma_mat[1] = 44;
+    cfg->chroma_mat[2] = 3;   cfg->chroma_mat[3] = 27;
+    cfg->chroma_sat[0] = 71; cfg->chroma_sat[1] = 82;
+    cfg->chroma_sat[2] = 118; cfg->chroma_sat[3] = 134;
+    cfg->sat_vs_luma[0] = cfg->sat_vs_luma[1] = 0xCCCCCCCCu;
+    static const uint8_t sat[16] = { 64, 64, 67, 66, 64, 62, 60, 61, 67, 64, 61, 62, 71, 62, 63, 64 };
+    static const int8_t hue[16] = { -2, 3, 6, 3, 1, -1, -3, -1, 2, 0, -2, 1, 4, 4, 1, -1 };
     for (uint32_t i = 0u; i < 30u; ++i) {
         cfg->curve_words[i] = src[i];
     }
-    cfg->apply_16axis = 0u;
+    cfg->apply_16axis = 1u;
     cfg->apply_luma16 = 0u;
     cfg->pad_16axis[0] = 0u;
     cfg->pad_16axis[1] = 0u;
     for (uint32_t i = 0u; i < 16u; ++i) {
-        cfg->sat16[i] = 64u;
-        cfg->hue16[i] = 0;
+        cfg->sat16[i] = sat[i];
+        cfg->hue16[i] = hue[i];
         cfg->luma16_lo[i] = 0;
         cfg->luma16_hi[i] = 0;
     }
@@ -50,7 +52,7 @@ static void aria_settings(s5p_cinelook_t *cfg)
 int s5p_plugin_init(const s5p_host_api_t *api, s5p_hooks_t *hooks)
 {
     if (!api || !hooks || api->abi_ver != S5P_ABI_VER ||
-        api->api_minor < S5P_API_MINOR_V13 || !api->set_cinelook)
+        api->api_minor != COLOUR_MINOR || api->camera_id != S5P_CAM_DC_S5_FW29 || !api->set_cinelook)
         return S5P_ERR_BAD_ABI;
     static s5p_cinelook_t settings;
     aria_settings(&settings);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-<title>Diagnostics - S5 Unlocker 3.0</title>
+<title>Diagnostics - S5 Unlocker 3.1</title>
 <style>/* S5U Design Language 1.0 · MIT · see LICENSE */
 :root {
     --board:   #0B0B0B;
@@ -635,7 +635,7 @@ pre,textarea{font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhe
   <a class="brand-wrap" href="index.html#unlock"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="20" class="brand-mark" viewBox="0 0 28 20" fill="none" aria-hidden="true">
         <path d="M1.5 6.5V1.5H7.5M20.5 1.5H26.5V6.5M26.5 13.5V18.5H20.5M7.5 18.5H1.5V13.5" stroke="#E8E8E8" stroke-width="1.9" stroke-linecap="square"/>
         <circle cx="14" cy="10" r="3" fill="#B8212F"/>
-      </svg><span class="brand">S5 Unlocker <span class="brand-ver">3.0</span></span></a>
+      </svg><span class="brand">S5 Unlocker <span class="brand-ver">3.1</span></span></a>
   <nav aria-label="Main"><a href="index.html#unlock">Unlock</a><a href="index.html#customize">Plugins</a></nav>
   <div id="statusWrap" class="status" role="status" aria-label="Camera connection"><span id="statusDot" class="dot"></span><span id="statusLabel">Not connected</span></div>
 </header>
@@ -1647,7 +1647,7 @@ if (typeof document !== 'undefined') {
 
     function formatLiveReportText(report) {
       const lines = [
-        'S5 Unlocker 3.0 — Read-only diagnostics report',
+        'S5 Unlocker 3.1 — Read-only diagnostics report',
         report.timestamp + ' · Scan ' + report.scanStatus,
         'Focus: ' + report.category,
         'Mode: ' + report.mode + ' | Redacted: ' + (report.redacted ? 'Yes' : 'No'),

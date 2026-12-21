@@ -16,6 +16,7 @@ import tempfile
 import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
+BUILD_PLUGINS = HERE.parents[2] / ".build" / "v3" / "plugins"
 
 S5P_MAGIC = 0x31503553  # "S5P1"
 S5P_ABI_VER = 1
@@ -245,7 +246,7 @@ def main() -> int:
     ap.add_argument("--flags", type=lambda s: int(s, 0), default=0, help="S5P_CAP_* bitmask")
     ap.add_argument("--out", type=pathlib.Path, default=None)
     args = ap.parse_args()
-    out = args.out or (pathlib.Path.cwd() / f"{args.name.upper()}.S5P")
+    out = args.out or (BUILD_PLUGINS / f"{args.name.upper()}.S5P")
     info = build_plugin(args.source, out, args.name, args.flags)
     print(
         f"Packed {out.name}: {info['total_bytes']} B "
