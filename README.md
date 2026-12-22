@@ -1,4 +1,4 @@
-# S5 Unlocker 3.1
+![S5 Unlocker v3.1](s5_unlocker_v31_hero_aaf6400b.png)
 
 **[Leave a tip ↗](https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00)** · **[Open in Chrome (v3.1)](https://rileydeacon.github.io/s5-unlocker/)** · **[Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/#customize)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/#help)**
 
