@@ -27,13 +27,13 @@ static void aria_settings(s5p_cinelook_t *cfg)
     cfg->nr_off         = 0u;
 
     /* ARIA v2 recording fit. Keep the release View Assist policy. */
-    cfg->chroma_mat[0] = -26; cfg->chroma_mat[1] = 44;
-    cfg->chroma_mat[2] = 3;   cfg->chroma_mat[3] = 27;
-    cfg->chroma_sat[0] = 71; cfg->chroma_sat[1] = 82;
-    cfg->chroma_sat[2] = 118; cfg->chroma_sat[3] = 134;
+    cfg->chroma_mat[0] = 33; cfg->chroma_mat[1] = 33;
+    cfg->chroma_mat[2] = 7;   cfg->chroma_mat[3] = 30;
+    cfg->chroma_sat[0] = 78; cfg->chroma_sat[1] = 79;
+    cfg->chroma_sat[2] = 99; cfg->chroma_sat[3] = 102;
     cfg->sat_vs_luma[0] = cfg->sat_vs_luma[1] = 0xCCCCCCCCu;
-    static const uint8_t sat[16] = { 64, 64, 67, 66, 64, 62, 60, 61, 67, 64, 61, 62, 71, 62, 63, 64 };
-    static const int8_t hue[16] = { -2, 3, 6, 3, 1, -1, -3, -1, 2, 0, -2, 1, 4, 4, 1, -1 };
+    static const uint8_t sat[16] = { 63, 63, 67, 67, 66, 65, 64, 64, 64, 64, 64, 66, 68, 62, 62, 63 };
+    static const int8_t hue[16] = { -1, 1, 2, 1, -1, 0, -1, 0, 1, 1, 0, 2, 5, 5, 3, 0 };
     for (uint32_t i = 0u; i < 30u; ++i) {
         cfg->curve_words[i] = src[i];
     }

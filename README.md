@@ -1,6 +1,6 @@
 ![S5 Unlocker v3.1](s5_unlocker_v31_hero_aaf6400b.png)
 
-**[Leave a tip ↗](https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00)** · **[Open in Chrome (v3.1)](https://rileydeacon.github.io/s5-unlocker/)** · **[Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/#customize)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/#help)**
+**[Leave a tip ↗](https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00)** · **[Open in Chrome (v3.1.1)](https://rileydeacon.github.io/s5-unlocker/)** · **[Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/#customize)** · **[Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/#help)**
 
 **S5 Unlocker** is a free, open-source WebUSB tool that unlocks hidden modes and features on the **original Panasonic Lumix DC-S5 and DC-S5D (Firmware 2.9)**.
 
@@ -9,9 +9,11 @@ Key features include **6K Open Gate**, **3K Open Gate (24p / 25p / 48p / 50p / 6
 > *S5 Unlocker is an unofficial open-source tool, not affiliated with, sponsored, or endorsed by Panasonic. It supports only the original Lumix DC-S5 and DC-S5D on Firmware 2.9 and is provided as-is under the [MIT License](LICENSE) — use at your own risk.*
 
 ## How it Connects
-S5 Unlocker connects to the camera via USB-C in Chrome or Edge on a Mac, Windows, Linux or Android device. For offline use, [download the 3.1 ZIP](https://rileydeacon.github.io/s5-unlocker/S5-Unlocker-3.1.zip), extract it and open `index.html` in Chrome.
+S5 Unlocker connects to the camera via USB-C in Chrome or Edge on a Mac, Windows, Linux or Android device. For offline use, [download the 3.1.1 ZIP](https://rileydeacon.github.io/s5-unlocker/S5-Unlocker-3.1.1.zip), extract it and open `index.html` in Chrome.
 
-**Upgrading from 3.0?** Choose **Update or change setup** and select every mode you want to keep. This installs the 3K Open Gate 24p MF Assist fix. Back up your card, then follow the [3.1 plugin setup guide](https://rileydeacon.github.io/s5-unlocker/downloads/) for the new pack and four camera settings.
+**3.1.1 card update.** Already on 3.1 with Always On and SD support? Back up your card. Replace only S5UCORE.BIN and ARIA.S5P inside S5PLUG. Keep the folder, settings and saved looks. No camera reinstall is needed. If you already have E15, the camera files are identical.
+
+**Upgrading from 3.0?** Choose **Update or change setup** and select every mode you want to keep. This installs the 3K Open Gate 24p MF Assist fix. Back up your card, then follow the [3.1.1 plugin setup guide](https://rileydeacon.github.io/s5-unlocker/downloads/) for the new pack and four camera settings.
 
 ## Install Modes
 **Temporary Mode** works only in temporary RAM and will disappear upon battery removal, battery depletion or after long periods of time powered off.
@@ -37,10 +39,12 @@ S5 Unlocker connects to the camera via USB-C in Chrome or Edge on a Mac, Windows
 
 ## S5 plugins and open SDK
 
-Use Always On with SD support. Keep the core and all five plugins from the [3.1 pack](https://rileydeacon.github.io/s5-unlocker/downloads/S5-Plugin-Pack.zip) together.
+After each cold boot, including a battery swap, open Menu → Video → Rec Quality once with the plugin card inserted. Return to standby. You can leave the recording mode unchanged. If LCD View Assist only switches between Vlog_709 and plain log, start the plugins this way first. Leave HDMI View Assist as it is.
+
+Use Always On with SD support. Keep the core and all five plugins from the [3.1.1 pack](https://rileydeacon.github.io/s5-unlocker/downloads/S5-Plugin-Pack.zip) together.
 
 * **Synchro Scan** lets you trim shutter frequency in 0.1 Hz steps. Use ANGLE/ISO, set Fn2 to **Off (Disable Press and Hold)**, then hold Fn2 and turn the top rear dial in standby. Wait for the Hz badge after switching modes.
-* **Gyroflow** logs motion alongside your clips. If the matching `.gcsv` is missing, check `S5PLUG` for `GYRO_####.gcsv`. Check timing and coverage on long takes.
+* **Gyroflow** logs motion alongside your clips. For Gyroflow, turn off in-body stabilization (IBIS), lens stabilization and electronic stabilization before recording. The motion log omits those corrections. If the matching `.gcsv` is missing, check `S5PLUG` for `GYRO_####.gcsv`. Check timing and coverage on long takes.
 * **ARIA Log** uses My Photo Style 1. Reset that slot, set its base to V-Log and press DISP / Save. Regular V-Log remains available.
 * **False Colour** cycles the LCD through monitoring, a false colour exposure guide and plain log. Load `ARIA_FC.VLT` for ARIA or `VLOG_FC.VLT` for V-Log into SET4. Select Vlog_709 or SET1–3 for monitoring.
 * **AREA 14** loads saved looks in camera. The camera plugin and protocol are free under the MIT license. The optional [desktop editor](https://rileydeacon.github.io/s5-unlocker/#area14) includes Print 709 and a lifetime offline license for Apple Silicon Macs and Windows x64 (unsigned Beta).
@@ -84,4 +88,4 @@ John Druzbik ([johndruzbik.com](https://johndruzbik.com/blog/five-camera-color-m
 
 An independent open-source project by [Riley Deacon](https://rileydeacon.com). Special thanks to **John Druzbik** ([johndruzbik.com](https://johndruzbik.com)) for contributing to 0% NR & Sharpening and **Shueib Dahir** for PAL testing.
 
-[Open in Chrome (v3.1)](https://rileydeacon.github.io/s5-unlocker/) · [Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/#customize) · [Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/#help) · [Report an issue](https://github.com/rileydeacon/s5-unlocker/issues) · [Buy me a coffee](https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00)
+[Open in Chrome (v3.1.1)](https://rileydeacon.github.io/s5-unlocker/) · [Plugins & SDK](https://rileydeacon.github.io/s5-unlocker/#customize) · [Troubleshooting & FAQ](https://rileydeacon.github.io/s5-unlocker/#help) · [Report an issue](https://github.com/rileydeacon/s5-unlocker/issues) · [Buy me a coffee](https://buy.stripe.com/5kQ7sMebI3HNfgSfFxgjC00)

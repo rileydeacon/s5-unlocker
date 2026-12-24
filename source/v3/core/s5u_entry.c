@@ -1396,11 +1396,13 @@ static S5U_CODE int cam_api_set_view_assist(uint8_t lcd_on, uint8_t lut_slot)
             return -3;
 
         rt->falseclr_lut_slot = lut_slot;
-        rt->falseclr_enabled = 1u;
 #ifdef S5U_STAGE2
-        rt->va_last_ui_lcd = 0xFFu;
-        rt->va_cycle = 0u;
+        uint8_t initial = *(const volatile uint8_t *)(uintptr_t)FW29_UI_VA_LCD_ADDR;
+        uint8_t playback = *(const volatile uint8_t *)(uintptr_t)FW29_VA_MODE_ADDR == 2u;
+        rt->va_last_ui_lcd = !playback && initial <= 1u ? initial : 0xFFu;
+        rt->va_cycle = initial == 0u ? 2u : 0u;
 #endif
+        rt->falseclr_enabled = 1u;
 
         uint32_t cpsr;
         __asm__ volatile (

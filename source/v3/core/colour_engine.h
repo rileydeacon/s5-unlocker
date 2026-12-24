@@ -133,7 +133,7 @@ static S5U_CODE uint32_t raw_udiv32(uint32_t num, uint32_t den)
  * Keeps neutral highlight shoulders and split-tone crossovers invariant across Kelvin.
  * Zero stack arrays: advances monotonically through src_words[24] and streams pairs to dst. */
 static S5U_CODE void write_wb_scaled_rises(volatile uint32_t *dst,
-        const uint32_t src_words[24], uint32_t wb_c, uint32_t wb_g)
+        const uint32_t src_words[24], uint32_t wb_c, uint32_t wb_g, uint32_t last_seg)
 {
     /* Keep wb_c, wb_g <= 4096 so intermediate products never overflow uint32_t. */
     while (wb_c > 4096u || wb_g > 4096u) { wb_c >>= 1; wb_g >>= 1; }
@@ -160,7 +160,7 @@ static S5U_CODE void write_wb_scaled_rises(volatile uint32_t *dst,
             uint32_t x_norm = ob + dx_norm;
 
             /* Advance monotonic segment pointer until x_norm lies in [seg_x, seg_x + seg_w) */
-            while (seg < 47u) {
+            while (seg < last_seg) {
                 uint32_t sw = ((seg < 16u) ? 32u : (seg < 32u) ? 64u : (seg < 40u) ? 128u : 256u) << sh;
                 if (x_norm < seg_x + sw) break;
                 uint32_t pw = src_words[seg >> 1];
@@ -214,6 +214,19 @@ static S5U_CODE void apply_raw(const grade_t *grade,
     uint8_t wb_lock = grade->look.pad_16axis[1];
     uint32_t wb_g = ref[1];
     int is14 = grade->rises[0][0] == 0x00800080u;
+    /* E14: for compressed 14-bit shoulders, extend each channel using its
+     * own last real slope. Require all three to roll off, allowing one
+     * code of rounding. Stored continuation, black and green stay intact. */
+    uint32_t last_seg = 47u;
+    if (is14 && wb_lock) {
+        last_seg = 45u;
+        for (unsigned c=0; c<3; ++c) {
+            if ((grade->rises[c][22] >> 16) + 1u >= (grade->rises[c][23] & 0xFFFFu)) {
+                last_seg = 47u;
+                break;
+            }
+        }
+    }
     for (unsigned i=0;i<4;++i) {
         for (unsigned j=0;j<12;++j)
             *dst++ = is14
@@ -221,7 +234,7 @@ static S5U_CODE void apply_raw(const grade_t *grade,
                 : (j<4 ? 0x05050505u : j<8 ? 0x06060606u : j<10 ? 0x07070707u : 0x08080808u);
         uint8_t r = role[i];
         if (wb_lock && r != 1u && ref[r] != wb_g) {
-            write_wb_scaled_rises(dst, grade->rises[r], ref[r], wb_g);
+            write_wb_scaled_rises(dst, grade->rises[r], ref[r], wb_g, last_seg);
             dst += 24;
         } else {
             for (unsigned j=0;j<24;++j) *dst++=grade->rises[r][j];

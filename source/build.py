@@ -1,4 +1,4 @@
-"""Rebuild S5 Unlocker 3.1 camera files on macOS with Python 3 and Xcode command line tools."""
+"""Rebuild S5 Unlocker 3.1.1 camera files on macOS with Python 3 and Xcode command line tools."""
 import subprocess
 import sys
 from pathlib import Path
