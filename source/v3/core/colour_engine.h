@@ -214,9 +214,10 @@ static S5U_CODE void apply_raw(const grade_t *grade,
     uint8_t wb_lock = grade->look.pad_16axis[1];
     uint32_t wb_g = ref[1];
     int is14 = grade->rises[0][0] == 0x00800080u;
-    /* E14: for compressed 14-bit shoulders, extend each channel using its
-     * own last real slope. Require all three to roll off, allowing one
-     * code of rounding. Stored continuation, black and green stay intact. */
+    /* E20: for compressed 14-bit shoulders, extend ALL FOUR Bayer planes
+     * (R, Gr, Gb, B) symmetrically using each channel's own last real
+     * shoulder slope (seg 45). Eliminates 3.1.1's green cast without
+     * clamping non-clipped highlights above 16,384. */
     uint32_t last_seg = 47u;
     if (is14 && wb_lock) {
         last_seg = 45u;
@@ -237,7 +238,13 @@ static S5U_CODE void apply_raw(const grade_t *grade,
             write_wb_scaled_rises(dst, grade->rises[r], ref[r], wb_g, last_seg);
             dst += 24;
         } else {
-            for (unsigned j=0;j<24;++j) *dst++=grade->rises[r][j];
+            for (unsigned j=0;j<23;++j) *dst++=grade->rises[r][j];
+            if (last_seg == 45u) {
+                uint32_t r45 = grade->rises[r][22] >> 16;
+                *dst++ = r45 | (r45 << 16);
+            } else {
+                *dst++ = grade->rises[r][23];
+            }
         }
     }
     COLOUR_STATE->raw_active=1;
